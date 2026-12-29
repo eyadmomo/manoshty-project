@@ -137,8 +137,9 @@
     }
     .fox-layer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transition: opacity .18s ease, transform .18s ease, filter .2s ease; }
     .fox-split-wrap { display: flex; align-items: center; gap: 64px; font-size: 46px; transition: gap .12s ease-out; }
+    .fox-avatar { width: 68px; height: 68px; object-fit: contain; border-radius: 14px; }
     .fox-heart { font-size: 28px; filter: drop-shadow(0 0 12px rgba(255,126,182,.85)); transition: transform .15s ease; }
-    .fox-layer img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .fox-layer img.merged-img { max-width: 100%; max-height: 100%; object-fit: contain; }
     input[type="range"] { width: 100%; accent-color: var(--rose); margin-top: 12px; }
 
     /* Letter Book 3D */
@@ -258,13 +259,13 @@
           <div class="fox-stage">
             <div class="fox-layer" id="foxSplit">
               <div class="fox-split-wrap" id="foxPair">
-                <span>🦊</span>
+                <img class="fox-avatar" id="foxLeftImg" src="assets/images/fox-left.jpg" alt="Fox 1" />
                 <span class="fox-heart" id="foxHeart">💜</span>
-                <span>🦊</span>
+                <img class="fox-avatar" id="foxRightImg" src="assets/images/fox-right.jpg" alt="Fox 2" />
               </div>
             </div>
             <div class="fox-layer" id="foxMerged" style="opacity:0;transform:scale(0.92);">
-              <img src="assets/images/fox-merged.png" alt="Merged" onerror="this.parentElement.innerHTML='<div style=&quot;font-size:54px;filter:drop-shadow(0 0 18px rgba(255,126,182,.85));&quot;>🦊👑💜</div>'" />
+              <img class="merged-img" id="foxMergedImg" src="assets/images/fox-merged.jpg" alt="Merged" />
             </div>
           </div>
           <input type="range" id="foxSlider" min="0" max="100" value="0" />
@@ -515,18 +516,39 @@
     document.getElementById("nextCard").onclick = () => { wIdx = (wIdx + 1) % wrappedData.length; renderWrapped(1); };
     renderWrapped(1);
 
-    // Fox merge slider
+    // Fox merge slider + safe image fallback
     const foxSlider = document.getElementById("foxSlider");
-    foxSlider.addEventListener("input", () => {
+    const foxPair = document.getElementById("foxPair");
+    const foxHeart = document.getElementById("foxHeart");
+    const foxSplit = document.getElementById("foxSplit");
+    const foxMerged = document.getElementById("foxMerged");
+
+    ["foxLeftImg", "foxRightImg", "foxMergedImg"].forEach((id) => {
+      const img = document.getElementById(id);
+      if (!img) return;
+      img.addEventListener("error", () => {
+        img.style.display = "none";
+        if (!img.dataset.fallbackShown) {
+          img.dataset.fallbackShown = "1";
+          const fb = document.createElement("span");
+          fb.textContent = id === "foxMergedImg" ? "🦊👑💜" : "🦊";
+          fb.style.fontSize = id === "foxMergedImg" ? "52px" : "42px";
+          img.parentElement.insertBefore(fb, img);
+        }
+      }, { once: true });
+    });
+
+    function updateFoxMerge() {
       const v = Number(foxSlider.value) / 100;
       const gap = Math.round(64 * (1 - v));
-      document.getElementById("foxPair").style.gap = `${gap}px`;
-      document.getElementById("foxHeart").style.transform = `scale(${1 + v * 0.45})`;
-      document.getElementById("foxSplit").style.opacity = String(Math.max(0, 1 - v * 1.15));
-      const merged = document.getElementById("foxMerged");
-      merged.style.opacity = String(v);
-      merged.style.transform = `scale(${0.92 + v * 0.08})`;
-    });
+      foxPair.style.gap = `${gap}px`;
+      foxHeart.style.transform = `scale(${1 + v * 0.45})`;
+      foxSplit.style.opacity = String(Math.max(0, 1 - v * 1.15));
+      foxMerged.style.opacity = String(v);
+      foxMerged.style.transform = `scale(${0.92 + v * 0.08})`;
+    }
+    foxSlider.addEventListener("input", updateFoxMerge);
+    updateFoxMerge();
 
     // Stars
     document.querySelectorAll(".star").forEach(st => {
