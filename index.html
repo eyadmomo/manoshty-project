@@ -635,9 +635,9 @@
       }, 850);
     }
 
-    // Cairo global-time lock (temporarily suspended until final launch)
+    // Cairo global-time lock (active)
     (() => {
-      const LOCK_ENABLED = false;
+      const LOCK_ENABLED = true;
       const UNLOCK_MS = Date.parse("2026-12-31T23:50:00+02:00");
       const overlay = document.getElementById("manoshty-lock");
       const statusEl = document.getElementById("lock-status");
