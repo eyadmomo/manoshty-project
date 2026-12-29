@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>THE MANOSHTY PROJECT — The Year in My Heart (2026 → 2027)</title>
+  <style>
+    :root {
+      --bg-1: #090612;
+      --bg-2: #1c1038;
+      --card: rgba(255, 255, 255, 0.065);
+      --border: rgba(255, 255, 255, 0.16);
+      --accent: #b88cff;
+      --rose: #ff7eb6;
+      --gold: #ffd49e;
+      --text: #f7f4ff;
+      --muted: rgba(247, 244, 255, 0.74);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      background: radial-gradient(circle at 50% 10%, #2a1654, var(--bg-2) 45%, var(--bg-1) 82%);
+      color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    }
+
+    /* Ambient floating stars & glow */
+    .ambient-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.35;
+      animation: orbFloat 12s ease-in-out infinite alternate;
+    }
+    .orb.one { width: 260px; height: 260px; background: var(--accent); top: -60px; left: -60px; }
+    .orb.two { width: 240px; height: 240px; background: var(--rose); bottom: -70px; right: -50px; animation-delay: -5s; }
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(26px, 34px) scale(1.12); }
+    }
+    .twinkle-dot {
+      position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff;
+      box-shadow: 0 0 8px rgba(255,255,255,.8);
+      animation: twinkle var(--d, 3.5s) ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.15; transform: scale(0.7); }
+      50% { opacity: 0.95; transform: scale(1.35); }
+    }
+
+    .app { position: relative; z-index: 1; height: 100dvh; display: flex; flex-direction: column; max-width: 520px; margin: 0 auto; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 6px; z-index: 20; }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 18px; cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+    .progress-wrap { height: 4px; background: rgba(255,255,255,0.12); margin: 0 16px; border-radius: 999px; overflow: hidden; }
+    .progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--rose), var(--gold));
+      box-shadow: 0 0 12px rgba(255, 126, 182, 0.65);
+      transition: width .45s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .stage { position: relative; flex: 1; overflow: hidden; touch-action: pan-y; perspective: 1200px; }
+    .chapter {
+      position: absolute; inset: 0; padding: 18px 18px 24px; overflow-y: auto;
+      opacity: 0;
+      transform: translate3d(100%, 0, 0) scale(0.96);
+      pointer-events: none;
+      transition:
+        transform .52s cubic-bezier(.22, 1, .36, 1),
+        opacity .42s ease;
+      display: flex; flex-direction: column; justify-content: center; gap: 14px;
+      will-change: transform, opacity;
+    }
+    .chapter.active {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      pointer-events: auto;
+    }
+    .chapter.prev {
+      opacity: 0;
+      transform: translate3d(-42%, 0, 0) scale(0.94);
+    }
+    .chapter.from-left {
+      transform: translate3d(-100%, 0, 0) scale(0.96);
+    }
+    .chapter.active .glass {
+      animation: cardRise .55s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    @keyframes cardRise {
+      0% { transform: translateY(18px) scale(0.98); filter: blur(4px); }
+      100% { transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    .glass {
+      background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+      padding: 22px 20px; backdrop-filter: blur(18px); text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.12);
+    }
+    .kicker { font-size: 11px; letter-spacing: 2.2px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+    h1, h2 { margin: 0 0 8px; line-height: 1.3; }
+    p { margin: 0; color: var(--muted); line-height: 1.75; font-size: 15px; }
+    [dir="auto"] { unicode-bidi: plaintext; }
+
+    /* Drawer */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.62); z-index: 50; display: none; backdrop-filter: blur(4px); }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; left: 0; bottom: 0; width: 280px; max-width: 82vw;
+      background: #120b24; border-right: 1px solid var(--border); padding: 20px; z-index: 60;
+      transform: translateX(-100%); transition: transform .36s cubic-bezier(.22, 1, .36, 1); overflow-y: auto;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-item {
+      width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 6px;
+      border-radius: 12px; border: 1px solid transparent; background: rgba(255,255,255,.04);
+      color: var(--text); cursor: pointer; font-size: 13px; transition: .2s ease;
+    }
+    .drawer-item.active { border-color: var(--accent); background: rgba(184,140,255,.18); }
+
+    /* Wrapped Deck */
+    .deck-card { min-height: 245px; display: flex; flex-direction: column; justify-content: center; gap: 10px; transition: transform .32s cubic-bezier(.22,1,.36,1), opacity .28s ease; }
+    .deck-card.swapping { opacity: 0.25; transform: scale(0.95) translateX(var(--deck-shift, 18px)); }
+    .deck-controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 12px; }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.25); transition: all .3s ease; }
+    .dot.active { width: 24px; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--rose)); }
+
+    /* Fox Merge */
+    .fox-stage {
+      position: relative; height: 220px; border-radius: 18px; overflow: hidden;
+      background: radial-gradient(circle, rgba(184,140,255,.18), rgba(0,0,0,.45));
+      display: flex; align-items: center; justify-content: center;
+    }
+    .fox-layer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transition: opacity .18s ease, transform .18s ease, filter .2s ease; }
+    .fox-split-wrap { display: flex; align-items: center; gap: 64px; font-size: 46px; transition: gap .12s ease-out; }
+    .fox-heart { font-size: 28px; filter: drop-shadow(0 0 12px rgba(255,126,182,.85)); transition: transform .15s ease; }
+    .fox-layer img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    input[type="range"] { width: 100%; accent-color: var(--rose); margin-top: 12px; }
+
+    /* Letter Book 3D */
+    .book-modal {
+      position: fixed; inset: 0; background: rgba(5,3,12,.92); z-index: 80;
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      padding: 18px; gap: 14px; perspective: 1200px; backdrop-filter: blur(8px);
+    }
+    .book-modal.open { display: flex; animation: fadeIn .3s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .book-sheet {
+      width: 100%; max-width: 420px; height: 66dvh; border-radius: 18px; overflow: hidden;
+      background: #17102c; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+      transform-style: preserve-3d; transition: transform .48s cubic-bezier(.22, 1, .36, 1), opacity .3s ease;
+      box-shadow: 0 24px 60px rgba(0,0,0,.6);
+    }
+    .book-sheet img { width: 100%; height: 100%; object-fit: contain; }
+
+    /* Constellation */
+    svg.sky { width: 100%; height: 240px; border-radius: 18px; background: rgba(0,0,0,.38); border: 1px solid var(--border); }
+    .star { fill: #fff; cursor: pointer; transition: transform .25s ease, fill .25s ease; transform-box: fill-box; transform-origin: center; }
+    .star:hover, .star.lit { fill: var(--rose); transform: scale(1.35); filter: drop-shadow(0 0 8px var(--rose)); }
+
+    /* Audio */
+    .player-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      padding: 10px 16px; border-radius: 14px; border: 1px solid var(--border);
+      background: rgba(255,255,255,.08); color: var(--text); cursor: pointer; font-size: 14px;
+      transition: transform .18s ease, box-shadow .25s ease, background .2s ease;
+    }
+    .btn:active { transform: scale(0.94); }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--rose));
+      color: #090612; font-weight: 700; border: none;
+      box-shadow: 0 8px 24px rgba(255, 126, 182, 0.3);
+    }
+
+    /* Countdown */
+    .countdown-num { font-size: 62px; font-weight: 800; color: var(--rose); text-shadow: 0 0 28px rgba(255,126,182,.65); animation: pulse 1s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.16); } }
+
+    /* Bottom Nav (LTR) */
+    .bottombar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 16px 18px; z-index: 20;
+    }
+    .pill { flex: 1; text-align: center; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    body.pure-mode .proto-only { display: none !important; }
+
+    /* Lock Overlay */
+    #manoshty-lock {
+      position: fixed; inset: 0; z-index: 99999; display: none; align-items: center; justify-content: center;
+      padding: 24px; background: radial-gradient(circle at top, #24154b, #090612 70%); color: #fff; text-align: center;
+    }
+    .lock-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; direction: ltr; font-variant-numeric: tabular-nums; }
+    .lock-cell { padding: 12px 6px; border-radius: 14px; background: rgba(0,0,0,.35); }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" id="ambientBg">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+  </div>
+
+  <div class="app">
+    <div class="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="Menu">≡</button>
+      <div class="proto-only" style="font-size:12px;opacity:.75;">PROTOTYPE</div>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+    <main class="stage" id="stage">
+      <!-- 01 -->
+      <section class="chapter active" data-title="البداية">
+        <div class="glass">
+          <div class="kicker">THE MANOSHTY PROJECT · 2026 → 2027</div>
+          <h1>The Year in My Heart</h1>
+          <p dir="auto">From a Random Beginning to Something Real 🥹❤️</p>
+          <p dir="auto" style="margin-top:10px;">يمكن حكايتنا بدأت بالصدفة… لكن مكانتك عندي مش صدفة.</p>
+        </div>
+      </section>
+
+      <!-- 02 -->
+      <section class="chapter" data-title="سنتك في قلبي">
+        <div class="kicker" style="text-align:center;">2026 WRAPPED</div>
+        <div class="glass deck-card" id="wrappedCard">
+          <div class="kicker" id="wrappedTag">01 · البداية</div>
+          <h2 id="wrappedTitle">مكنتش متخيل</h2>
+          <p id="wrappedBody" dir="auto"></p>
+        </div>
+        <div class="deck-controls">
+          <button class="btn" id="prevCard">‹</button>
+          <div class="dots" id="wrappedDots"></div>
+          <button class="btn" id="nextCard">›</button>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section class="chapter" data-title="عالمنا الصغير">
+        <div class="glass">
+          <div class="kicker">CHAPTER 03</div>
+          <h2>عالمنا الصغير</h2>
+          <img id="snapImg" src="assets/images/snap-avatar.png" alt="Snap" style="width:100%;max-height:240px;object-fit:contain;border-radius:14px;margin:10px 0;" />
+          <p dir="auto">تفاصيل صغيرة أي حد يشوفها عادية، لكنها لينا ليها معنى كبير 🥹</p>
+          <label class="btn proto-only" style="margin-top:12px;display:inline-block;">
+            تجربة صورة سناب <input type="file" accept="image/*" hidden onchange="previewAsset(this,'snapImg')" />
+          </label>
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section class="chapter" data-title="تعلبي وتعلبتك">
+        <div class="glass">
+          <div class="kicker">CHAPTER 04</div>
+          <h2>تعلبي وتعلبتك</h2>
+          <div class="fox-stage">
+            <div class="fox-layer" id="foxSplit">
+              <div class="fox-split-wrap" id="foxPair">
+                <span>🦊</span>
+                <span class="fox-heart" id="foxHeart">💜</span>
+                <span>🦊</span>
+              </div>
+            </div>
+            <div class="fox-layer" id="foxMerged" style="opacity:0;transform:scale(0.92);">
+              <img src="assets/images/fox-merged.png" alt="Merged" onerror="this.parentElement.innerHTML='<div style=&quot;font-size:54px;filter:drop-shadow(0 0 18px rgba(255,126,182,.85));&quot;>🦊👑💜</div>'" />
+            </div>
+          </div>
+          <input type="range" id="foxSlider" min="0" max="100" value="0" />
+          <p dir="auto" style="margin-top:10px;">علاقتنا فيها صداقة وقرب وحنية وحب، وكل ده متداخل بطريقة تخصنا إحنا الاتنين 🫀</p>
+        </div>
+      </section>
+
+      <!-- 05 -->
+      <section class="chapter" data-title="الجوابات">
+        <div class="glass">
+          <div class="kicker">CHAPTER 05 · 4 PAGES</div>
+          <h2>أظرف خط الإيد</h2>
+          <p dir="auto">افتحي الكتاب وقلّبي الورق صفحة صفحة.</p>
+          <div class="player-row">
+            <button class="btn primary" onclick="openBook('first', 0)">فتح الجوابات ✉️</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 -->
+      <section class="chapter" data-title="الحاجات الصغيرة">
+        <div class="glass">
+          <div class="kicker">♎ الميزان · 2/10</div>
+          <h2>الحاجات الصغيرة</h2>
+          <svg class="sky" viewBox="0 0 320 220" id="libraSky">
+            <polyline points="60,70 160,40 260,70 160,150 60,185 260,185" fill="none" stroke="rgba(184,140,255,.55)" stroke-width="2" stroke-dasharray="4 4" />
+            <circle class="star" cx="60" cy="70" r="7" data-note="إنك محترمة أوي ✨" />
+            <circle class="star" cx="160" cy="40" r="7" data-note="إنتِ الوحيدة اللي معاكي مفتاح قلبي 🔑❤️" />
+            <circle class="star" cx="260" cy="70" r="7" data-note="إنك بتحبيني وأنا بحبك 🥹❤️" />
+            <circle class="star" cx="160" cy="150" r="7" data-note="بتلاحظي لما أكون متضايق وتسأليني مالك" />
+            <circle class="star" cx="60" cy="185" r="7" data-note="أكتر حد بقدر أكون على طبيعتي معاه" />
+            <circle class="star" cx="160" cy="185" r="7" data-note="إنتِ صاحبتي قبل ما تكوني حبيبتي" />
+            <circle class="star" cx="260" cy="185" r="7" data-note="الاهتمام والاحتواء والثقة اللي بينا" />
+          </svg>
+          <p id="starNote" dir="auto" style="margin-top:10px;">دوسي على أي نجمة عشان تقرأي 🥹</p>
+        </div>
+      </section>
+
+      <!-- 07 -->
+      <section class="chapter" data-title="Our Soundtrack">
+        <div class="glass">
+          <div class="kicker">CHAPTER 07</div>
+          <h2>Our Soundtrack</h2>
+          <p id="trackLabel">Hasseeny — Constant 100% Volume</p>
+          <audio id="bgm" src="assets/audio/hasseeny.mp3" preload="auto" loop></audio>
+          <div class="player-row">
+            <button class="btn primary" id="playBtn" onclick="togglePlay()">Play</button>
+            <button class="btn" id="muteBtn" onclick="toggleMute()">Mute</button>
+            <label class="btn proto-only">Load MP3 <input type="file" accept="audio/*" hidden onchange="loadAudioFile(this)" /></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 -->
+      <section class="chapter" data-title="كلمات مستخبية">
+        <div class="glass">
+          <div class="kicker">CHAPTER 08</div>
+          <p dir="auto">منوشتي مش مجرد اسم دلع أو شخص موجود في يومي وخلاص. هي إنسانة بقيت مرتبطة عندي بذكريات ومشاعر وتفاصيل كتير.</p>
+        </div>
+      </section>
+
+      <!-- 09 -->
+      <section class="chapter" data-title="التشويق">
+        <div class="glass">
+          <div class="kicker">CHAPTER 09</div>
+          <p dir="auto">مستوى حبي ليكي عمره ما يوصفه كلام 🥹❤️</p>
+        </div>
+      </section>
+
+      <!-- 10 -->
+      <section class="chapter" data-title="المفاجأة">
+        <div class="glass">
+          <div class="kicker">PLOT TWIST</div>
+          <p dir="auto">كنتِ فاكرة إن خلاص؟ لسه المفاجأة جاية…</p>
+          <div class="countdown-num" id="twistCount">3</div>
+          <button class="btn primary" onclick="startTwist()">ابدأي العد</button>
+        </div>
+      </section>
+
+      <!-- 11 -->
+      <section class="chapter" data-title="الجواب الأخير">
+        <div class="glass">
+          <div class="kicker">CHAPTER 11 · 7 PAGES</div>
+          <h2>الجواب الأخير</h2>
+          <p dir="auto">كل تفصيلة فكرت فيها كانت عشانك إنتِ 🫀</p>
+          <div class="player-row">
+            <button class="btn primary" onclick="openBook('final', 0)">افتحي الجواب الأخير 💌</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12 -->
+      <section class="chapter" data-title="Midnight Finale">
+        <div class="glass">
+          <div class="kicker">2027</div>
+          <h2>Happy New Year, my dear 🥹❤️</h2>
+          <p dir="auto">يا منوشتي، يمكن حكايتنا بدأت بالصدفة، لكن مكانتك عندي مش صدفة. إنتِ بقيتي جزء من حكاية أنا عايز أفتكرها وأحتفظ بكل تفاصيلها، وكل اللي نفسي فيه إنك لما تشوفي الحاجة دي، تحسي قد إيه إنتِ غالية عندي. ❤️</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottombar">
+      <button class="btn" id="prevBtn">‹ Previous</button>
+      <div class="pill" id="chapterPill">1 / 12 · البداية</div>
+      <button class="btn" id="nextBtn">Next ›</button>
+    </nav>
+  </div>
+
+  <!-- Drawer -->
+  <div class="drawer-backdrop" id="backdrop" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="drawer">
+    <h3 style="margin:0 0 12px;">Chapters</h3>
+    <div id="drawerList"></div>
+    <button class="btn" style="width:100%;margin-top:12px;" onclick="togglePureMode()">Toggle Pure Mode</button>
+  </aside>
+
+  <!-- 3D Book Viewer -->
+  <div class="book-modal" id="bookModal">
+    <div class="book-sheet" id="bookSheet"><img id="bookImg" src="assets/letters/page-1.jpg" alt="Letter" /></div>
+    <div class="player-row">
+      <button class="btn" onclick="turnPage(-1)">‹ Prev</button>
+      <span id="bookCounter" style="align-self:center;font-size:13px;">1 / 4</span>
+      <button class="btn primary" onclick="turnPage(1)">Next ›</button>
+      <button class="btn" onclick="closeBook()">Close</button>
+    </div>
+  </div>
+
+  <!-- Cairo Global-Time Lock -->
+  <div id="manoshty-lock">
+    <div style="max-width:380px;width:100%;padding:28px 22px;border-radius:24px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);backdrop-filter:blur(14px);">
+      <div style="font-size:12px;letter-spacing:2px;opacity:.75;margin-bottom:8px;">AFRICA / CAIRO · UTC+2</div>
+      <h2 style="margin:0 0 8px;font-size:22px;">لسه بدري يا منوشتي 🥹❤️</h2>
+      <p style="margin:0 0 20px;font-size:14px;opacity:.85;">المفاجأة هتفتح يوم 31/12 الساعة 11:50 PM بتوقيت مصر</p>
+      <div class="lock-grid">
+        <div class="lock-cell"><strong id="t-d" style="display:block;font-size:20px;">00</strong><small>D</small></div>
+        <div class="lock-cell"><strong id="t-h" style="display:block;font-size:20px;">00</strong><small>H</small></div>
+        <div class="lock-cell"><strong id="t-m" style="display:block;font-size:20px;">00</strong><small>M</small></div>
+        <div class="lock-cell"><strong id="t-s" style="display:block;font-size:20px;">00</strong><small>S</small></div>
+      </div>
+      <p id="lock-status" style="margin:14px 0 0;font-size:12px;opacity:.65;">جاري مزامنة الوقت العالمي...</p>
+    </div>
+  </div>
+
+  <script>
+    // Ambient stars
+    (() => {
+      const bg = document.getElementById("ambientBg");
+      for (let i = 0; i < 24; i++) {
+        const d = document.createElement("div");
+        d.className = "twinkle-dot";
+        d.style.left = `${Math.random() * 100}%`;
+        d.style.top = `${Math.random() * 100}%`;
+        d.style.setProperty("--d", `${2.5 + Math.random() * 4}s`);
+        d.style.animationDelay = `${-Math.random() * 4}s`;
+        bg.appendChild(d);
+      }
+    })();
+
+    const PROTOTYPE_MODE = false;
+    if (!PROTOTYPE_MODE) document.body.classList.add("pure-mode");
+    function togglePureMode() { document.body.classList.toggle("pure-mode"); }
+
+    const chapters = Array.from(document.querySelectorAll(".chapter"));
+    let current = 0;
+    const progressBar = document.getElementById("progressBar");
+    const chapterPill = document.getElementById("chapterPill");
+    const drawerList = document.getElementById("drawerList");
+
+    chapters.forEach((ch, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "drawer-item";
+      btn.textContent = `${String(idx + 1).padStart(2, "0")} · ${ch.dataset.title}`;
+      btn.onclick = () => { goTo(idx); closeDrawer(); };
+      drawerList.appendChild(btn);
+    });
+
+    function goTo(idx) {
+      if (idx < 0 || idx >= chapters.length || idx === current) return;
+      const forward = idx > current;
+      const outgoing = chapters[current];
+      const incoming = chapters[idx];
+
+      incoming.classList.remove("prev", "active", "from-left");
+      if (!forward) incoming.classList.add("from-left");
+      void incoming.offsetWidth;
+
+      outgoing.classList.remove("active", "from-left");
+      outgoing.classList.add("prev");
+      incoming.classList.remove("from-left");
+      incoming.classList.add("active");
+
+      current = idx;
+      progressBar.style.width = `${((current + 1) / chapters.length) * 100}%`;
+      chapterPill.textContent = `${current + 1} / ${chapters.length} · ${chapters[current].dataset.title}`;
+      Array.from(drawerList.children).forEach((el, i) => el.classList.toggle("active", i === current));
+    }
+
+    document.getElementById("prevBtn").onclick = () => goTo(current - 1);
+    document.getElementById("nextBtn").onclick = () => goTo(current + 1);
+    document.getElementById("menuBtn").onclick = () => {
+      document.getElementById("drawer").classList.add("open");
+      document.getElementById("backdrop").classList.add("open");
+    };
+    function closeDrawer() {
+      document.getElementById("drawer").classList.remove("open");
+      document.getElementById("backdrop").classList.remove("open");
+    }
+
+    // LTR Swipe
+    let sx = 0, sy = 0;
+    const stage = document.getElementById("stage");
+    stage.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    stage.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) goTo(current + 1);
+        else goTo(current - 1);
+      }
+    }, { passive: true });
+
+    // 2026 Wrapped Deck
+    const wrappedData = [
+      { tag: "01 · البداية", title: "ما كنتش متخيل", body: "مكنتش متخيل وقتها إن البنت دي هتبقى بالشكل ده في حياتي، وإن علاقتنا هتتطور من مجرد معرفة عادية لحاجة غالية ومميزة بالشكل ده. 🫀" },
+      { tag: "02 · التغيير", title: "أهم حاجة اتغيرت", body: "بقت مش مجرد واحدة أعرفها في المدرسة؛ بقت شخص قريب مني، يلاحظ لما أكون متضايق ويسألني مالك. 🥹" },
+      { tag: "03 · الإحساس", title: "الراحة والأمان", body: "الحب بالنسبة لي مش كلمة «بحبك» وبس، لكنه اهتمام واحتواء واحترام وثقة. 💜" },
+      { tag: "04 · اللي جاي", title: "حكاية بتتكتب", body: "أنا مش عايز أحكي قصة بدأت وانتهت، أنا عايز أوثّق حكاية لسه بتتكتب. ✨" }
+    ];
+    let wIdx = 0;
+    const dotsEl = document.getElementById("wrappedDots");
+    const wrappedCard = document.getElementById("wrappedCard");
+    wrappedData.forEach((_, i) => {
+      const d = document.createElement("div"); d.className = "dot"; dotsEl.appendChild(d);
+    });
+    function renderWrapped(dir = 1) {
+      wrappedCard.style.setProperty("--deck-shift", `${dir * 20}px`);
+      wrappedCard.classList.add("swapping");
+      setTimeout(() => {
+        const item = wrappedData[wIdx];
+        document.getElementById("wrappedTag").textContent = item.tag;
+        document.getElementById("wrappedTitle").textContent = item.title;
+        document.getElementById("wrappedBody").textContent = item.body;
+        Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle("active", i === wIdx));
+        wrappedCard.classList.remove("swapping");
+      }, 150);
+    }
+    document.getElementById("prevCard").onclick = () => { wIdx = (wIdx - 1 + wrappedData.length) % wrappedData.length; renderWrapped(-1); };
+    document.getElementById("nextCard").onclick = () => { wIdx = (wIdx + 1) % wrappedData.length; renderWrapped(1); };
+    renderWrapped(1);
+
+    // Fox merge slider
+    const foxSlider = document.getElementById("foxSlider");
+    foxSlider.addEventListener("input", () => {
+      const v = Number(foxSlider.value) / 100;
+      const gap = Math.round(64 * (1 - v));
+      document.getElementById("foxPair").style.gap = `${gap}px`;
+      document.getElementById("foxHeart").style.transform = `scale(${1 + v * 0.45})`;
+      document.getElementById("foxSplit").style.opacity = String(Math.max(0, 1 - v * 1.15));
+      const merged = document.getElementById("foxMerged");
+      merged.style.opacity = String(v);
+      merged.style.transform = `scale(${0.92 + v * 0.08})`;
+    });
+
+    // Stars
+    document.querySelectorAll(".star").forEach(st => {
+      st.addEventListener("click", () => {
+        st.classList.add("lit");
+        document.getElementById("starNote").textContent = st.dataset.note;
+      });
+    });
+
+    // Audio (constant 100% volume)
+    const bgm = document.getElementById("bgm");
+    bgm.volume = 1;
+    function togglePlay() {
+      if (bgm.paused) { bgm.play().catch(() => {}); document.getElementById("playBtn").textContent = "Pause"; }
+      else { bgm.pause(); document.getElementById("playBtn").textContent = "Play"; }
+    }
+    function toggleMute() {
+      bgm.muted = !bgm.muted;
+      document.getElementById("muteBtn").textContent = bgm.muted ? "Unmute" : "Mute";
+    }
+    function loadAudioFile(input) {
+      if (input.files && input.files[0]) { bgm.src = URL.createObjectURL(input.files[0]); bgm.play().catch(() => {}); }
+    }
+    function previewAsset(input, imgId) {
+      if (input.files && input.files[0]) document.getElementById(imgId).src = URL.createObjectURL(input.files[0]);
+    }
+
+    // Book viewer (separate decks: Ch 05 = 4 pages, Ch 11 = 7 pages)
+    const letterDecks = {
+      first: [
+        "assets/letters/page-1.jpg",
+        "assets/letters/page-2.jpg",
+        "assets/letters/page-3.jpg",
+        "assets/letters/page-4.jpg"
+      ],
+      final: [
+        "assets/letters/final-1.jpg",
+        "assets/letters/final-2.jpg",
+        "assets/letters/final-3.jpg",
+        "assets/letters/final-4.jpg",
+        "assets/letters/final-5.jpg",
+        "assets/letters/final-6.jpg",
+        "assets/letters/final-7.jpg"
+      ]
+    };
+    let activeDeck = letterDecks.first;
+    let pIdx = 0;
+
+    function openBook(deckName = "first", i = 0) {
+      activeDeck = letterDecks[deckName] || letterDecks.first;
+      pIdx = i;
+      renderBook();
+      document.getElementById("bookModal").classList.add("open");
+    }
+    function closeBook() { document.getElementById("bookModal").classList.remove("open"); }
+    function renderBook() {
+      document.getElementById("bookImg").src = activeDeck[pIdx];
+      document.getElementById("bookCounter").textContent = `${pIdx + 1} / ${activeDeck.length}`;
+    }
+    function turnPage(dir) {
+      const next = pIdx + dir;
+      if (next >= activeDeck.length) { closeBook(); return; }
+      if (next < 0) return;
+      const sheet = document.getElementById("bookSheet");
+      sheet.style.opacity = "0.2";
+      sheet.style.transform = `rotateY(${dir > 0 ? -36 : 36}deg) scale(0.95)`;
+      setTimeout(() => {
+        pIdx = next;
+        renderBook();
+        sheet.style.opacity = "1";
+        sheet.style.transform = "rotateY(0deg) scale(1)";
+      }, 220);
+    }
+
+    // Twist countdown
+    function startTwist() {
+      let n = 3;
+      const el = document.getElementById("twistCount");
+      el.textContent = n;
+      const iv = setInterval(() => {
+        n--;
+        if (n <= 0) { clearInterval(iv); el.textContent = "✨"; setTimeout(() => goTo(10), 650); }
+        else el.textContent = n;
+      }, 850);
+    }
+
+    // Cairo global-time lock (temporarily suspended until final launch)
+    (() => {
+      const LOCK_ENABLED = false;
+      const UNLOCK_MS = Date.parse("2026-12-31T23:50:00+02:00");
+      const overlay = document.getElementById("manoshty-lock");
+      const statusEl = document.getElementById("lock-status");
+      let offsetMs = null;
+
+      if (!LOCK_ENABLED) {
+        overlay.style.display = "none";
+        return;
+      }
+
+      async function syncGlobalTime() {
+        try {
+          const res = await fetch(window.location.href, { method: "HEAD", cache: "no-store" });
+          const dateHeader = res.headers.get("date");
+          if (dateHeader) {
+            const serverMs = Date.parse(dateHeader);
+            if (!Number.isNaN(serverMs)) {
+              offsetMs = serverMs - Date.now();
+              statusEl.textContent = "متزامن مع توقيت السيرفر (مصر)";
+              return;
+            }
+          }
+        } catch (_) {}
+        statusEl.textContent = "تعذر تأكيد وقت الشبكة — القفل مستمر";
+      }
+      const pad = n => String(Math.max(0, n)).padStart(2, "0");
+      function tick() {
+        if (offsetMs === null) { overlay.style.display = "flex"; return; }
+        const diff = UNLOCK_MS - (Date.now() + offsetMs);
+        if (diff <= 0) { overlay.style.display = "none"; return; }
+        overlay.style.display = "flex";
+        document.getElementById("t-d").textContent = pad(Math.floor(diff / 86400000));
+        document.getElementById("t-h").textContent = pad(Math.floor((diff % 86400000) / 3600000));
+        document.getElementById("t-m").textContent = pad(Math.floor((diff % 3600000) / 60000));
+        document.getElementById("t-s").textContent = pad(Math.floor((diff % 60000) / 1000));
+      }
+      syncGlobalTime().then(tick);
+      setInterval(tick, 1000);
+      setInterval(syncGlobalTime, 60000);
+    })();
+
+    progressBar.style.width = `${(1 / chapters.length) * 100}%`;
+    Array.from(drawerList.children)[0].classList.add("active");
+  </script>
+</body>
+</html>
