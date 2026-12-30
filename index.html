@@ -348,7 +348,7 @@
       <!-- 11 -->
       <section class="chapter" data-title="الجواب الأخير">
         <div class="glass">
-          <div class="kicker">CHAPTER 11 · 7 PAGES</div>
+          <div class="kicker">CHAPTER 11 · 8 PAGES</div>
           <h2>الجواب الأخير</h2>
           <p dir="auto">كل تفصيلة فكرت فيها كانت عشانك إنتِ 🫀</p>
           <div class="player-row">
@@ -576,7 +576,7 @@
       if (input.files && input.files[0]) document.getElementById(imgId).src = URL.createObjectURL(input.files[0]);
     }
 
-    // Book viewer (separate decks: Ch 05 = 4 pages, Ch 11 = 7 pages)
+    // Book viewer (separate decks: Ch 05 = 4 pages, Ch 11 = 8 pages)
     const letterDecks = {
       first: [
         "assets/letters/page-1.jpg",
@@ -591,7 +591,8 @@
         "assets/letters/final-4.jpg",
         "assets/letters/final-5.jpg",
         "assets/letters/final-6.jpg",
-        "assets/letters/final-7.jpg"
+        "assets/letters/final-7.jpg",
+        "assets/letters/final-8.jpg"
       ]
     };
     let activeDeck = letterDecks.first;
@@ -635,9 +636,9 @@
       }, 850);
     }
 
-    // Cairo global-time lock (active)
+    // Cairo global-time lock (temporarily disabled for final check)
     (() => {
-      const LOCK_ENABLED = true;
+      const LOCK_ENABLED = false;
       const UNLOCK_MS = Date.parse("2026-12-31T23:50:00+02:00");
       const overlay = document.getElementById("manoshty-lock");
       const statusEl = document.getElementById("lock-status");
