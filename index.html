@@ -1,687 +1,1959 @@
 <!DOCTYPE html>
-<html lang="ar" dir="ltr">
+<html lang="ar">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>THE MANOSHTY PROJECT — The Year in My Heart (2026 → 2027)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* =========================================
+       ROOT THEME & BASE RESET
+       ========================================= */
     :root {
-      --bg-1: #090612;
-      --bg-2: #1c1038;
-      --card: rgba(255, 255, 255, 0.065);
-      --border: rgba(255, 255, 255, 0.16);
-      --accent: #b88cff;
-      --rose: #ff7eb6;
-      --gold: #ffd49e;
-      --text: #f7f4ff;
-      --muted: rgba(247, 244, 255, 0.74);
+      --bg-0: #070714;
+      --bg-1: #140f2d;
+      --bg-2: #1d123a;
+      --violet: #c084fc;
+      --rose: #f472b6;
+      --text-main: #f8f5ff;
+      --text-soft: #c4b5fd;
+      --text-muted: #9d8ec7;
+      --card-bg: rgba(20, 15, 45, 0.72);
+      --card-border: rgba(192, 132, 252, 0.22);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --font-ar: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      --font-en: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     html, body {
-      margin: 0; padding: 0; height: 100%; overflow: hidden;
-      background: radial-gradient(circle at 50% 10%, #2a1654, var(--bg-2) 45%, var(--bg-1) 82%);
-      color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg-0);
+      color: var(--text-main);
+      font-family: var(--font-ar);
+      direction: ltr;
+      user-select: none;
     }
 
-    /* Ambient floating stars & glow */
-    .ambient-bg {
-      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
-    }
-    .orb {
-      position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.35;
-      animation: orbFloat 12s ease-in-out infinite alternate;
-    }
-    .orb.one { width: 260px; height: 260px; background: var(--accent); top: -60px; left: -60px; }
-    .orb.two { width: 240px; height: 240px; background: var(--rose); bottom: -70px; right: -50px; animation-delay: -5s; }
-    @keyframes orbFloat {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(26px, 34px) scale(1.12); }
-    }
-    .twinkle-dot {
-      position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff;
-      box-shadow: 0 0 8px rgba(255,255,255,.8);
-      animation: twinkle var(--d, 3.5s) ease-in-out infinite;
-    }
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.15; transform: scale(0.7); }
-      50% { opacity: 0.95; transform: scale(1.35); }
+    button, input {
+      font-family: inherit;
     }
 
-    .app { position: relative; z-index: 1; height: 100dvh; display: flex; flex-direction: column; max-width: 520px; margin: 0 auto; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 6px; z-index: 20; }
-    .icon-btn {
-      width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); font-size: 18px; cursor: pointer;
-      transition: transform .2s ease, background .2s ease;
-    }
-    .icon-btn:active { transform: scale(0.92); }
-    .progress-wrap { height: 4px; background: rgba(255,255,255,0.12); margin: 0 16px; border-radius: 999px; overflow: hidden; }
-    .progress-bar {
-      height: 100%; width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--rose), var(--gold));
-      box-shadow: 0 0 12px rgba(255, 126, 182, 0.65);
-      transition: width .45s cubic-bezier(.22, 1, .36, 1);
+    /* =========================================
+       APP SHELL & AMBIENT STARS
+       ========================================= */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      height: 100%;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: linear-gradient(165deg, var(--bg-0) 0%, var(--bg-1) 52%, var(--bg-2) 100%);
     }
 
-    .stage { position: relative; flex: 1; overflow: hidden; touch-action: pan-y; perspective: 1200px; }
-    .chapter {
-      position: absolute; inset: 0; padding: 18px 18px 24px; overflow-y: auto;
-      opacity: 0;
-      transform: translate3d(100%, 0, 0) scale(0.96);
+    .starfield {
+      position: absolute;
+      inset: 0;
       pointer-events: none;
-      transition:
-        transform .52s cubic-bezier(.22, 1, .36, 1),
-        opacity .42s ease;
-      display: flex; flex-direction: column; justify-content: center; gap: 14px;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-star {
+      position: absolute;
+      border-radius: 50%;
+      background: #ffffff;
+      opacity: 0.3;
+      animation: twinkle var(--d, 4s) ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.14; transform: scale(0.8); }
+      100% { opacity: 0.78; transform: scale(1.25); }
+    }
+
+    /* Fireworks canvas for Chapter 12 */
+    #fw-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    #fw-canvas.active { opacity: 1; }
+
+    /* =========================================
+       COUNTDOWN LOCK SCREEN OVERLAY
+       ========================================= */
+    .lock-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at 50% 35%, rgba(126, 34, 206, 0.25), rgba(7, 7, 20, 0.98) 70%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 20px;
+      gap: 18px;
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .lock-screen.unlocked {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+    .lock-orb {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #9333ea, #1e103f);
+      border: 1.5px solid rgba(244, 114, 182, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      position: relative;
+      box-shadow: 0 0 32px rgba(192, 132, 252, 0.35);
+    }
+    .lock-orb::before {
+      content: "";
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(244, 114, 182, 0.45);
+      animation: ringPulse 2s ease-out infinite;
+    }
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      width: 100%;
+      max-width: 340px;
+      direction: ltr;
+    }
+    .timer-box {
+      padding: 12px 6px;
+      border-radius: 16px;
+      background: rgba(20, 15, 45, 0.85);
+      border: 1px solid rgba(192, 132, 252, 0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .timer-val {
+      font-family: var(--font-en);
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .timer-lbl {
+      font-family: var(--font-en);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--violet);
+    }
+
+    /* =========================================
+       TOP-LEFT HAMBURGER BUTTON ONLY
+       ========================================= */
+    .menu-btn {
+      position: absolute;
+      top: max(14px, env(safe-area-inset-top));
+      left: 14px;
+      z-index: 40;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(192, 132, 252, 0.3);
+      background: rgba(12, 9, 28, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease), border-color 0.2s ease;
+    }
+    .menu-btn:active { transform: scale(0.92); }
+    .menu-btn:hover { border-color: var(--violet); }
+
+    /* =========================================
+       CHAPTER VIEWPORT & SLIDE TRANSITIONS
+       ========================================= */
+    .viewport {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .chapter {
+      position: absolute;
+      inset: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: 64px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(100%);
+      transition: transform 0.4s var(--ease), opacity 0.32s ease;
       will-change: transform, opacity;
     }
+
     .chapter.active {
       opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
       pointer-events: auto;
+      transform: translateX(0);
+      z-index: 2;
     }
-    .chapter.prev {
+    .chapter.exit-left  { opacity: 0; transform: translateX(-28%); z-index: 1; }
+    .chapter.exit-right { opacity: 0; transform: translateX(28%);  z-index: 1; }
+    .chapter.enter-right { opacity: 0; transform: translateX(100%); }
+    .chapter.enter-left  { opacity: 0; transform: translateX(-100%); }
+
+    .ch-inner {
+      width: 100%;
+      max-width: 400px;
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    /* Typography */
+    .eyebrow {
+      font-family: var(--font-en);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--violet);
+    }
+
+    .hero-title {
+      font-family: var(--font-en);
+      font-size: clamp(28px, 7.6vw, 34px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: 0.6px;
+      background: linear-gradient(135deg, #ffffff 0%, #ddd6fe 50%, var(--rose) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-family: var(--font-en);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-soft);
+      opacity: 0.9;
+    }
+
+    .ch-title {
+      font-size: clamp(23px, 6.2vw, 27px);
+      font-weight: 800;
+      line-height: 1.28;
+      color: var(--text-main);
+    }
+
+    .body-text {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--text-main);
+    }
+
+    .muted-text {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--text-soft);
+      opacity: 0.85;
+    }
+
+    /* Glass Cards */
+    .glass-card {
+      width: 100%;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      min-height: 46px;
+      padding: 11px 28px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: linear-gradient(135deg, #7e22ce 0%, var(--violet) 52%, var(--rose) 100%);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(192, 132, 252, 0.35);
+      transition: transform 0.16s var(--ease), opacity 0.2s ease;
+    }
+    .btn-primary:active { transform: scale(0.95); }
+
+    .btn-outline {
+      min-height: 36px;
+      padding: 6px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(192, 132, 252, 0.5);
+      background: rgba(20, 15, 45, 0.6);
+      color: var(--text-soft);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+    .btn-outline:active { transform: scale(0.95); }
+    .btn-outline:hover { border-color: var(--violet); color: #fff; }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(192, 132, 252, 0.14);
+      border: 1px solid rgba(192, 132, 252, 0.3);
+      color: var(--text-soft);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* =========================================
+       BOTTOM NAVIGATION BAR (STRICT LTR)
+       ========================================= */
+    .bottom-nav {
+      direction: ltr !important;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 30;
+      padding: 10px 14px max(12px, env(safe-area-inset-bottom));
+      background: rgba(7, 7, 20, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(192, 132, 252, 0.16);
+    }
+
+    .progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(192, 132, 252, 0.14);
+      direction: ltr;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 8.333%;
+      background: linear-gradient(90deg, var(--violet), var(--rose));
+      transition: width 0.35s var(--ease);
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      direction: ltr;
+    }
+
+    .nav-btn {
+      font-family: var(--font-en);
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      background: rgba(20, 15, 45, 0.8);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.14s ease;
+    }
+    .nav-btn:active:not(:disabled) { transform: scale(0.95); }
+    .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    .nav-pill {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(192, 132, 252, 0.16);
+      border-radius: var(--radius-pill);
+      padding: 6px 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* =========================================
+       CH 02: 2026 WRAPPED DECK
+       ========================================= */
+    .wrapped-deck {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(192, 132, 252, 0.26);
+      touch-action: pan-y;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+    }
+
+    .w-card {
+      position: absolute;
+      inset: 0;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
       opacity: 0;
-      transform: translate3d(-42%, 0, 0) scale(0.94);
+      pointer-events: none;
+      transform: translateX(100%);
+      transition: transform 0.38s var(--ease), opacity 0.32s ease;
     }
-    .chapter.from-left {
-      transform: translate3d(-100%, 0, 0) scale(0.96);
-    }
-    .chapter.active .glass {
-      animation: cardRise .55s cubic-bezier(.22, 1, .36, 1) both;
-    }
-    @keyframes cardRise {
-      0% { transform: translateY(18px) scale(0.98); filter: blur(4px); }
-      100% { transform: translateY(0) scale(1); filter: blur(0); }
+    .w-card.active { opacity: 1; pointer-events: auto; transform: translateX(0); }
+    .w-card.to-left { opacity: 0; transform: translateX(-100%); }
+    .w-card.to-right { opacity: 0; transform: translateX(100%); }
+    .w-card-1 { background: linear-gradient(155deg, #25144c 0%, #10102b 100%); }
+    .w-card-2 { background: linear-gradient(155deg, #361b66 0%, #5c255e 100%); }
+    .w-card-3 { background: linear-gradient(155deg, #2e1b63 0%, #6842c2 58%, #180e30 100%); }
+    .w-card-4 { background: linear-gradient(155deg, #131233 0%, #2b1a5d 60%, #140c2b 100%); }
+
+    .w-card h3 { font-size: 21px; font-weight: 800; color: #fff; }
+    .w-card p  { font-size: 14.5px; line-height: 1.75; color: #f3ecff; }
+
+    .wrapped-controls {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      direction: ltr;
+      margin-top: 2px;
     }
 
-    .glass {
-      background: var(--card); border: 1px solid var(--border); border-radius: 24px;
-      padding: 22px 20px; backdrop-filter: blur(18px); text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.12);
+    .ctrl-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(192, 132, 252, 0.34);
+      background: rgba(20, 15, 45, 0.78);
+      color: #fff;
+      font-size: 20px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
     }
-    .kicker { font-size: 11px; letter-spacing: 2.2px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
-    h1, h2 { margin: 0 0 8px; line-height: 1.3; }
-    p { margin: 0; color: var(--muted); line-height: 1.75; font-size: 15px; }
-    [dir="auto"] { unicode-bidi: plaintext; }
+    .ctrl-circle:active { transform: scale(0.92); }
 
-    /* Drawer */
-    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.62); z-index: 50; display: none; backdrop-filter: blur(4px); }
-    .drawer-backdrop.open { display: block; }
-    .drawer {
-      position: fixed; top: 0; left: 0; bottom: 0; width: 280px; max-width: 82vw;
-      background: #120b24; border-right: 1px solid var(--border); padding: 20px; z-index: 60;
-      transform: translateX(-100%); transition: transform .36s cubic-bezier(.22, 1, .36, 1); overflow-y: auto;
+    .w-dots { display: flex; align-items: center; gap: 7px; direction: ltr; }
+    .w-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(192, 132, 252, 0.28);
+      transition: width 0.25s var(--ease), background 0.25s ease;
     }
-    .drawer.open { transform: translateX(0); }
-    .drawer-item {
-      width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 6px;
-      border-radius: 12px; border: 1px solid transparent; background: rgba(255,255,255,.04);
-      color: var(--text); cursor: pointer; font-size: 13px; transition: .2s ease;
+    .w-dot.active {
+      width: 24px;
+      background: linear-gradient(90deg, var(--violet), var(--rose));
     }
-    .drawer-item.active { border-color: var(--accent); background: rgba(184,140,255,.18); }
 
-    /* Wrapped Deck */
-    .deck-card { min-height: 245px; display: flex; flex-direction: column; justify-content: center; gap: 10px; transition: transform .32s cubic-bezier(.22,1,.36,1), opacity .28s ease; }
-    .deck-card.swapping { opacity: 0.25; transform: scale(0.95) translateX(var(--deck-shift, 18px)); }
-    .deck-controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 12px; }
-    .dots { display: flex; gap: 6px; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.25); transition: all .3s ease; }
-    .dot.active { width: 24px; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--rose)); }
+    /* =========================================
+       CH 03: SNAPCHAT AVATAR
+       ========================================= */
+    .media-frame {
+      width: 100%;
+      max-width: 320px;
+      height: 290px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--card-border);
+      background: rgba(14, 10, 34, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    }
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 14px;
+    }
 
-    /* Fox Merge */
+    /* =========================================
+       CH 04: FOX MERGE SLIDER
+       ========================================= */
     .fox-stage {
-      position: relative; height: 220px; border-radius: 18px; overflow: hidden;
-      background: radial-gradient(circle, rgba(184,140,255,.18), rgba(0,0,0,.45));
-      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      height: 240px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--card-border);
+      background: radial-gradient(circle at 50% 50%, rgba(126, 34, 206, 0.22), rgba(7, 7, 20, 0.92));
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .fox-layer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transition: opacity .18s ease, transform .18s ease, filter .2s ease; }
-    .fox-split-wrap { display: flex; align-items: center; gap: 64px; font-size: 46px; transition: gap .12s ease-out; }
-    .fox-avatar { width: 68px; height: 68px; object-fit: contain; border-radius: 14px; }
-    .fox-heart { font-size: 28px; filter: drop-shadow(0 0 12px rgba(255,126,182,.85)); transition: transform .15s ease; }
-    .fox-layer img.merged-img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    input[type="range"] { width: 100%; accent-color: var(--rose); margin-top: 12px; }
+    .fox-aura {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244, 114, 182, 0.5) 0%, rgba(192, 132, 252, 0.22) 45%, transparent 72%);
+      opacity: 0;
+      transform: scale(0.5);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .fox-pair {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 14px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      direction: ltr;
+    }
+    .fox-half {
+      flex: 1;
+      height: 100%;
+      border-radius: var(--radius-md);
+      background: rgba(12, 9, 30, 0.78);
+      border: 1px solid rgba(192, 132, 252, 0.22);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      overflow: hidden;
+    }
+    .fox-half img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
+    .fox-badge {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(7, 7, 20, 0.88);
+      border: 1px solid rgba(192, 132, 252, 0.32);
+      color: var(--text-main);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .fox-merged {
+      position: absolute;
+      inset: 10px;
+      z-index: 3;
+      border-radius: 18px;
+      background: rgba(7, 7, 20, 0.94);
+      border: 1.5px solid rgba(244, 114, 182, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      opacity: 0;
+      transform: scale(0.92);
+      pointer-events: none;
+    }
+    .fox-merged img { width: 100%; height: 100%; object-fit: contain; border-radius: 12px; }
 
-    /* Letter Book 3D */
-    .book-modal {
-      position: fixed; inset: 0; background: rgba(5,3,12,.92); z-index: 80;
-      display: none; flex-direction: column; align-items: center; justify-content: center;
-      padding: 18px; gap: 14px; perspective: 1200px; backdrop-filter: blur(8px);
+    input[type="range"].fox-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      max-width: 340px;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #4c1d95 0%, var(--violet) 55%, var(--rose) 100%);
+      outline: none;
+      cursor: pointer;
+      direction: ltr;
     }
-    .book-modal.open { display: flex; animation: fadeIn .3s ease; }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    input[type="range"].fox-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff, #e9d5ff 60%, var(--rose));
+      border: 2px solid #fff;
+      box-shadow: 0 0 12px rgba(244, 114, 182, 0.6);
+      cursor: pointer;
+    }
+
+    /* =========================================
+       CH 05 & 11: WAX ENVELOPES & 3D BOOK
+       ========================================= */
+    .envelope-btn {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      height: 192px;
+      border-radius: 20px;
+      border: 1px solid rgba(192, 132, 252, 0.36);
+      background: linear-gradient(155deg, #27154e 0%, #110b27 100%);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 20px 16px;
+      color: var(--text-main);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s var(--ease);
+    }
+    .envelope-btn:active { transform: scale(0.97); }
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      background: linear-gradient(180deg, #4c1d95 0%, #2a1554 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 94%);
+    }
+    .wax-seal {
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #f9a8d4, #9d174d);
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      z-index: 2;
+      box-shadow: 0 4px 16px rgba(244, 114, 182, 0.45);
+    }
+    .env-label { position: relative; z-index: 2; font-size: 13.5px; font-weight: 700; }
+
+    /* Fullscreen 3D Book Overlay */
+    .book-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      background: rgba(7, 7, 20, 0.97);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 16px;
+      gap: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.95);
+      transition: opacity 0.28s ease, transform 0.28s var(--ease);
+    }
+    .book-overlay.open { opacity: 1; pointer-events: auto; transform: scale(1); }
+    .book-top {
+      width: 100%;
+      max-width: 390px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      direction: ltr;
+    }
+    .icon-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(192, 132, 252, 0.34);
+      background: rgba(20, 15, 45, 0.9);
+      color: #fff;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .book-stage {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      height: 62vh;
+      max-height: 500px;
+      perspective: 1400px;
+      border-radius: 18px;
+      border: 1px solid rgba(192, 132, 252, 0.26);
+      background: #0d0921;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      touch-action: pan-y;
+    }
     .book-sheet {
-      width: 100%; max-width: 420px; height: 66dvh; border-radius: 18px; overflow: hidden;
-      background: #17102c; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
-      transform-style: preserve-3d; transition: transform .48s cubic-bezier(.22, 1, .36, 1), opacity .3s ease;
-      box-shadow: 0 24px 60px rgba(0,0,0,.6);
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
     }
-    .book-sheet img { width: 100%; height: 100%; object-fit: contain; }
+    .book-sheet img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
+    .flip-next-out { animation: pageOutNext 0.22s ease-in forwards; }
+    .flip-next-in  { animation: pageInNext 0.32s var(--ease) forwards; }
+    .flip-prev-out { animation: pageOutPrev 0.22s ease-in forwards; }
+    .flip-prev-in  { animation: pageInPrev 0.32s var(--ease) forwards; }
+    @keyframes pageOutNext { from { transform: rotateY(0); opacity: 1; } to { transform: rotateY(-58deg); opacity: 0; } }
+    @keyframes pageInNext  { from { transform: rotateY(58deg); opacity: 0; } to { transform: rotateY(0); opacity: 1; } }
+    @keyframes pageOutPrev { from { transform: rotateY(0); opacity: 1; } to { transform: rotateY(58deg); opacity: 0; } }
+    @keyframes pageInPrev  { from { transform: rotateY(-58deg); opacity: 0; } to { transform: rotateY(0); opacity: 1; } }
 
-    /* Constellation */
-    svg.sky { width: 100%; height: 240px; border-radius: 18px; background: rgba(0,0,0,.38); border: 1px solid var(--border); }
-    .star { fill: #fff; cursor: pointer; transition: transform .25s ease, fill .25s ease; transform-box: fill-box; transform-origin: center; }
-    .star:hover, .star.lit { fill: var(--rose); transform: scale(1.35); filter: drop-shadow(0 0 8px var(--rose)); }
+    .tap-zone { position: absolute; top: 0; bottom: 0; width: 28%; z-index: 6; cursor: pointer; }
+    .tap-zone.left { left: 0; }
+    .tap-zone.right { right: 0; }
 
-    /* Audio */
-    .player-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-    .btn {
-      padding: 10px 16px; border-radius: 14px; border: 1px solid var(--border);
-      background: rgba(255,255,255,.08); color: var(--text); cursor: pointer; font-size: 14px;
-      transition: transform .18s ease, box-shadow .25s ease, background .2s ease;
+    /* =========================================
+       CH 06: LIBRA CONSTELLATION SKY
+       ========================================= */
+    .constellation-box {
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 320 / 245;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--card-border);
+      background: radial-gradient(circle at 50% 45%, rgba(126, 34, 206, 0.24), rgba(7, 7, 20, 0.94));
+      overflow: hidden;
     }
-    .btn:active { transform: scale(0.94); }
-    .btn.primary {
-      background: linear-gradient(135deg, var(--accent), var(--rose));
-      color: #090612; font-weight: 700; border: none;
-      box-shadow: 0 8px 24px rgba(255, 126, 182, 0.3);
+    .constellation-box svg { width: 100%; height: 100%; display: block; }
+    .c-line { stroke: rgba(192, 132, 252, 0.36); stroke-width: 1.5; stroke-linecap: round; transition: stroke 0.25s ease; }
+    .c-line.lit { stroke: rgba(244, 114, 182, 0.95); stroke-width: 2.2; }
+    .c-star { cursor: pointer; }
+    .c-star-ring { fill: rgba(192, 132, 252, 0.22); transition: all 0.25s ease; }
+    .c-star.lit .c-star-ring { fill: rgba(244, 114, 182, 0.44); }
+    .c-star-dot { fill: #ffffff; }
+    .c-star.lit .c-star-dot { fill: #fdf2f8; }
+
+    /* =========================================
+       CH 07: ENGLISH SOUNDTRACK PLAYER
+       ========================================= */
+    .player-card {
+      width: 100%;
+      max-width: 340px;
+      padding: 26px 20px;
+      border-radius: 26px;
+      background: linear-gradient(160deg, rgba(28, 17, 56, 0.88), rgba(9, 8, 24, 0.95));
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      direction: ltr;
+      font-family: var(--font-en);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+    .vinyl {
+      position: relative;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #9333ea 0%, #24124a 62%, #070714 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+    }
+    .vinyl::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      border-top-color: var(--violet);
+      border-right-color: var(--rose);
+      animation: spin 5s linear infinite;
+      animation-play-state: paused;
+    }
+    .vinyl.playing::before { animation-play-state: running; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .player-btns { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+    .p-play {
+      min-width: 96px;
+      min-height: 42px;
+      padding: 0 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: linear-gradient(135deg, #7e22ce, var(--rose));
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .p-sec {
+      min-height: 40px;
+      padding: 0 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(192, 132, 252, 0.34);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .p-sec.active { border-color: var(--rose); background: rgba(244, 114, 182, 0.2); color: #fdf2f8; }
+
+    /* =========================================
+       CH 10: PLOT TWIST COUNTDOWN
+       ========================================= */
+    .pulse-orb {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #7e22ce, #1e103f);
+      border: 1.5px solid rgba(244, 114, 182, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+    }
+    .pulse-orb::before {
+      content: "";
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(244, 114, 182, 0.5);
+      animation: ringPulse 1.8s ease-out infinite;
+    }
+    @keyframes ringPulse {
+      0% { transform: scale(0.86); opacity: 0.9; }
+      100% { transform: scale(1.36); opacity: 0; }
+    }
+    .countdown-num {
+      font-family: var(--font-en);
+      font-size: 44px;
+      font-weight: 800;
+      color: #fdf2f8;
+      line-height: 1;
+      animation: popNum 0.8s var(--ease);
+    }
+    @keyframes popNum {
+      0% { transform: scale(0.45); opacity: 0; }
+      35% { transform: scale(1.22); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
     }
 
-    /* Countdown */
-    .countdown-num { font-size: 62px; font-weight: 800; color: var(--rose); text-shadow: 0 0 28px rgba(255,126,182,.65); animation: pulse 1s ease-in-out infinite; }
-    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.16); } }
-
-    /* Bottom Nav (LTR) */
-    .bottombar {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 16px 18px; z-index: 20;
+    /* =========================================
+       CH 12: MIDNIGHT FINALE
+       ========================================= */
+    .year-2027 {
+      font-family: var(--font-en);
+      font-size: clamp(64px, 18vw, 88px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 3px;
+      background: linear-gradient(180deg, #ffffff 0%, #ddd6fe 55%, var(--rose) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
-    .pill { flex: 1; text-align: center; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    body.pure-mode .proto-only { display: none !important; }
-
-    /* Lock Overlay */
-    #manoshty-lock {
-      position: fixed; inset: 0; z-index: 99999; display: none; align-items: center; justify-content: center;
-      padding: 24px; background: radial-gradient(circle at top, #24154b, #090612 70%); color: #fff; text-align: center;
+    .finale-title {
+      font-family: var(--font-en);
+      font-size: clamp(21px, 5.8vw, 26px);
+      font-weight: 700;
+      color: #fdf2f8;
     }
-    .lock-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; direction: ltr; font-variant-numeric: tabular-nums; }
-    .lock-cell { padding: 12px 6px; border-radius: 14px; background: rgba(0,0,0,.35); }
+
+    /* =========================================
+       SLIDE-OVER HAMBURGER DRAWER
+       ========================================= */
+    .drawer-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 5, 14, 0.76);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer-panel {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(312px, 84%);
+      background: linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
+      border-right: 1px solid var(--card-border);
+      padding: max(18px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
+      overflow-y: auto;
+      transform: translateX(-100%);
+      transition: transform 0.3s var(--ease);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      direction: ltr;
+    }
+    .drawer-backdrop.open .drawer-panel { transform: translateX(0); }
+    .ch-jump {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(192, 132, 252, 0.14);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-soft);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .ch-jump.active { background: rgba(192, 132, 252, 0.2); border-color: var(--violet); color: #fff; }
+
+    /* Toast */
+    .toast {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 80;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(20, 15, 45, 0.96);
+      border: 1px solid var(--violet);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .svg-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--text-soft);
+      font-size: 12px;
+      text-align: center;
+      padding: 8px;
+    }
   </style>
 </head>
 <body>
-  <div class="ambient-bg" id="ambientBg">
-    <div class="orb one"></div>
-    <div class="orb two"></div>
-  </div>
+  <div class="app-shell">
+    <div class="starfield" id="starfield" aria-hidden="true"></div>
+    <canvas id="fw-canvas" aria-hidden="true"></canvas>
 
-  <div class="app">
-    <div class="topbar">
-      <button class="icon-btn" id="menuBtn" aria-label="Menu">≡</button>
-      <div class="proto-only" style="font-size:12px;opacity:.75;">PROTOTYPE</div>
+    <audio id="bg-audio" loop preload="metadata"></audio>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- =========================================
+         LOCK SCREEN (Unlocks Dec 31, 2026 11:50 PM EET)
+         Tip: add ?preview=1 to URL to bypass while testing
+         ========================================= -->
+    <div class="lock-screen" id="lock-screen">
+      <div class="lock-orb">🔒</div>
+      <div class="eyebrow">31 DEC 2026 · 11:50 PM CAIRO</div>
+      <h1 class="hero-title" style="font-size:clamp(24px, 6.8vw, 30px);">THE MANOSHTY PROJECT</h1>
+      <p class="muted-text" dir="auto" style="max-width:290px;">لسه بدري شوية… الهدية دي هتفتح لوحدها قبل السنة الجديدة بـ 10 دقايق بالظبط. 🥹❤️</p>
+      <div class="timer-grid">
+        <div class="timer-box"><span class="timer-val" id="t-days">00</span><span class="timer-lbl">Days</span></div>
+        <div class="timer-box"><span class="timer-val" id="t-hours">00</span><span class="timer-lbl">Hrs</span></div>
+        <div class="timer-box"><span class="timer-val" id="t-mins">00</span><span class="timer-lbl">Min</span></div>
+        <div class="timer-box"><span class="timer-val" id="t-secs">00</span><span class="timer-lbl">Sec</span></div>
+      </div>
     </div>
-    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
 
-    <main class="stage" id="stage">
-      <!-- 01 -->
-      <section class="chapter active" data-title="البداية">
-        <div class="glass">
-          <div class="kicker">THE MANOSHTY PROJECT · 2026 → 2027</div>
-          <h1>The Year in My Heart</h1>
-          <p dir="auto">From a Random Beginning to Something Real 🥹❤️</p>
-          <p dir="auto" style="margin-top:10px;">يمكن حكايتنا بدأت بالصدفة… لكن مكانتك عندي مش صدفة.</p>
+    <!-- Top-Left Hamburger Button -->
+    <button class="menu-btn" id="menu-open" aria-label="Open menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7" />
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <line x1="4" y1="17" x2="20" y2="17" />
+      </svg>
+    </button>
+
+    <!-- Main Swipeable Chapter Viewport -->
+    <main class="viewport" id="viewport">
+
+      <!-- Ch 01: The Beginning -->
+      <section class="chapter active" data-index="0">
+        <div class="ch-inner">
+          <div class="eyebrow">2026 → 2027 · THE YEAR IN MY HEART</div>
+          <h1 class="hero-title">THE MANOSHTY PROJECT</h1>
+          <p class="hero-sub">From a Random Beginning to Something Real</p>
+          <div style="font-size:20px;">🥹❤️</div>
+          <div class="glass-card" style="display:flex; flex-direction:column; gap:8px;">
+            <p class="body-text" dir="auto" style="font-weight:700;">يمكن حكايتنا بدأت بالصدفة… لكن مكانتك عندي مش صدفة. 🥹❤️</p>
+            <p class="muted-text" dir="auto">من Guess RLS Students في Prep 1 لحد ما بقينا هنا في Prep 3.</p>
+          </div>
+          <button class="btn-primary" id="start-btn">افتحي المفاجأة</button>
         </div>
       </section>
 
-      <!-- 02 -->
-      <section class="chapter" data-title="سنتك في قلبي">
-        <div class="kicker" style="text-align:center;">2026 WRAPPED</div>
-        <div class="glass deck-card" id="wrappedCard">
-          <div class="kicker" id="wrappedTag">01 · البداية</div>
-          <h2 id="wrappedTitle">مكنتش متخيل</h2>
-          <p id="wrappedBody" dir="auto"></p>
-        </div>
-        <div class="deck-controls">
-          <button class="btn" id="prevCard">‹</button>
-          <div class="dots" id="wrappedDots"></div>
-          <button class="btn" id="nextCard">›</button>
+      <!-- Ch 02: 2026 Wrapped -->
+      <section class="chapter" data-index="1">
+        <div class="ch-inner">
+          <div class="eyebrow">2026 WRAPPED</div>
+          <h2 class="ch-title" dir="auto">سنتك في قلبي</h2>
+
+          <div class="wrapped-deck" id="wrapped-deck" data-no-chapter-swipe>
+            <div class="w-card w-card-1 active" data-w="0">
+              <span class="tag-pill" dir="ltr">01 · 2026</span>
+              <h3 dir="auto">البداية</h3>
+              <p dir="auto">مكنتش متخيل وقتها إن البنت دي هتبقى بالشكل ده في حياتي، وإن علاقتنا هتتطور من مجرد معرفة عادية لحاجة غالية ومميزة بالشكل ده. 🫀</p>
+            </div>
+            <div class="w-card w-card-2 to-right" data-w="1">
+              <span class="tag-pill" dir="ltr">02 · 2026</span>
+              <h3 dir="auto">أهم حاجة اتغيرت</h3>
+              <p dir="auto">بقت مش مجرد واحدة أعرفها في المدرسة؛ بقت شخص قريب مني، شخص يقدر يلاحظ إن في حاجة مضايقاني، ويسألني مالك، وشخص أقدر أكون على طبيعتي معاه. 🥹</p>
+            </div>
+            <div class="w-card w-card-3 to-right" data-w="2">
+              <span class="tag-pill" dir="ltr">03 · 2026</span>
+              <h3 dir="auto">الراحة والأمان</h3>
+              <p dir="auto">الحب بالنسبة لي مش كلمة «بحبك» وبس، لكنه كمان اهتمام واحتواء واحترام وثقة، وإنك تكون موجود في حياة شخص بطريقة تخليه يحس إنه متقدّر ومهم. 💜</p>
+            </div>
+            <div class="w-card w-card-4 to-right" data-w="3">
+              <span class="tag-pill" dir="ltr">04 · 2026</span>
+              <h3 dir="auto">الباقي في الآخر</h3>
+              <p dir="auto">أنا مش عايز أحكي قصة بدأت وانتهت، أنا عايز أوثّق حكاية لسه بتتكتب. ✨</p>
+            </div>
+          </div>
+
+          <div class="wrapped-controls" data-no-chapter-swipe>
+            <button class="ctrl-circle" id="w-prev" aria-label="Previous card">‹</button>
+            <div class="w-dots" id="w-dots">
+              <span class="w-dot active"></span>
+              <span class="w-dot"></span>
+              <span class="w-dot"></span>
+              <span class="w-dot"></span>
+            </div>
+            <button class="ctrl-circle" id="w-next" aria-label="Next card">›</button>
+          </div>
         </div>
       </section>
 
-      <!-- 03 -->
-      <section class="chapter" data-title="عالمنا الصغير">
-        <div class="glass">
-          <div class="kicker">CHAPTER 03</div>
-          <h2>عالمنا الصغير</h2>
-          <img id="snapImg" src="assets/images/snap-avatar.png" alt="Snap" style="width:100%;max-height:240px;object-fit:contain;border-radius:14px;margin:10px 0;" />
-          <p dir="auto">تفاصيل صغيرة أي حد يشوفها عادية، لكنها لينا ليها معنى كبير 🥹</p>
-          <label class="btn proto-only" style="margin-top:12px;display:inline-block;">
-            تجربة صورة سناب <input type="file" accept="image/*" hidden onchange="previewAsset(this,'snapImg')" />
-          </label>
+      <!-- Ch 03: عالمنا الصغير (Snapchat Avatar) -->
+      <section class="chapter" data-index="2">
+        <div class="ch-inner">
+          <div class="eyebrow">OUR LITTLE UNIVERSE</div>
+          <h2 class="ch-title" dir="auto">عالمنا الصغير</h2>
+          <div class="media-frame" id="snap-frame">
+            <div class="svg-fallback"><span>🌙</span><span>Snapchat Avatar</span></div>
+          </div>
+          <div class="glass-card">
+            <p class="body-text" dir="auto">تفاصيل صغيرة أي حد يشوفها عادية، لكنها لينا ليها معنى كبير 🥹❤️</p>
+          </div>
         </div>
       </section>
 
-      <!-- 04 -->
-      <section class="chapter" data-title="تعلبي وتعلبتك">
-        <div class="glass">
-          <div class="kicker">CHAPTER 04</div>
-          <h2>تعلبي وتعلبتك</h2>
-          <div class="fox-stage">
-            <div class="fox-layer" id="foxSplit">
-              <div class="fox-split-wrap" id="foxPair">
-                <img class="fox-avatar" id="foxLeftImg" src="assets/images/fox-left.jpg" alt="Fox 1" />
-                <span class="fox-heart" id="foxHeart">💜</span>
-                <img class="fox-avatar" id="foxRightImg" src="assets/images/fox-right.jpg" alt="Fox 2" />
+      <!-- Ch 04: تعلبي وتعلبتك (Fox Merge Slider) -->
+      <section class="chapter" data-index="3">
+        <div class="ch-inner">
+          <div class="eyebrow">TWO HALVES</div>
+          <h2 class="ch-title" dir="auto">تعلبي وتعلبتك</h2>
+
+          <div class="fox-stage" data-no-chapter-swipe>
+            <div class="fox-aura" id="fox-aura"></div>
+            <div class="fox-pair">
+              <div class="fox-half" id="fox-boy-box">
+                <div id="fox-boy-media" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+                  <div class="svg-fallback"><span>🦊</span><span>تعلبي</span></div>
+                </div>
+                <span class="fox-badge" dir="auto">تعلبي</span>
+              </div>
+              <div class="fox-half" id="fox-girl-box">
+                <div id="fox-girl-media" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+                  <div class="svg-fallback"><span>🤍</span><span>تعلبتك</span></div>
+                </div>
+                <span class="fox-badge" dir="auto">تعلبتك</span>
               </div>
             </div>
-            <div class="fox-layer" id="foxMerged" style="opacity:0;transform:scale(0.92);">
-              <img class="merged-img" id="foxMergedImg" src="assets/images/fox-merged.jpg" alt="Merged" />
+            <div class="fox-merged" id="fox-merged-box">
+              <div id="fox-merged-media" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+                <div class="svg-fallback"><span>🥹</span><span>سوا ❤️</span></div>
+              </div>
+              <span class="fox-badge" dir="auto">سوا ❤️</span>
             </div>
           </div>
-          <input type="range" id="foxSlider" min="0" max="100" value="0" />
-          <p dir="auto" style="margin-top:10px;">علاقتنا فيها صداقة وقرب وحنية وحب، وكل ده متداخل بطريقة تخصنا إحنا الاتنين 🫀</p>
-        </div>
-      </section>
 
-      <!-- 05 -->
-      <section class="chapter" data-title="الجوابات">
-        <div class="glass">
-          <div class="kicker">CHAPTER 05 · 4 PAGES</div>
-          <h2>أظرف خط الإيد</h2>
-          <p dir="auto">افتحي الكتاب وقلّبي الورق صفحة صفحة.</p>
-          <div class="player-row">
-            <button class="btn primary" onclick="openBook('first', 0)">فتح الجوابات ✉️</button>
+          <input type="range" class="fox-range" id="fox-slider" min="0" max="100" value="0" aria-label="Fox merge slider" data-no-chapter-swipe />
+
+          <div class="glass-card">
+            <p class="body-text" dir="auto">علاقتنا فيها صداقة وقرب وحنية وحب، وكل ده متداخل بطريقة تخصنا إحنا الاتنين. ❤️</p>
           </div>
         </div>
       </section>
 
-      <!-- 06 -->
-      <section class="chapter" data-title="الحاجات الصغيرة">
-        <div class="glass">
-          <div class="kicker">♎ الميزان · 2/10</div>
-          <h2>الحاجات الصغيرة</h2>
-          <svg class="sky" viewBox="0 0 320 220" id="libraSky">
-            <polyline points="60,70 160,40 260,70 160,150 60,185 260,185" fill="none" stroke="rgba(184,140,255,.55)" stroke-width="2" stroke-dasharray="4 4" />
-            <circle class="star" cx="60" cy="70" r="7" data-note="إنك محترمة أوي ✨" />
-            <circle class="star" cx="160" cy="40" r="7" data-note="إنتِ الوحيدة اللي معاكي مفتاح قلبي 🔑❤️" />
-            <circle class="star" cx="260" cy="70" r="7" data-note="إنك بتحبيني وأنا بحبك 🥹❤️" />
-            <circle class="star" cx="160" cy="150" r="7" data-note="بتلاحظي لما أكون متضايق وتسأليني مالك" />
-            <circle class="star" cx="60" cy="185" r="7" data-note="أكتر حد بقدر أكون على طبيعتي معاه" />
-            <circle class="star" cx="160" cy="185" r="7" data-note="إنتِ صاحبتي قبل ما تكوني حبيبتي" />
-            <circle class="star" cx="260" cy="185" r="7" data-note="الاهتمام والاحتواء والثقة اللي بينا" />
-          </svg>
-          <p id="starNote" dir="auto" style="margin-top:10px;">دوسي على أي نجمة عشان تقرأي 🥹</p>
+      <!-- Ch 05: الرسائل (Letters Part 1) -->
+      <section class="chapter" data-index="4">
+        <div class="ch-inner">
+          <div class="eyebrow">LETTERS · PART 1</div>
+          <h2 class="ch-title" dir="auto">الرسائل</h2>
+          <p class="muted-text" dir="auto">اضغطي على الظرف عشان تقرّي أول 4 ورقات</p>
+          <button class="envelope-btn" id="open-part1" aria-label="Open first 4 letters">
+            <div class="env-flap"></div>
+            <div class="wax-seal">❤️</div>
+            <span class="env-label" dir="auto">أول 4 ورقات بخط إيدي</span>
+          </button>
         </div>
       </section>
 
-      <!-- 07 -->
-      <section class="chapter" data-title="Our Soundtrack">
-        <div class="glass">
-          <div class="kicker">CHAPTER 07</div>
-          <h2>Our Soundtrack</h2>
-          <p id="trackLabel">Hasseeny — Constant 100% Volume</p>
-          <audio id="bgm" src="assets/audio/hasseeny.mp3" preload="auto" loop></audio>
-          <div class="player-row">
-            <button class="btn primary" id="playBtn" onclick="togglePlay()">Play</button>
-            <button class="btn" id="muteBtn" onclick="toggleMute()">Mute</button>
-            <label class="btn proto-only">Load MP3 <input type="file" accept="audio/*" hidden onchange="loadAudioFile(this)" /></label>
+      <!-- Ch 06: الحاجات الصغيرة (Libra Constellation) -->
+      <section class="chapter" data-index="5">
+        <div class="ch-inner">
+          <div class="eyebrow">LITTLE THINGS</div>
+          <h2 class="ch-title" dir="auto">الحاجات الصغيرة</h2>
+          <span class="tag-pill" dir="ltr">♎ الميزان · 2/10</span>
+
+          <div class="constellation-box" data-no-chapter-swipe>
+            <svg viewBox="0 0 320 245" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="24" cy="36" r="1.2" fill="rgba(255,255,255,0.35)" />
+              <circle cx="88" cy="22" r="1.1" fill="rgba(255,255,255,0.3)" />
+              <circle cx="240" cy="28" r="1.2" fill="rgba(255,255,255,0.35)" />
+              <circle cx="294" cy="54" r="1.1" fill="rgba(255,255,255,0.28)" />
+              <circle cx="34" cy="146" r="1.2" fill="rgba(255,255,255,0.3)" />
+              <circle cx="288" cy="160" r="1.2" fill="rgba(255,255,255,0.32)" />
+              <line class="c-line" data-e="0-1" x1="160" y1="40" x2="254" y2="96" />
+              <line class="c-line" data-e="0-2" x1="160" y1="40" x2="74" y2="92" />
+              <line class="c-line" data-e="1-2" x1="254" y1="96" x2="74" y2="92" />
+              <line class="c-line" data-e="1-3" x1="254" y1="96" x2="214" y2="176" />
+              <line class="c-line" data-e="2-4" x1="74" y1="92" x2="96" y2="184" />
+              <line class="c-line" data-e="4-6" x1="96" y1="184" x2="78" y2="214" />
+              <g class="c-star" data-star="0"><circle cx="160" cy="40" r="18" fill="transparent" /><circle class="c-star-ring" cx="160" cy="40" r="9" /><circle class="c-star-dot" cx="160" cy="40" r="4" /></g>
+              <g class="c-star" data-star="1"><circle cx="254" cy="96" r="18" fill="transparent" /><circle class="c-star-ring" cx="254" cy="96" r="9" /><circle class="c-star-dot" cx="254" cy="96" r="4" /></g>
+              <g class="c-star" data-star="2"><circle cx="74" cy="92" r="18" fill="transparent" /><circle class="c-star-ring" cx="74" cy="92" r="9" /><circle class="c-star-dot" cx="74" cy="92" r="4" /></g>
+              <g class="c-star" data-star="3"><circle cx="214" cy="176" r="18" fill="transparent" /><circle class="c-star-ring" cx="214" cy="176" r="9" /><circle class="c-star-dot" cx="214" cy="176" r="4" /></g>
+              <g class="c-star" data-star="4"><circle cx="96" cy="184" r="18" fill="transparent" /><circle class="c-star-ring" cx="96" cy="184" r="9" /><circle class="c-star-dot" cx="96" cy="184" r="4" /></g>
+              <g class="c-star" data-star="5"><circle cx="158" cy="122" r="18" fill="transparent" /><circle class="c-star-ring" cx="158" cy="122" r="9" /><circle class="c-star-dot" cx="158" cy="122" r="4" /></g>
+              <g class="c-star" data-star="6"><circle cx="78" cy="214" r="18" fill="transparent" /><circle class="c-star-ring" cx="78" cy="214" r="9" /><circle class="c-star-dot" cx="78" cy="214" r="4" /></g>
+            </svg>
+          </div>
+
+          <div class="glass-card" style="min-height:72px; display:flex; align-items:center; justify-content:center;">
+            <p class="body-text" id="star-note" dir="auto" style="font-weight:700;">المسي أي نجمة عشان تقرّيها ✨</p>
           </div>
         </div>
       </section>
 
-      <!-- 08 -->
-      <section class="chapter" data-title="كلمات مستخبية">
-        <div class="glass">
-          <div class="kicker">CHAPTER 08</div>
-          <p dir="auto">منوشتي مش مجرد اسم دلع أو شخص موجود في يومي وخلاص. هي إنسانة بقيت مرتبطة عندي بذكريات ومشاعر وتفاصيل كتير.</p>
+      <!-- Ch 07: Our Soundtrack -->
+      <section class="chapter" data-index="6">
+        <div class="ch-inner">
+          <div class="eyebrow">SOUNDTRACK</div>
+          <h2 class="ch-title" dir="ltr" style="font-family:var(--font-en);">Our Soundtrack</h2>
+
+          <div class="player-card">
+            <div class="vinyl" id="vinyl-disc">♪</div>
+            <div>
+              <div style="font-size:20px; font-weight:800; color:#fff;">Hasseeny</div>
+              <div style="font-size:13px; color:var(--violet); margin-top:2px;">TUL8TE</div>
+            </div>
+            <div class="player-btns">
+              <button class="p-play" id="btn-play">Play</button>
+              <button class="p-sec" id="btn-mute">Mute</button>
+              <button class="p-sec" id="btn-dreamy">Dreamy Vibe</button>
+            </div>
+          </div>
+
+          <p class="muted-text" dir="auto">الأغنية هتفضل شغالة معاكِ لحد آخر صفحة 🎧💜</p>
         </div>
       </section>
 
-      <!-- 09 -->
-      <section class="chapter" data-title="التشويق">
-        <div class="glass">
-          <div class="kicker">CHAPTER 09</div>
-          <p dir="auto">مستوى حبي ليكي عمره ما يوصفه كلام 🥹❤️</p>
-        </div>
-      </section>
-
-      <!-- 10 -->
-      <section class="chapter" data-title="المفاجأة">
-        <div class="glass">
-          <div class="kicker">PLOT TWIST</div>
-          <p dir="auto">كنتِ فاكرة إن خلاص؟ لسه المفاجأة جاية…</p>
-          <div class="countdown-num" id="twistCount">3</div>
-          <button class="btn primary" onclick="startTwist()">ابدأي العد</button>
-        </div>
-      </section>
-
-      <!-- 11 -->
-      <section class="chapter" data-title="الجواب الأخير">
-        <div class="glass">
-          <div class="kicker">CHAPTER 11 · 8 PAGES</div>
-          <h2>الجواب الأخير</h2>
-          <p dir="auto">كل تفصيلة فكرت فيها كانت عشانك إنتِ 🫀</p>
-          <div class="player-row">
-            <button class="btn primary" onclick="openBook('final', 0)">افتحي الجواب الأخير 💌</button>
+      <!-- Ch 08: كلمات مستخبية -->
+      <section class="chapter" data-index="7">
+        <div class="ch-inner">
+          <div class="eyebrow">HIDDEN WORDS</div>
+          <h2 class="ch-title" dir="auto">كلمات مستخبية</h2>
+          <div class="glass-card" style="padding:26px 20px;">
+            <p class="body-text" dir="auto" style="font-size:16px; font-weight:600;">منوشتي مش مجرد اسم دلع أو شخص موجود في يومي وخلاص. هي إنسانة بقيت مرتبطة عندي بذكريات ومشاعر وتفاصيل كتير. 🫀</p>
           </div>
         </div>
       </section>
 
-      <!-- 12 -->
-      <section class="chapter" data-title="Midnight Finale">
-        <div class="glass">
-          <div class="kicker">2027</div>
-          <h2>Happy New Year, my dear 🥹❤️</h2>
-          <p dir="auto">يا منوشتي، يمكن حكايتنا بدأت بالصدفة، لكن مكانتك عندي مش صدفة. إنتِ بقيتي جزء من حكاية أنا عايز أفتكرها وأحتفظ بكل تفاصيلها، وكل اللي نفسي فيه إنك لما تشوفي الحاجة دي، تحسي قد إيه إنتِ غالية عندي. ❤️</p>
+      <!-- Ch 09: Teaser -->
+      <section class="chapter" data-index="8">
+        <div class="ch-inner" style="gap:18px;">
+          <div class="eyebrow">BEFORE THE END</div>
+          <p class="body-text" dir="auto" style="font-size:clamp(21px, 5.8vw, 25px); font-weight:800; line-height:1.55;">مستوى حبي ليكي عمره ما يوصفه كلام.</p>
+          <p class="muted-text" dir="auto" style="font-size:15px; color:var(--text-soft);">…بس اللي جاي ده محاولة بسيطة أوي. 🥹❤️</p>
         </div>
       </section>
+
+      <!-- Ch 10: Plot Twist Countdown -->
+      <section class="chapter" data-index="9">
+        <div class="ch-inner" style="gap:16px;">
+          <div class="eyebrow">WAIT A SECOND...</div>
+          <button class="pulse-orb" id="twist-orb" aria-label="Replay countdown">
+            <span id="twist-orb-text" style="font-size:32px;">🔒</span>
+          </button>
+          <p class="muted-text" id="twist-status" dir="auto">المسي الدائرة لو عايزة تعيدي العد</p>
+          <div class="glass-card" id="twist-reveal" style="display:none; flex-direction:column; align-items:center; gap:14px;">
+            <p class="body-text" dir="auto" style="font-weight:700;">كنتِ فاكرة إننا خلصنا؟ لسه أهم جواب جاي… كل تفصيلة فكرت فيها كانت عشانك إنتِ. ❤️</p>
+            <button class="btn-primary" id="twist-next-btn">افتحي الجواب الأخير ✨</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ch 11: الجواب الأخير -->
+      <section class="chapter" data-index="10">
+        <div class="ch-inner">
+          <div class="eyebrow">THE FINAL LETTER</div>
+          <h2 class="ch-title" dir="auto">الجواب الأخير</h2>
+          <p class="muted-text" dir="auto">ورقات جداد… أول مرة تقرّيهم 🥹</p>
+          <button class="envelope-btn" id="open-part2" aria-label="Open final letters">
+            <div class="env-flap"></div>
+            <div class="wax-seal">💌</div>
+            <span class="env-label" dir="auto">افتحي الجواب الأخير</span>
+          </button>
+          <button class="btn-primary" id="to-finale-btn" style="display:none;">ندخل على 2027 ✨</button>
+        </div>
+      </section>
+
+      <!-- Ch 12: Midnight Finale -->
+      <section class="chapter" data-index="11">
+        <div class="ch-inner">
+          <div class="year-2027">2027</div>
+          <h2 class="finale-title">Happy New Year, my dear 🥹❤️</h2>
+          <div class="glass-card">
+            <p class="body-text" dir="auto">يا منوشتي، يمكن حكايتنا بدأت بالصدفة، لكن مكانتك عندي مش صدفة. إنتِ بقيتي جزء من حكاية أنا عايز أفتكرها وأحتفظ بكل تفاصيلها، وكل اللي نفسي فيه إنك لما تشوفي الحاجة دي، تحسي قد إيه إنتِ غالية عندي. ❤️</p>
+          </div>
+          <p class="muted-text" dir="ltr" style="font-family:var(--font-en); font-style:italic; font-size:13.5px;">— Eyad, for Manoshty.</p>
+          <button class="btn-outline" id="restart-btn">إعادة من الأول</button>
+        </div>
+      </section>
+
     </main>
 
-    <nav class="bottombar">
-      <button class="btn" id="prevBtn">‹ Previous</button>
-      <div class="pill" id="chapterPill">1 / 12 · البداية</div>
-      <button class="btn" id="nextBtn">Next ›</button>
-    </nav>
-  </div>
-
-  <!-- Drawer -->
-  <div class="drawer-backdrop" id="backdrop" onclick="closeDrawer()"></div>
-  <aside class="drawer" id="drawer">
-    <h3 style="margin:0 0 12px;">Chapters</h3>
-    <div id="drawerList"></div>
-    <button class="btn" style="width:100%;margin-top:12px;" onclick="togglePureMode()">Toggle Pure Mode</button>
-  </aside>
-
-  <!-- 3D Book Viewer -->
-  <div class="book-modal" id="bookModal">
-    <div class="book-sheet" id="bookSheet"><img id="bookImg" src="assets/letters/page-1.jpg" alt="Letter" /></div>
-    <div class="player-row">
-      <button class="btn" onclick="turnPage(-1)">‹ Prev</button>
-      <span id="bookCounter" style="align-self:center;font-size:13px;">1 / 4</span>
-      <button class="btn primary" onclick="turnPage(1)">Next ›</button>
-      <button class="btn" onclick="closeBook()">Close</button>
-    </div>
-  </div>
-
-  <!-- Cairo Global-Time Lock -->
-  <div id="manoshty-lock">
-    <div style="max-width:380px;width:100%;padding:28px 22px;border-radius:24px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);backdrop-filter:blur(14px);">
-      <div style="font-size:12px;letter-spacing:2px;opacity:.75;margin-bottom:8px;">AFRICA / CAIRO · UTC+2</div>
-      <h2 style="margin:0 0 8px;font-size:22px;">لسه بدري يا منوشتي 🥹❤️</h2>
-      <p style="margin:0 0 20px;font-size:14px;opacity:.85;">المفاجأة هتفتح يوم 31/12 الساعة 11:50 PM بتوقيت مصر</p>
-      <div class="lock-grid">
-        <div class="lock-cell"><strong id="t-d" style="display:block;font-size:20px;">00</strong><small>D</small></div>
-        <div class="lock-cell"><strong id="t-h" style="display:block;font-size:20px;">00</strong><small>H</small></div>
-        <div class="lock-cell"><strong id="t-m" style="display:block;font-size:20px;">00</strong><small>M</small></div>
-        <div class="lock-cell"><strong id="t-s" style="display:block;font-size:20px;">00</strong><small>S</small></div>
+    <!-- Bottom Navigation Bar (STRICT LTR) -->
+    <nav class="bottom-nav" aria-label="Chapter Navigation">
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
       </div>
-      <p id="lock-status" style="margin:14px 0 0;font-size:12px;opacity:.65;">جاري مزامنة الوقت العالمي...</p>
+      <div class="nav-row">
+        <button class="nav-btn" id="nav-prev" disabled>‹ Previous</button>
+        <div class="nav-pill" id="nav-pill">1 / 12 · البداية</div>
+        <button class="nav-btn" id="nav-next">Next ›</button>
+      </div>
+    </nav>
+
+    <!-- Slide-Over Hamburger Drawer -->
+    <div class="drawer-backdrop" id="drawer-backdrop" data-no-chapter-swipe>
+      <aside class="drawer-panel" role="dialog" aria-label="Menu">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <div>
+            <div style="font-family:var(--font-en); font-size:14px; font-weight:800;">THE MANOSHTY PROJECT</div>
+            <div style="font-family:var(--font-en); font-size:11px; color:var(--violet);">2026 → 2027</div>
+          </div>
+          <button class="icon-close" id="menu-close" aria-label="Close menu">×</button>
+        </div>
+
+        <div id="drawer-list" style="display:flex; flex-direction:column; gap:6px;">
+          <button class="ch-jump active" data-jump="0"><span>1. البداية</span><span>•</span></button>
+          <button class="ch-jump" data-jump="1"><span>2. سنتك في قلبي</span><span>›</span></button>
+          <button class="ch-jump" data-jump="2"><span>3. عالمنا الصغير</span><span>›</span></button>
+          <button class="ch-jump" data-jump="3"><span>4. تعلبي وتعلبتك</span><span>›</span></button>
+          <button class="ch-jump" data-jump="4"><span>5. الرسائل</span><span>›</span></button>
+          <button class="ch-jump" data-jump="5"><span>6. الحاجات الصغيرة</span><span>›</span></button>
+          <button class="ch-jump" data-jump="6"><span>7. Our Soundtrack</span><span>›</span></button>
+          <button class="ch-jump" data-jump="7"><span>8. كلمات مستخبية</span><span>›</span></button>
+          <button class="ch-jump" data-jump="8"><span>9. التشويق</span><span>›</span></button>
+          <button class="ch-jump" data-jump="9"><span>10. Plot Twist</span><span>›</span></button>
+          <button class="ch-jump" data-jump="10"><span>11. الجواب الأخير</span><span>›</span></button>
+          <button class="ch-jump" data-jump="11"><span>12. 2027 Finale</span><span>›</span></button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 3D Paper-Flipping Book Overlay -->
+    <div class="book-overlay" id="book-overlay" data-no-chapter-swipe>
+      <div class="book-top">
+        <span class="tag-pill" id="book-counter" dir="ltr">1 / 4</span>
+        <button class="icon-close" id="book-close" aria-label="Close letters">×</button>
+      </div>
+      <div class="book-stage" id="book-stage">
+        <div class="tap-zone left" id="book-prev" aria-label="Previous page"></div>
+        <div class="tap-zone right" id="book-next" aria-label="Next page"></div>
+        <div class="book-sheet" id="book-sheet"></div>
+      </div>
+      <p class="muted-text" dir="auto">اسحبي أو المسّي حرف الورقة للتقليب</p>
     </div>
   </div>
 
   <script>
-    // Ambient stars
-    (() => {
-      const bg = document.getElementById("ambientBg");
-      for (let i = 0; i < 24; i++) {
-        const d = document.createElement("div");
-        d.className = "twinkle-dot";
-        d.style.left = `${Math.random() * 100}%`;
-        d.style.top = `${Math.random() * 100}%`;
-        d.style.setProperty("--d", `${2.5 + Math.random() * 4}s`);
-        d.style.animationDelay = `${-Math.random() * 4}s`;
-        bg.appendChild(d);
-      }
-    })();
+    /* =========================================
+       CONFIGURATION & REAL REPO ASSETS
+       ========================================= */
+    // Countdown target: Dec 31, 2026 at 11:50 PM Cairo/Fayoum time (UTC+2)
+    const UNLOCK_TIME = new Date('2026-12-31T23:50:00+02:00').getTime();
 
-    const PROTOTYPE_MODE = false;
-    if (!PROTOTYPE_MODE) document.body.classList.add("pure-mode");
-    function togglePureMode() { document.body.classList.toggle("pure-mode"); }
-
-    const chapters = Array.from(document.querySelectorAll(".chapter"));
-    let current = 0;
-    const progressBar = document.getElementById("progressBar");
-    const chapterPill = document.getElementById("chapterPill");
-    const drawerList = document.getElementById("drawerList");
-
-    chapters.forEach((ch, idx) => {
-      const btn = document.createElement("button");
-      btn.className = "drawer-item";
-      btn.textContent = `${String(idx + 1).padStart(2, "0")} · ${ch.dataset.title}`;
-      btn.onclick = () => { goTo(idx); closeDrawer(); };
-      drawerList.appendChild(btn);
-    });
-
-    function goTo(idx) {
-      if (idx < 0 || idx >= chapters.length || idx === current) return;
-      const forward = idx > current;
-      const outgoing = chapters[current];
-      const incoming = chapters[idx];
-
-      incoming.classList.remove("prev", "active", "from-left");
-      if (!forward) incoming.classList.add("from-left");
-      void incoming.offsetWidth;
-
-      outgoing.classList.remove("active", "from-left");
-      outgoing.classList.add("prev");
-      incoming.classList.remove("from-left");
-      incoming.classList.add("active");
-
-      current = idx;
-      progressBar.style.width = `${((current + 1) / chapters.length) * 100}%`;
-      chapterPill.textContent = `${current + 1} / ${chapters.length} · ${chapters[current].dataset.title}`;
-      Array.from(drawerList.children).forEach((el, i) => el.classList.toggle("active", i === current));
-    }
-
-    document.getElementById("prevBtn").onclick = () => goTo(current - 1);
-    document.getElementById("nextBtn").onclick = () => goTo(current + 1);
-    document.getElementById("menuBtn").onclick = () => {
-      document.getElementById("drawer").classList.add("open");
-      document.getElementById("backdrop").classList.add("open");
-    };
-    function closeDrawer() {
-      document.getElementById("drawer").classList.remove("open");
-      document.getElementById("backdrop").classList.remove("open");
-    }
-
-    // LTR Swipe
-    let sx = 0, sy = 0;
-    const stage = document.getElementById("stage");
-    stage.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-    stage.addEventListener("touchend", e => {
-      const dx = e.changedTouches[0].clientX - sx;
-      const dy = e.changedTouches[0].clientY - sy;
-      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) {
-        if (dx < 0) goTo(current + 1);
-        else goTo(current - 1);
-      }
-    }, { passive: true });
-
-    // 2026 Wrapped Deck
-    const wrappedData = [
-      { tag: "01 · البداية", title: "ما كنتش متخيل", body: "مكنتش متخيل وقتها إن البنت دي هتبقى بالشكل ده في حياتي، وإن علاقتنا هتتطور من مجرد معرفة عادية لحاجة غالية ومميزة بالشكل ده. 🫀" },
-      { tag: "02 · التغيير", title: "أهم حاجة اتغيرت", body: "بقت مش مجرد واحدة أعرفها في المدرسة؛ بقت شخص قريب مني، يلاحظ لما أكون متضايق ويسألني مالك. 🥹" },
-      { tag: "03 · الإحساس", title: "الراحة والأمان", body: "الحب بالنسبة لي مش كلمة «بحبك» وبس، لكنه اهتمام واحتواء واحترام وثقة. 💜" },
-      { tag: "04 · اللي جاي", title: "حكاية بتتكتب", body: "أنا مش عايز أحكي قصة بدأت وانتهت، أنا عايز أوثّق حكاية لسه بتتكتب. ✨" }
-    ];
-    let wIdx = 0;
-    const dotsEl = document.getElementById("wrappedDots");
-    const wrappedCard = document.getElementById("wrappedCard");
-    wrappedData.forEach((_, i) => {
-      const d = document.createElement("div"); d.className = "dot"; dotsEl.appendChild(d);
-    });
-    function renderWrapped(dir = 1) {
-      wrappedCard.style.setProperty("--deck-shift", `${dir * 20}px`);
-      wrappedCard.classList.add("swapping");
-      setTimeout(() => {
-        const item = wrappedData[wIdx];
-        document.getElementById("wrappedTag").textContent = item.tag;
-        document.getElementById("wrappedTitle").textContent = item.title;
-        document.getElementById("wrappedBody").textContent = item.body;
-        Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle("active", i === wIdx));
-        wrappedCard.classList.remove("swapping");
-      }, 150);
-    }
-    document.getElementById("prevCard").onclick = () => { wIdx = (wIdx - 1 + wrappedData.length) % wrappedData.length; renderWrapped(-1); };
-    document.getElementById("nextCard").onclick = () => { wIdx = (wIdx + 1) % wrappedData.length; renderWrapped(1); };
-    renderWrapped(1);
-
-    // Fox merge slider + safe image fallback
-    const foxSlider = document.getElementById("foxSlider");
-    const foxPair = document.getElementById("foxPair");
-    const foxHeart = document.getElementById("foxHeart");
-    const foxSplit = document.getElementById("foxSplit");
-    const foxMerged = document.getElementById("foxMerged");
-
-    ["foxLeftImg", "foxRightImg", "foxMergedImg"].forEach((id) => {
-      const img = document.getElementById(id);
-      if (!img) return;
-      img.addEventListener("error", () => {
-        img.style.display = "none";
-        if (!img.dataset.fallbackShown) {
-          img.dataset.fallbackShown = "1";
-          const fb = document.createElement("span");
-          fb.textContent = id === "foxMergedImg" ? "🦊👑💜" : "🦊";
-          fb.style.fontSize = id === "foxMergedImg" ? "52px" : "42px";
-          img.parentElement.insertBefore(fb, img);
-        }
-      }, { once: true });
-    });
-
-    function updateFoxMerge() {
-      const v = Number(foxSlider.value) / 100;
-      const gap = Math.round(64 * (1 - v));
-      foxPair.style.gap = `${gap}px`;
-      foxHeart.style.transform = `scale(${1 + v * 0.45})`;
-      foxSplit.style.opacity = String(Math.max(0, 1 - v * 1.15));
-      foxMerged.style.opacity = String(v);
-      foxMerged.style.transform = `scale(${0.92 + v * 0.08})`;
-    }
-    foxSlider.addEventListener("input", updateFoxMerge);
-    updateFoxMerge();
-
-    // Stars
-    document.querySelectorAll(".star").forEach(st => {
-      st.addEventListener("click", () => {
-        st.classList.add("lit");
-        document.getElementById("starNote").textContent = st.dataset.note;
-      });
-    });
-
-    // Audio (constant 100% volume)
-    const bgm = document.getElementById("bgm");
-    bgm.volume = 1;
-    function togglePlay() {
-      if (bgm.paused) { bgm.play().catch(() => {}); document.getElementById("playBtn").textContent = "Pause"; }
-      else { bgm.pause(); document.getElementById("playBtn").textContent = "Play"; }
-    }
-    function toggleMute() {
-      bgm.muted = !bgm.muted;
-      document.getElementById("muteBtn").textContent = bgm.muted ? "Unmute" : "Mute";
-    }
-    function loadAudioFile(input) {
-      if (input.files && input.files[0]) { bgm.src = URL.createObjectURL(input.files[0]); bgm.play().catch(() => {}); }
-    }
-    function previewAsset(input, imgId) {
-      if (input.files && input.files[0]) document.getElementById(imgId).src = URL.createObjectURL(input.files[0]);
-    }
-
-    // Book viewer (separate decks: Ch 05 = 4 pages, Ch 11 = 8 pages)
-    const letterDecks = {
-      first: [
-        "assets/letters/page-1.jpg",
-        "assets/letters/page-2.jpg",
-        "assets/letters/page-3.jpg",
-        "assets/letters/page-4.jpg"
+    const ASSETS = {
+      snap: 'assets/images/snap-avatar.jpg',
+      foxBoy: 'assets/images/fox-left.jpg',
+      foxGirl: 'assets/images/fox-right.jpg',
+      foxMerged: 'assets/images/fox-merged.jpg',
+      lettersPart1: [
+        'assets/letters/letter-1.jpg',
+        'assets/letters/letter-2.jpg',
+        'assets/letters/letter-3.jpg',
+        'assets/letters/letter-4.jpg'
       ],
-      final: [
-        "assets/letters/final-1.jpg",
-        "assets/letters/final-2.jpg",
-        "assets/letters/final-3.jpg",
-        "assets/letters/final-4.jpg",
-        "assets/letters/final-5.jpg",
-        "assets/letters/final-6.jpg",
-        "assets/letters/final-7.jpg",
-        "assets/letters/final-8.jpg"
-      ]
+      lettersPart2: [
+        'assets/letters/final-4.jpg',
+        'assets/letters/final-5.jpg',
+        'assets/letters/final-6.jpg',
+        'assets/letters/final-7.jpg',
+        'assets/letters/final-8.jpg'
+      ],
+      audio: 'assets/audio/hasseeny.mp3'
     };
-    let activeDeck = letterDecks.first;
-    let pIdx = 0;
 
-    function openBook(deckName = "first", i = 0) {
-      activeDeck = letterDecks[deckName] || letterDecks.first;
-      pIdx = i;
-      renderBook();
-      document.getElementById("bookModal").classList.add("open");
-    }
-    function closeBook() { document.getElementById("bookModal").classList.remove("open"); }
-    function renderBook() {
-      document.getElementById("bookImg").src = activeDeck[pIdx];
-      document.getElementById("bookCounter").textContent = `${pIdx + 1} / ${activeDeck.length}`;
-    }
-    function turnPage(dir) {
-      const next = pIdx + dir;
-      if (next >= activeDeck.length) { closeBook(); return; }
-      if (next < 0) return;
-      const sheet = document.getElementById("bookSheet");
-      sheet.style.opacity = "0.2";
-      sheet.style.transform = `rotateY(${dir > 0 ? -36 : 36}deg) scale(0.95)`;
-      setTimeout(() => {
-        pIdx = next;
-        renderBook();
-        sheet.style.opacity = "1";
-        sheet.style.transform = "rotateY(0deg) scale(1)";
-      }, 220);
+    const TITLES = [
+      'البداية',
+      'سنتك في قلبي',
+      'عالمنا الصغير',
+      'تعلبي وتعلبتك',
+      'الرسائل',
+      'الحاجات الصغيرة',
+      'Our Soundtrack',
+      'كلمات مستخبية',
+      'التشويق',
+      'Plot Twist',
+      'الجواب الأخير',
+      '2027'
+    ];
+
+    const STAR_REASONS = [
+      'إنك محترمة أوي ✨',
+      'إنتِ الوحيدة اللي معاكي مفتاح قلبي 🔑❤️',
+      'إنك بتحبيني وأنا بحبك 🥹❤️',
+      'بتلاحظي لما أكون متضايق وتسأليني مالك',
+      'أكتر حد بقدر أكون على طبيعتي معاه',
+      'إنتِ صاحبتي قبل ما تكوني حبيبتي',
+      'الاهتمام والاحتواء والثقة اللي بينا'
+    ];
+
+    const state = {
+      ch: 0,
+      wIdx: 0,
+      busyCh: false,
+      bookSet: 'part1',
+      bookIdx: 0,
+      bookBusy: false,
+      dreamy: false,
+      audioCtx: null,
+      filterNode: null,
+      wetGain: null,
+      audioGraphReady: false,
+      countdownTimer: null,
+      lockInterval: null,
+      fwRunning: false,
+      fwRaf: null
+    };
+
+    function el(id) { return document.getElementById(id); }
+
+    function showToast(msg) {
+      const t = el('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove('show'), 2200);
     }
 
-    // Twist countdown
-    function startTwist() {
-      let n = 3;
-      const el = document.getElementById("twistCount");
-      el.textContent = n;
-      const iv = setInterval(() => {
-        n--;
-        if (n <= 0) { clearInterval(iv); el.textContent = "✨"; setTimeout(() => goTo(10), 650); }
-        else el.textContent = n;
-      }, 850);
+    function mountImg(container, src, icon, label) {
+      if (!container) return;
+      container.innerHTML = '';
+      const img = document.createElement('img');
+      img.alt = label || '';
+      img.src = src;
+      img.onerror = function () {
+        container.innerHTML = `<div class="svg-fallback"><span>${icon}</span><span>${label}</span></div>`;
+      };
+      container.appendChild(img);
     }
 
-    // Cairo global-time lock (temporarily disabled for final check)
-    (() => {
-      const LOCK_ENABLED = false;
-      const UNLOCK_MS = Date.parse("2026-12-31T23:50:00+02:00");
-      const overlay = document.getElementById("manoshty-lock");
-      const statusEl = document.getElementById("lock-status");
-      let offsetMs = null;
+    function refreshAllMedia() {
+      mountImg(el('snap-frame'), ASSETS.snap, '🌙', 'عالمنا الصغير');
+      mountImg(el('fox-boy-media'), ASSETS.foxBoy, '🦊', 'تعلبي');
+      mountImg(el('fox-girl-media'), ASSETS.foxGirl, '🤍', 'تعلبتك');
+      mountImg(el('fox-merged-media'), ASSETS.foxMerged, '🥹', 'سوا ❤️');
+    }
 
-      if (!LOCK_ENABLED) {
-        overlay.style.display = "none";
+    function buildStars() {
+      const box = el('starfield');
+      if (!box) return;
+      let html = '';
+      for (let i = 0; i < 42; i++) {
+        const x = (Math.random() * 100).toFixed(1);
+        const y = (Math.random() * 100).toFixed(1);
+        const s = (Math.random() * 2 + 1).toFixed(1);
+        const d = (Math.random() * 3 + 2.5).toFixed(1);
+        html += `<span class="ambient-star" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;--d:${d}s;"></span>`;
+      }
+      box.innerHTML = html;
+    }
+
+    /* =========================================
+       COUNTDOWN LOCK LOGIC
+       ========================================= */
+    function initLockScreen() {
+      const lock = el('lock-screen');
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('preview') === '1' || Date.now() >= UNLOCK_TIME) {
+        lock.classList.add('unlocked');
         return;
       }
 
-      async function syncGlobalTime() {
-        try {
-          const res = await fetch(window.location.href, { method: "HEAD", cache: "no-store" });
-          const dateHeader = res.headers.get("date");
-          if (dateHeader) {
-            const serverMs = Date.parse(dateHeader);
-            if (!Number.isNaN(serverMs)) {
-              offsetMs = serverMs - Date.now();
-              statusEl.textContent = "متزامن مع توقيت السيرفر (مصر)";
-              return;
-            }
-          }
-        } catch (_) {}
-        statusEl.textContent = "تعذر تأكيد وقت الشبكة — القفل مستمر";
+      function updateTimer() {
+        const diff = UNLOCK_TIME - Date.now();
+        if (diff <= 0) {
+          clearInterval(state.lockInterval);
+          lock.classList.add('unlocked');
+          showToast('كل سنة وإنتِ طيبة يا منوشتي ❤️');
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+        el('t-days').textContent = String(days).padStart(2, '0');
+        el('t-hours').textContent = String(hours).padStart(2, '0');
+        el('t-mins').textContent = String(mins).padStart(2, '0');
+        el('t-secs').textContent = String(secs).padStart(2, '0');
       }
-      const pad = n => String(Math.max(0, n)).padStart(2, "0");
-      function tick() {
-        if (offsetMs === null) { overlay.style.display = "flex"; return; }
-        const diff = UNLOCK_MS - (Date.now() + offsetMs);
-        if (diff <= 0) { overlay.style.display = "none"; return; }
-        overlay.style.display = "flex";
-        document.getElementById("t-d").textContent = pad(Math.floor(diff / 86400000));
-        document.getElementById("t-h").textContent = pad(Math.floor((diff % 86400000) / 3600000));
-        document.getElementById("t-m").textContent = pad(Math.floor((diff % 3600000) / 60000));
-        document.getElementById("t-s").textContent = pad(Math.floor((diff % 60000) / 1000));
-      }
-      syncGlobalTime().then(tick);
-      setInterval(tick, 1000);
-      setInterval(syncGlobalTime, 60000);
-    })();
 
-    progressBar.style.width = `${(1 / chapters.length) * 100}%`;
-    Array.from(drawerList.children)[0].classList.add("active");
+      updateTimer();
+      state.lockInterval = setInterval(updateTimer, 1000);
+    }
+
+    /* =========================================
+       NAVIGATION & CHAPTER TRANSITIONS
+       ========================================= */
+    function updateNav() {
+      el('progress-fill').style.width = `${((state.ch + 1) / TITLES.length) * 100}%`;
+      el('nav-pill').textContent = `${state.ch + 1} / ${TITLES.length} · ${TITLES[state.ch]}`;
+      el('nav-prev').disabled = state.ch === 0;
+      el('nav-next').disabled = state.ch === TITLES.length - 1;
+      document.querySelectorAll('#drawer-list .ch-jump').forEach((btn, i) => {
+        btn.classList.toggle('active', i === state.ch);
+      });
+    }
+
+    function goTo(index) {
+      const target = Math.max(0, Math.min(TITLES.length - 1, index));
+      if (target === state.ch || state.busyCh) return;
+      const sections = document.querySelectorAll('.chapter');
+      const curr = sections[state.ch];
+      const next = sections[target];
+      if (!curr || !next) return;
+
+      const forward = target > state.ch;
+      state.busyCh = true;
+
+      next.classList.remove('active', 'exit-left', 'exit-right', 'enter-left', 'enter-right');
+      next.classList.add(forward ? 'enter-right' : 'enter-left');
+      void next.offsetWidth;
+
+      curr.classList.remove('active');
+      curr.classList.add(forward ? 'exit-left' : 'exit-right');
+
+      next.classList.remove('enter-left', 'enter-right');
+      next.classList.add('active');
+      next.scrollTop = 0;
+
+      state.ch = target;
+      updateNav();
+
+      if (target === 9) runTwistCountdown();
+      else clearTimeout(state.countdownTimer);
+
+      if (target === 11) startFireworks();
+      else stopFireworks();
+
+      setTimeout(() => {
+        curr.classList.remove('exit-left', 'exit-right');
+        state.busyCh = false;
+      }, 420);
+    }
+
+    function updateWrapped(idx) {
+      state.wIdx = idx;
+      document.querySelectorAll('#wrapped-deck .w-card').forEach((card, i) => {
+        card.classList.remove('active', 'to-left', 'to-right');
+        if (i === idx) card.classList.add('active');
+        else if (i < idx) card.classList.add('to-left');
+        else card.classList.add('to-right');
+      });
+      document.querySelectorAll('#w-dots .w-dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === idx);
+      });
+    }
+
+    function stepWrapped(delta) {
+      const next = state.wIdx + delta;
+      if (delta > 0 && next > 3) { goTo(2); return; }
+      if (delta < 0 && next < 0) { goTo(0); return; }
+      updateWrapped(next);
+    }
+
+    function updateFox(val) {
+      const t = Math.max(0, Math.min(1, val / 100));
+      const move = Math.min(1, t / 0.75) * 30;
+      const merge = t <= 0.6 ? 0 : Math.min(1, (t - 0.6) / 0.4);
+      const boy = el('fox-boy-box');
+      const girl = el('fox-girl-box');
+      const aura = el('fox-aura');
+      const merged = el('fox-merged-box');
+      if (boy) { boy.style.transform = `translateX(${move}%)`; boy.style.opacity = String(1 - merge); }
+      if (girl) { girl.style.transform = `translateX(${-move}%)`; girl.style.opacity = String(1 - merge); }
+      if (aura) { aura.style.opacity = String(t * 0.95); aura.style.transform = `scale(${0.5 + t * 0.75})`; }
+      if (merged) { merged.style.opacity = String(merge); merged.style.transform = `scale(${0.92 + 0.08 * merge})`; }
+    }
+
+    /* =========================================
+       3D BOOK OVERLAY
+       ========================================= */
+    function getBookList() {
+      return state.bookSet === 'part1' ? ASSETS.lettersPart1 : ASSETS.lettersPart2;
+    }
+
+    function renderBookPage() {
+      const list = getBookList();
+      el('book-counter').textContent = `${state.bookIdx + 1} / ${list.length}`;
+      mountImg(el('book-sheet'), list[state.bookIdx], '💌', `ورقة ${state.bookIdx + 1}`);
+    }
+
+    function openBook(setKey) {
+      state.bookSet = setKey;
+      state.bookIdx = 0;
+      renderBookPage();
+      el('book-overlay').classList.add('open');
+    }
+
+    function closeBook(finished) {
+      el('book-overlay').classList.remove('open');
+      if (finished && state.bookSet === 'part2') {
+        el('to-finale-btn').style.display = 'inline-flex';
+      }
+    }
+
+    function flipBook(delta) {
+      if (state.bookBusy) return;
+      const list = getBookList();
+      const next = state.bookIdx + delta;
+      if (delta > 0 && next >= list.length) { closeBook(true); return; }
+      if (next < 0) return;
+
+      const sheet = el('book-sheet');
+      state.bookBusy = true;
+      sheet.classList.remove('flip-next-out', 'flip-next-in', 'flip-prev-out', 'flip-prev-in');
+      sheet.classList.add(delta > 0 ? 'flip-next-out' : 'flip-prev-out');
+
+      setTimeout(() => {
+        state.bookIdx = next;
+        renderBookPage();
+        sheet.classList.remove('flip-next-out', 'flip-prev-out');
+        sheet.classList.add(delta > 0 ? 'flip-next-in' : 'flip-prev-in');
+        setTimeout(() => {
+          sheet.classList.remove('flip-next-in', 'flip-prev-in');
+          state.bookBusy = false;
+        }, 320);
+      }, 220);
+    }
+
+    /* =========================================
+       PLOT TWIST COUNTDOWN
+       ========================================= */
+    function runTwistCountdown() {
+      clearTimeout(state.countdownTimer);
+      const orbText = el('twist-orb-text');
+      const status = el('twist-status');
+      const reveal = el('twist-reveal');
+      reveal.style.display = 'none';
+      const steps = ['3', '2', '1'];
+      let i = 0;
+
+      function tick() {
+        if (i < steps.length) {
+          orbText.innerHTML = `<span class="countdown-num">${steps[i]}</span>`;
+          status.textContent = i === 0 ? 'استني لحظة...' : i === 1 ? 'قربنا...' : 'جاهزة؟';
+          i++;
+          state.countdownTimer = setTimeout(tick, 850);
+        } else {
+          orbText.textContent = '✨';
+          status.textContent = 'المسي الدائرة لو عايزة تعيدي العد';
+          reveal.style.display = 'flex';
+        }
+      }
+      tick();
+    }
+
+    /* =========================================
+       AUDIO PLAYER + DREAMY VIBE
+       ========================================= */
+    function syncAudioButtons() {
+      const audio = el('bg-audio');
+      const playing = !audio.paused;
+      el('btn-play').textContent = playing ? 'Pause' : 'Play';
+      el('btn-mute').textContent = audio.muted ? 'Unmute' : 'Mute';
+      el('vinyl-disc').classList.toggle('playing', playing);
+    }
+
+    function tryStartAudio() {
+      const audio = el('bg-audio');
+      if (!audio.src) audio.src = ASSETS.audio;
+      audio.volume = 1.0;
+      if (state.audioCtx && state.audioCtx.state === 'suspended') {
+        state.audioCtx.resume().catch(() => {});
+      }
+      if (audio.paused) {
+        audio.play().then(syncAudioButtons).catch(() => {});
+      }
+    }
+
+    function ensureDreamyGraph() {
+      if (state.audioGraphReady) return true;
+      try {
+        const audio = el('bg-audio');
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!audio || !AC) return false;
+        const ctx = new AC();
+        const src = ctx.createMediaElementSource(audio);
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 18000;
+        const delay = ctx.createDelay(1.0);
+        delay.delayTime.value = 0.24;
+        const fb = ctx.createGain();
+        fb.gain.value = 0.25;
+        const wet = ctx.createGain();
+        wet.gain.value = 0.0;
+        src.connect(filter);
+        filter.connect(ctx.destination);
+        filter.connect(delay);
+        delay.connect(fb);
+        fb.connect(delay);
+        delay.connect(wet);
+        wet.connect(ctx.destination);
+        state.audioCtx = ctx;
+        state.filterNode = filter;
+        state.wetGain = wet;
+        state.audioGraphReady = true;
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    /* =========================================
+       FIREWORKS CANVAS (CH 12)
+       ========================================= */
+    let fwParticles = [];
+    let fwTick = 0;
+
+    function startFireworks() {
+      const canvas = el('fw-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      canvas.width = canvas.parentElement.clientWidth || 420;
+      canvas.height = canvas.parentElement.clientHeight || 720;
+      canvas.classList.add('active');
+      if (state.fwRunning) return;
+      state.fwRunning = true;
+
+      function burst(x, y) {
+        const colors = ['#c084fc', '#f472b6', '#ffffff', '#e9d5ff'];
+        for (let i = 0; i < 24; i++) {
+          const ang = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.2;
+          const spd = Math.random() * 2.5 + 1.0;
+          fwParticles.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            life: 1,
+            decay: Math.random() * 0.014 + 0.012,
+            color: colors[i % colors.length],
+            r: Math.random() * 2 + 1
+          });
+        }
+      }
+
+      burst(canvas.width * 0.3, canvas.height * 0.24);
+      burst(canvas.width * 0.72, canvas.height * 0.2);
+
+      function loop() {
+        if (!state.fwRunning) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        fwTick++;
+        if (fwTick > 44) {
+          fwTick = 0;
+          burst(canvas.width * (0.2 + Math.random() * 0.6), canvas.height * (0.14 + Math.random() * 0.32));
+        }
+        for (let i = fwParticles.length - 1; i >= 0; i--) {
+          const p = fwParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.03;
+          p.life -= p.decay;
+          if (p.life <= 0) { fwParticles.splice(i, 1); continue; }
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        state.fwRaf = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    function stopFireworks() {
+      state.fwRunning = false;
+      const canvas = el('fw-canvas');
+      if (canvas) {
+        canvas.classList.remove('active');
+        const ctx = canvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      if (state.fwRaf) { cancelAnimationFrame(state.fwRaf); state.fwRaf = null; }
+      fwParticles = [];
+    }
+
+    /* =========================================
+       INITIALIZATION
+       ========================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      buildStars();
+      refreshAllMedia();
+      updateNav();
+      initLockScreen();
+
+      // Preload audio source
+      el('bg-audio').src = ASSETS.audio;
+
+      // Primary navigation & CTAs
+      el('nav-prev').addEventListener('click', () => goTo(state.ch - 1));
+      el('nav-next').addEventListener('click', () => goTo(state.ch + 1));
+      el('start-btn').addEventListener('click', () => {
+        tryStartAudio();
+        goTo(1);
+      });
+      el('restart-btn').addEventListener('click', () => goTo(0));
+      el('twist-next-btn').addEventListener('click', () => goTo(10));
+      el('to-finale-btn').addEventListener('click', () => goTo(11));
+
+      // Keyboard navigation support
+      document.addEventListener('keydown', (e) => {
+        if (el('book-overlay').classList.contains('open')) {
+          if (e.key === 'ArrowRight') flipBook(1);
+          if (e.key === 'ArrowLeft') flipBook(-1);
+          if (e.key === 'Escape') closeBook(false);
+          return;
+        }
+        if (e.key === 'ArrowRight') goTo(state.ch + 1);
+        if (e.key === 'ArrowLeft') goTo(state.ch - 1);
+      });
+
+      // Drawer
+      el('menu-open').addEventListener('click', () => el('drawer-backdrop').classList.add('open'));
+      el('menu-close').addEventListener('click', () => el('drawer-backdrop').classList.remove('open'));
+      el('drawer-backdrop').addEventListener('click', (e) => {
+        if (e.target === el('drawer-backdrop')) el('drawer-backdrop').classList.remove('open');
+      });
+      document.querySelectorAll('#drawer-list .ch-jump').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.getAttribute('data-jump'), 10);
+          el('drawer-backdrop').classList.remove('open');
+          goTo(idx);
+        });
+      });
+
+      // Viewport swipe
+      let vx = null, vy = null;
+      el('viewport').addEventListener('touchstart', (e) => {
+        if (e.target.closest('[data-no-chapter-swipe]')) { vx = null; return; }
+        vx = e.changedTouches[0].clientX;
+        vy = e.changedTouches[0].clientY;
+      }, { passive: true });
+      el('viewport').addEventListener('touchend', (e) => {
+        if (vx === null) return;
+        const dx = e.changedTouches[0].clientX - vx;
+        const dy = e.changedTouches[0].clientY - vy;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+          if (dx < 0) goTo(state.ch + 1);
+          else goTo(state.ch - 1);
+        }
+        vx = null;
+      }, { passive: true });
+
+      // Wrapped deck
+      el('w-prev').addEventListener('click', () => stepWrapped(-1));
+      el('w-next').addEventListener('click', () => stepWrapped(1));
+      let wx = null, wy = null;
+      el('wrapped-deck').addEventListener('touchstart', (e) => {
+        wx = e.changedTouches[0].clientX;
+        wy = e.changedTouches[0].clientY;
+      }, { passive: true });
+      el('wrapped-deck').addEventListener('touchend', (e) => {
+        if (wx === null) return;
+        const dx = e.changedTouches[0].clientX - wx;
+        const dy = e.changedTouches[0].clientY - wy;
+        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+          stepWrapped(dx < 0 ? 1 : -1);
+        }
+        wx = null;
+      }, { passive: true });
+
+      // Fox slider
+      el('fox-slider').addEventListener('input', (e) => {
+        updateFox(parseInt(e.target.value, 10) || 0);
+      });
+
+      // 3D Book
+      el('open-part1').addEventListener('click', () => openBook('part1'));
+      el('open-part2').addEventListener('click', () => openBook('part2'));
+      el('book-close').addEventListener('click', () => closeBook(false));
+      el('book-prev').addEventListener('click', () => flipBook(-1));
+      el('book-next').addEventListener('click', () => flipBook(1));
+      let bx = null, by = null;
+      el('book-stage').addEventListener('touchstart', (e) => {
+        bx = e.changedTouches[0].clientX;
+        by = e.changedTouches[0].clientY;
+      }, { passive: true });
+      el('book-stage').addEventListener('touchend', (e) => {
+        if (bx === null) return;
+        const dx = e.changedTouches[0].clientX - bx;
+        const dy = e.changedTouches[0].clientY - by;
+        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+          flipBook(dx < 0 ? 1 : -1);
+        }
+        bx = null;
+      }, { passive: true });
+
+      // Libra stars
+      document.querySelectorAll('.c-star').forEach((g) => {
+        g.addEventListener('click', () => {
+          const i = parseInt(g.getAttribute('data-star'), 10);
+          document.querySelectorAll('.c-star').forEach((s) => s.classList.remove('lit'));
+          g.classList.add('lit');
+          document.querySelectorAll('.c-line').forEach((line) => {
+            const pair = (line.getAttribute('data-e') || '').split('-').map(Number);
+            line.classList.toggle('lit', pair.includes(i));
+          });
+          el('star-note').textContent = STAR_REASONS[i] || '';
+        });
+      });
+
+      // Audio controls
+      el('btn-play').addEventListener('click', () => {
+        const audio = el('bg-audio');
+        if (!audio.paused) { audio.pause(); syncAudioButtons(); return; }
+        tryStartAudio();
+      });
+      el('btn-mute').addEventListener('click', () => {
+        const audio = el('bg-audio');
+        audio.muted = !audio.muted;
+        syncAudioButtons();
+      });
+      el('btn-dreamy').addEventListener('click', () => {
+        if (!ensureDreamyGraph()) {
+          showToast('Dreamy Vibe not supported here');
+          return;
+        }
+        state.dreamy = !state.dreamy;
+        el('btn-dreamy').classList.toggle('active', state.dreamy);
+        if (state.filterNode && state.wetGain) {
+          state.filterNode.frequency.value = state.dreamy ? 2600 : 18000;
+          state.wetGain.gain.value = state.dreamy ? 0.34 : 0.0;
+        }
+      });
+
+      // Replay Plot Twist countdown
+      el('twist-orb').addEventListener('click', runTwistCountdown);
+    });
   </script>
 </body>
 </html>
