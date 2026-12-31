@@ -382,7 +382,7 @@
       border-top: 1px solid rgba(192, 132, 252, 0.16);
     }
     .progress-track { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: rgba(192, 132, 252, 0.14); direction: ltr; }
-    .progress-fill { height: 100%; width: 5.55%; background: linear-gradient(90deg, var(--violet), var(--rose)); transition: width 0.35s var(--ease); }
+    .progress-fill { height: 100%; width: 5.26%; background: linear-gradient(90deg, var(--violet), var(--rose)); transition: width 0.35s var(--ease); }
     .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; direction: ltr; }
     .nav-btn {
       font-family: var(--font-en);
@@ -559,7 +559,7 @@
     }
 
     /* =========================================
-       CH 05 & 17: WAX ENVELOPES & 3D BOOK
+       CH 05 & 18: WAX ENVELOPES & 3D BOOK
        ========================================= */
     .envelope-btn {
       position: relative; width: 100%; max-width: 320px; height: 192px;
@@ -839,7 +839,50 @@
     }
 
     /* =========================================
-       CH 16: PLOT TWIST COUNTDOWN
+       CH 15: MOOD PICKER (NEW!)
+       ========================================= */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      width: 100%;
+      direction: rtl;
+    }
+    .mood-btn {
+      padding: 13px 10px;
+      border-radius: 18px;
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      background: rgba(20, 15, 45, 0.8);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.16s var(--ease), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .mood-btn:active { transform: scale(0.95); }
+    .mood-btn.active {
+      border-color: var(--rose);
+      background: linear-gradient(135deg, rgba(126, 34, 206, 0.45), rgba(244, 114, 182, 0.28));
+      box-shadow: 0 0 20px rgba(244, 114, 182, 0.3);
+    }
+    .mood-emoji { font-size: 24px; line-height: 1.1; }
+    .mood-reply {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.22s ease, transform 0.22s var(--ease);
+    }
+    .mood-reply.pop {
+      animation: fadeUp 0.32s var(--ease);
+    }
+
+    /* =========================================
+       CH 17: PLOT TWIST COUNTDOWN
        ========================================= */
     .pulse-orb {
       width: 92px; height: 92px; border-radius: 50%;
@@ -861,7 +904,7 @@
     @keyframes popNum { 0% { transform: scale(0.45); opacity: 0; } 35% { transform: scale(1.22); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
 
     /* =========================================
-       CH 18: MIDNIGHT FINALE
+       CH 19: MIDNIGHT FINALE
        ========================================= */
     .year-2027 {
       font-family: var(--font-en); font-size: clamp(64px, 18vw, 88px); font-weight: 800; line-height: 1; letter-spacing: 3px;
@@ -1272,11 +1315,12 @@
         </div>
       </section>
 
-      <!-- Ch 13: Live Counter (NEW! from 27/12 3:14 AM) -->
+      <!-- Ch 13: Live Counter (from 27/12 3:14 AM) -->
       <section class="chapter" data-index="12">
         <div class="ch-inner" style="gap:16px;">
           <div class="eyebrow">LIVE COUNTER ⏳</div>
           <h2 class="ch-title" dir="auto">عدّاد الوقت بينا 💜</h2>
+          <p class="muted-text" dir="auto" style="font-size:14px; font-weight:700; color:var(--text-main);">من ساعة ما اعترفتلك بحبي 🥹❤️</p>
           <span class="live-badge" dir="ltr"><span class="live-dot"></span>LIVE · 27/12/2026 · 3:14 AM</span>
 
           <div class="timer-grid">
@@ -1292,7 +1336,7 @@
         </div>
       </section>
 
-      <!-- Ch 14: Hold Heart + Virtual Hug (NEW! MERGED) -->
+      <!-- Ch 14: Hold Heart + Virtual Hug -->
       <section class="chapter" data-index="13">
         <div class="ch-inner" style="gap:12px;">
           <div class="eyebrow">HEART & HUG 🫀🫂</div>
@@ -1318,8 +1362,39 @@
         </div>
       </section>
 
-      <!-- Ch 15: Teaser -->
+      <!-- Ch 15: Mood Picker (NEW!) -->
       <section class="chapter" data-index="14">
+        <div class="ch-inner" style="gap:14px;">
+          <div class="eyebrow">MOOD PICKER 🎭</div>
+          <h2 class="ch-title" dir="auto">اختاري إحساسك دلوقتي 💜</h2>
+
+          <div class="mood-grid" data-no-chapter-swipe>
+            <button class="mood-btn" data-mood="happy">
+              <span class="mood-emoji">😊</span>
+              <span>مبسوطة</span>
+            </button>
+            <button class="mood-btn" data-mood="upset">
+              <span class="mood-emoji">🥺</span>
+              <span>مضايقة</span>
+            </button>
+            <button class="mood-btn" data-mood="miss">
+              <span class="mood-emoji">💭</span>
+              <span>وحشتك</span>
+            </button>
+            <button class="mood-btn" data-mood="love">
+              <span class="mood-emoji">❤️</span>
+              <span>بحبك أوي</span>
+            </button>
+          </div>
+
+          <div class="glass-card mood-reply" id="mood-reply-box">
+            <p class="body-text" id="mood-reply-text" dir="auto" style="font-weight:700;">دوسي على أي إحساس فيهم عشان تشوفي كلامي ليكي 🥹✨</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ch 16: Teaser -->
+      <section class="chapter" data-index="15">
         <div class="ch-inner" style="gap:18px;">
           <div class="eyebrow">BEFORE THE END ⏳</div>
           <p class="body-text" dir="auto" style="font-size:clamp(21px, 5.8vw, 25px); font-weight:800; line-height:1.55;">مستوى حبي ليكي عمره ما يوصفه كلام. ♾️</p>
@@ -1327,8 +1402,8 @@
         </div>
       </section>
 
-      <!-- Ch 16: Plot Twist Countdown -->
-      <section class="chapter" data-index="15">
+      <!-- Ch 17: Plot Twist Countdown -->
+      <section class="chapter" data-index="16">
         <div class="ch-inner" style="gap:16px;">
           <div class="eyebrow">WAIT A SECOND... 👀</div>
           <button class="pulse-orb" id="twist-orb" aria-label="Replay countdown">
@@ -1342,8 +1417,8 @@
         </div>
       </section>
 
-      <!-- Ch 17: الجواب الأخير (All 8 Final Letters) -->
-      <section class="chapter" data-index="16">
+      <!-- Ch 18: الجواب الأخير (All 8 Final Letters) -->
+      <section class="chapter" data-index="17">
         <div class="ch-inner">
           <div class="eyebrow">THE FINAL LETTER 💌</div>
           <h2 class="ch-title" dir="auto">الجواب الأخير 🥹</h2>
@@ -1357,8 +1432,8 @@
         </div>
       </section>
 
-      <!-- Ch 18: Midnight Finale -->
-      <section class="chapter" data-index="17">
+      <!-- Ch 19: Midnight Finale -->
+      <section class="chapter" data-index="18">
         <div class="ch-inner">
           <div class="year-2027">2027</div>
           <h2 class="finale-title">Happy New Year, my dear 🎆🥹❤️</h2>
@@ -1379,7 +1454,7 @@
       </div>
       <div class="nav-row">
         <button class="nav-btn" id="nav-prev" disabled>‹ Previous</button>
-        <div class="nav-pill" id="nav-pill">1 / 18 · البداية</div>
+        <div class="nav-pill" id="nav-pill">1 / 19 · البداية</div>
         <button class="nav-btn" id="nav-next">Next ›</button>
       </div>
     </nav>
@@ -1410,10 +1485,11 @@
           <button class="ch-jump" data-jump="11"><span>12. اخدشي للمفاجأة 🪙</span><span>›</span></button>
           <button class="ch-jump" data-jump="12"><span>13. عدّاد الوقت بينا ⏳</span><span>›</span></button>
           <button class="ch-jump" data-jump="13"><span>14. قلبي وحضني 🫀🫂</span><span>›</span></button>
-          <button class="ch-jump" data-jump="14"><span>15. التشويق ⏳</span><span>›</span></button>
-          <button class="ch-jump" data-jump="15"><span>16. Plot Twist 👀</span><span>›</span></button>
-          <button class="ch-jump" data-jump="16"><span>17. الجواب الأخير 💖</span><span>›</span></button>
-          <button class="ch-jump" data-jump="17"><span>18. 2027 Finale 🎆</span><span>›</span></button>
+          <button class="ch-jump" data-jump="14"><span>15. اختاري إحساسك 🎭</span><span>›</span></button>
+          <button class="ch-jump" data-jump="15"><span>16. التشويق ⏳</span><span>›</span></button>
+          <button class="ch-jump" data-jump="16"><span>17. Plot Twist 👀</span><span>›</span></button>
+          <button class="ch-jump" data-jump="17"><span>18. الجواب الأخير 💖</span><span>›</span></button>
+          <button class="ch-jump" data-jump="18"><span>19. 2027 Finale 🎆</span><span>›</span></button>
         </div>
       </aside>
     </div>
@@ -1479,6 +1555,7 @@
       'اخدشي للمفاجأة',
       'عدّاد الوقت بينا',
       'قلبي وحضني',
+      'اختاري إحساسك',
       'التشويق',
       'Plot Twist',
       'الجواب الأخير',
@@ -1494,6 +1571,25 @@
       'إنتِ صاحبتي قبل ما تكوني حبيبتي 💜',
       'الاهتمام والاحتواء والثقة اللي بينا 🌸'
     ];
+
+    const MOOD_MESSAGES = {
+      happy: {
+        text: 'وأنا كمان مبسوط عشانك أوي ومبسوط بانبساطك يا روح قلبي 🥹💜✨',
+        emojis: ['😊', '💜', '✨', '🌸']
+      },
+      upset: {
+        text: 'ما تتضايقيش يا روحي أنا دايمًا جنبك… طب ما تيجي تحكيلي مالك؟ 🫂❤️',
+        emojis: ['🫂', '❤️', '🤍', '🥺']
+      },
+      miss: {
+        text: 'وإنتِ كمان وحشاني أكتر والله وبموت فيكي 🥺💖',
+        emojis: ['🥺', '💖', '💭', '❤️']
+      },
+      love: {
+        text: 'وأنا كمان بعشقك وبموت فيكي يا روح قلبي وبحبك أكتر حد في الدنيا ❤️♾️',
+        emojis: ['❤️', '♾️', '🥹', '🔥']
+      }
+    };
 
     const state = {
       ch: 0,
@@ -1667,10 +1763,10 @@
 
       if (target === 11) initScratchCard();
 
-      if (target === 15) runTwistCountdown();
+      if (target === 16) runTwistCountdown();
       else clearTimeout(state.countdownTimer);
 
-      if (target === 17) startFireworks();
+      if (target === 18) startFireworks();
       else stopFireworks();
 
       setTimeout(() => {
@@ -1869,6 +1965,31 @@
     }
 
     /* =========================================
+       MOOD PICKER (CH 15)
+       ========================================= */
+    function initMoodPicker() {
+      const buttons = document.querySelectorAll('.mood-btn');
+      const replyBox = el('mood-reply-box');
+      const replyText = el('mood-reply-text');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mood = btn.getAttribute('data-mood');
+          const data = MOOD_MESSAGES[mood];
+          if (!data) return;
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          replyText.textContent = data.text;
+          replyBox.classList.remove('pop');
+          void replyBox.offsetWidth;
+          replyBox.classList.add('pop');
+          const rect = btn.getBoundingClientRect();
+          const shellRect = el('app-shell').getBoundingClientRect();
+          spawnHearts(rect.left - shellRect.left + rect.width / 2, rect.top - shellRect.top, 7, data.emojis);
+        });
+      });
+    }
+
+    /* =========================================
        3D BOOK OVERLAY
        ========================================= */
     function getBookList() {
@@ -2017,7 +2138,7 @@
     }
 
     /* =========================================
-       FIREWORKS CANVAS (CH 18)
+       FIREWORKS CANVAS (CH 19)
        ========================================= */
     let fwParticles = [];
     let fwTick = 0;
@@ -2103,6 +2224,7 @@
       initLockScreen();
       initLiveCounter();
       initHeartAndHug();
+      initMoodPicker();
 
       el('bg-audio').src = ASSETS.audio;
 
@@ -2110,8 +2232,8 @@
       el('nav-next').addEventListener('click', () => goTo(state.ch + 1));
       el('start-btn').addEventListener('click', () => { tryStartAudio(); goTo(1); });
       el('restart-btn').addEventListener('click', () => goTo(0));
-      el('twist-next-btn').addEventListener('click', () => goTo(16));
-      el('to-finale-btn').addEventListener('click', () => goTo(17));
+      el('twist-next-btn').addEventListener('click', () => goTo(17));
+      el('to-finale-btn').addEventListener('click', () => goTo(18));
 
       // Then vs Now reveal
       el('then-now-btn').addEventListener('click', () => {
