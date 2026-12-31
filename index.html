@@ -382,7 +382,7 @@
       border-top: 1px solid rgba(192, 132, 252, 0.16);
     }
     .progress-track { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: rgba(192, 132, 252, 0.14); direction: ltr; }
-    .progress-fill { height: 100%; width: 6.25%; background: linear-gradient(90deg, var(--violet), var(--rose)); transition: width 0.35s var(--ease); }
+    .progress-fill { height: 100%; width: 5.55%; background: linear-gradient(90deg, var(--violet), var(--rose)); transition: width 0.35s var(--ease); }
     .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; direction: ltr; }
     .nav-btn {
       font-family: var(--font-en);
@@ -559,7 +559,7 @@
     }
 
     /* =========================================
-       CH 05 & 15: WAX ENVELOPES & 3D BOOK
+       CH 05 & 17: WAX ENVELOPES & 3D BOOK
        ========================================= */
     .envelope-btn {
       position: relative; width: 100%; max-width: 320px; height: 192px;
@@ -680,227 +680,166 @@
     .p-sec.active { border-color: var(--rose); background: rgba(244, 114, 182, 0.2); color: #fdf2f8; }
 
     /* =========================================
-       CH 09: THEN VS NOW (زمان vs دلوقتي)
+       CH 09: THEN VS NOW
        ========================================= */
-    .chat-bubbles {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      direction: rtl;
-    }
+    .chat-bubbles { width: 100%; display: flex; flex-direction: column; gap: 8px; direction: rtl; }
     .chat-row { display: flex; width: 100%; }
     .chat-row.me { justify-content: flex-start; }
     .chat-row.her { justify-content: flex-end; }
-    .bubble {
-      max-width: 82%;
-      padding: 9px 14px;
-      border-radius: 18px;
-      font-size: 13.5px;
-      font-weight: 600;
-      line-height: 1.5;
-      text-align: right;
-    }
-    .bubble-me {
-      background: linear-gradient(135deg, rgba(126, 34, 206, 0.72), rgba(192, 132, 252, 0.45));
-      border: 1px solid rgba(192, 132, 252, 0.35);
-      color: #fff;
-      border-bottom-right-radius: 6px;
-    }
-    .bubble-her {
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(244, 114, 182, 0.38);
-      color: #fdf2f8;
-      border-bottom-left-radius: 6px;
-    }
+    .bubble { max-width: 82%; padding: 9px 14px; border-radius: 18px; font-size: 13.5px; font-weight: 600; line-height: 1.5; text-align: right; }
+    .bubble-me { background: linear-gradient(135deg, rgba(126, 34, 206, 0.72), rgba(192, 132, 252, 0.45)); border: 1px solid rgba(192, 132, 252, 0.35); color: #fff; border-bottom-right-radius: 6px; }
+    .bubble-her { background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(244, 114, 182, 0.38); color: #fdf2f8; border-bottom-left-radius: 6px; }
     .bubble-name { display: block; font-size: 10.5px; font-weight: 700; opacity: 0.75; margin-bottom: 2px; }
-    .now-wrap {
-      width: 100%;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      animation: fadeUp 0.4s var(--ease) forwards;
-    }
+    .now-wrap { width: 100%; display: none; flex-direction: column; align-items: center; gap: 12px; animation: fadeUp 0.4s var(--ease) forwards; }
     .now-wrap.show { display: flex; }
     .love-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; direction: rtl; }
     .love-tag {
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      background: rgba(244, 114, 182, 0.14);
-      border: 1px solid rgba(244, 114, 182, 0.35);
-      color: #fdf2f8;
-      font-size: 13.5px;
-      font-weight: 700;
-      opacity: 0;
-      transform: translateY(8px) scale(0.92);
+      padding: 6px 14px; border-radius: var(--radius-pill);
+      background: rgba(244, 114, 182, 0.14); border: 1px solid rgba(244, 114, 182, 0.35);
+      color: #fdf2f8; font-size: 13.5px; font-weight: 700;
+      opacity: 0; transform: translateY(8px) scale(0.92);
       transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), box-shadow 0.35s ease;
     }
-    .love-tag.lit {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      box-shadow: 0 0 16px rgba(244, 114, 182, 0.35);
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .love-tag.lit { opacity: 1; transform: translateY(0) scale(1); box-shadow: 0 0 16px rgba(244, 114, 182, 0.35); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
     /* =========================================
-       CH 10: LOVE RECEIPT (فاتورة 2026)
+       CH 10: LOVE RECEIPT
        ========================================= */
     .receipt-card {
-      width: 100%;
-      max-width: 320px;
-      background: #f8f5ff;
-      color: #1e103f;
-      border-radius: 16px;
-      padding: 20px 18px;
-      text-align: center;
+      width: 100%; max-width: 320px; background: #f8f5ff; color: #1e103f;
+      border-radius: 16px; padding: 20px 18px; text-align: center;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
-      position: relative;
-      border-top: 6px dashed #c084fc;
-      border-bottom: 6px dashed #f472b6;
-      direction: rtl;
+      border-top: 6px dashed #c084fc; border-bottom: 6px dashed #f472b6; direction: rtl;
     }
-    .receipt-head {
-      font-family: var(--font-en);
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      color: #7e22ce;
-    }
-    .receipt-sub {
-      font-size: 11px;
-      color: #6b21a8;
-      opacity: 0.78;
-      margin-top: 2px;
-    }
-    .receipt-divider {
-      border: none;
-      border-top: 1.5px dashed rgba(126, 34, 206, 0.32);
-      margin: 12px 0;
-    }
-    .receipt-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 5px 0;
-      text-align: right;
-    }
-    .receipt-val {
-      color: #be185d;
-      font-weight: 800;
-      text-align: left;
-    }
-    .receipt-total {
-      font-size: 15.5px;
-      font-weight: 800;
-      color: #4c1d95;
-    }
-    .receipt-barcode {
-      margin-top: 12px;
-      height: 28px;
-      background: repeating-linear-gradient(
-        90deg,
-        #1e103f 0px,
-        #1e103f 2px,
-        transparent 2px,
-        transparent 5px,
-        #1e103f 5px,
-        #1e103f 8px,
-        transparent 8px,
-        transparent 10px
-      );
-      opacity: 0.7;
-      border-radius: 3px;
-    }
+    .receipt-head { font-family: var(--font-en); font-size: 13px; font-weight: 800; letter-spacing: 1.5px; color: #7e22ce; }
+    .receipt-sub { font-size: 11px; color: #6b21a8; opacity: 0.78; margin-top: 2px; }
+    .receipt-divider { border: none; border-top: 1.5px dashed rgba(126, 34, 206, 0.32); margin: 12px 0; }
+    .receipt-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 700; padding: 5px 0; text-align: right; }
+    .receipt-val { color: #be185d; font-weight: 800; text-align: left; }
+    .receipt-total { font-size: 15.5px; font-weight: 800; color: #4c1d95; }
+    .receipt-barcode { margin-top: 12px; height: 28px; background: repeating-linear-gradient(90deg, #1e103f 0px, #1e103f 2px, transparent 2px, transparent 5px, #1e103f 5px, #1e103f 8px, transparent 8px, transparent 10px); opacity: 0.7; border-radius: 3px; }
 
     /* =========================================
-       CH 11: RUNAWAY BUTTON (جربي تقولي شوية)
+       CH 11: RUNAWAY BUTTON
        ========================================= */
     .runaway-arena {
-      position: relative;
-      width: 100%;
-      max-width: 340px;
-      height: 210px;
-      border-radius: var(--radius-lg);
-      background: rgba(20, 15, 45, 0.65);
-      border: 1px solid var(--card-border);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding-top: 30px;
-      overflow: hidden;
+      position: relative; width: 100%; max-width: 340px; height: 210px;
+      border-radius: var(--radius-lg); background: rgba(20, 15, 45, 0.65);
+      border: 1px solid var(--card-border); display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-start; padding-top: 30px; overflow: hidden;
     }
     .btn-runaway {
-      position: absolute;
-      left: 50%;
-      top: 118px;
-      transform: translateX(-50%);
-      padding: 9px 18px;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(192, 132, 252, 0.45);
-      background: rgba(30, 16, 63, 0.92);
-      color: var(--text-soft);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: left 0.2s var(--ease), top 0.2s var(--ease), transform 0.2s ease;
+      position: absolute; left: 50%; top: 118px; transform: translateX(-50%);
+      padding: 9px 18px; border-radius: var(--radius-pill);
+      border: 1px solid rgba(192, 132, 252, 0.45); background: rgba(30, 16, 63, 0.92);
+      color: var(--text-soft); font-size: 13px; font-weight: 700; cursor: pointer;
+      white-space: nowrap; transition: left 0.2s var(--ease), top 0.2s var(--ease), transform 0.2s ease;
     }
 
     /* =========================================
-       CH 12: SCRATCH CARD (اخدشي للمفاجأة)
+       CH 12: SCRATCH CARD
        ========================================= */
     .scratch-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 330px;
-      height: 170px;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1.5px solid rgba(244, 114, 182, 0.55);
+      position: relative; width: 100%; max-width: 330px; height: 170px;
+      border-radius: 22px; overflow: hidden; border: 1.5px solid rgba(244, 114, 182, 0.55);
       background: linear-gradient(145deg, #2b1452 0%, #581c87 60%, #831843 100%);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38); touch-action: none;
+    }
+    .scratch-secret { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px; gap: 6px; text-align: center; }
+    .scratch-secret p { font-size: 17px; font-weight: 800; line-height: 1.6; color: #fff; }
+    #scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; transition: opacity 0.45s ease; }
+    #scratch-canvas.done { opacity: 0; pointer-events: none; }
+
+    /* =========================================
+       CH 13: LIVE COUNTER (27/12 3:14 AM)
+       ========================================= */
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(244, 114, 182, 0.14);
+      border: 1px solid rgba(244, 114, 182, 0.4);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fdf2f8;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f472b6;
+      animation: liveBlink 1.2s ease-in-out infinite;
+    }
+    @keyframes liveBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    /* =========================================
+       CH 14: HOLD HEART + VIRTUAL HUG (MERGED)
+       ========================================= */
+    .heart-hold-wrap {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
       touch-action: none;
     }
-    .scratch-secret {
+    .heart-ring-bg {
       position: absolute;
       inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(var(--rose) var(--fill, 0%), rgba(192, 132, 252, 0.18) 0%);
+      transition: background 0.08s linear;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .heart-ring-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #140f2d;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 18px;
-      gap: 6px;
-      text-align: center;
+      gap: 2px;
+      box-shadow: inset 0 0 22px rgba(244, 114, 182, 0.18);
     }
-    .scratch-secret p {
-      font-size: 17px;
+    .heart-icon {
+      font-size: 36px;
+      transition: transform 0.15s ease;
+    }
+    .heart-hold-wrap.holding .heart-icon {
+      transform: scale(1.18);
+    }
+    .heart-pct {
+      font-family: var(--font-en);
+      font-size: 12px;
       font-weight: 800;
-      line-height: 1.6;
-      color: #fff;
+      color: var(--rose);
     }
-    #scratch-canvas {
-      position: absolute;
-      inset: 0;
+    .hug-box {
       width: 100%;
-      height: 100%;
-      cursor: grab;
-      transition: opacity 0.45s ease;
-    }
-    #scratch-canvas.done {
-      opacity: 0;
-      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(192, 132, 252, 0.25);
     }
 
     /* =========================================
-       CH 14: PLOT TWIST COUNTDOWN
+       CH 16: PLOT TWIST COUNTDOWN
        ========================================= */
     .pulse-orb {
       width: 92px; height: 92px; border-radius: 50%;
@@ -922,7 +861,7 @@
     @keyframes popNum { 0% { transform: scale(0.45); opacity: 0; } 35% { transform: scale(1.22); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
 
     /* =========================================
-       CH 16: MIDNIGHT FINALE
+       CH 18: MIDNIGHT FINALE
        ========================================= */
     .year-2027 {
       font-family: var(--font-en); font-size: clamp(64px, 18vw, 88px); font-weight: 800; line-height: 1; letter-spacing: 3px;
@@ -946,10 +885,10 @@
     }
     .drawer-backdrop.open .drawer-panel { transform: translateX(0); }
     .ch-jump {
-      width: 100%; padding: 7px 12px; border-radius: 12px;
+      width: 100%; padding: 6.5px 12px; border-radius: 12px;
       border: 1px solid rgba(192, 132, 252, 0.14);
       background: rgba(255, 255, 255, 0.03);
-      color: var(--text-soft); font-size: 12.5px; font-weight: 600;
+      color: var(--text-soft); font-size: 12px; font-weight: 600;
       display: flex; align-items: center; justify-content: space-between; cursor: pointer;
     }
     .ch-jump.active { background: rgba(192, 132, 252, 0.2); border-color: var(--violet); color: #fff; }
@@ -1075,7 +1014,7 @@
         </div>
       </section>
 
-      <!-- Ch 03: عالمنا الصغير (Snapchat Avatar) -->
+      <!-- Ch 03: عالمنا الصغير -->
       <section class="chapter" data-index="2">
         <div class="ch-inner">
           <div class="eyebrow">OUR LITTLE UNIVERSE 🌙</div>
@@ -1089,7 +1028,7 @@
         </div>
       </section>
 
-      <!-- Ch 04: تعلبي وتعلبتك (Fox Merge Slider + Percentage) -->
+      <!-- Ch 04: تعلبي وتعلبتك -->
       <section class="chapter" data-index="3">
         <div class="ch-inner">
           <div class="eyebrow">TWO HALVES 🦊💜</div>
@@ -1128,7 +1067,7 @@
         </div>
       </section>
 
-      <!-- Ch 05: الرسائل (Letters Part 1: page-1..4.jpg) -->
+      <!-- Ch 05: الرسائل (part 1) -->
       <section class="chapter" data-index="4">
         <div class="ch-inner">
           <div class="eyebrow">LETTERS · PART 1 💌</div>
@@ -1142,7 +1081,7 @@
         </div>
       </section>
 
-      <!-- Ch 06: الحاجات الصغيرة (Libra Constellation) -->
+      <!-- Ch 06: الحاجات الصغيرة -->
       <section class="chapter" data-index="5">
         <div class="ch-inner">
           <div class="eyebrow">LITTLE THINGS ✨</div>
@@ -1179,7 +1118,7 @@
         </div>
       </section>
 
-      <!-- Ch 07: Our Soundtrack -->
+      <!-- Ch 07: Our Soundtrack (Hesseny❤️) -->
       <section class="chapter" data-index="6">
         <div class="ch-inner">
           <div class="eyebrow">SOUNDTRACK 🎧</div>
@@ -1262,7 +1201,7 @@
         </div>
       </section>
 
-      <!-- Ch 10: فاتورة 2026 (Love Receipt - NEW!) -->
+      <!-- Ch 10: فاتورة 2026 -->
       <section class="chapter" data-index="9">
         <div class="ch-inner">
           <div class="eyebrow">LOVE RECEIPT 🧾</div>
@@ -1299,7 +1238,7 @@
         </div>
       </section>
 
-      <!-- Ch 11: Runaway Button (جربي تقولي شوية - NEW!) -->
+      <!-- Ch 11: Runaway Button -->
       <section class="chapter" data-index="10">
         <div class="ch-inner">
           <div class="eyebrow">QUICK QUESTION 😂❤️</div>
@@ -1314,7 +1253,7 @@
         </div>
       </section>
 
-      <!-- Ch 12: Scratch Card (اخدشي للمفاجأة - NEW!) -->
+      <!-- Ch 12: Scratch Card -->
       <section class="chapter" data-index="11">
         <div class="ch-inner">
           <div class="eyebrow">SECRET PROMISE 🪙</div>
@@ -1333,8 +1272,54 @@
         </div>
       </section>
 
-      <!-- Ch 13: Teaser -->
+      <!-- Ch 13: Live Counter (NEW! from 27/12 3:14 AM) -->
       <section class="chapter" data-index="12">
+        <div class="ch-inner" style="gap:16px;">
+          <div class="eyebrow">LIVE COUNTER ⏳</div>
+          <h2 class="ch-title" dir="auto">عدّاد الوقت بينا 💜</h2>
+          <span class="live-badge" dir="ltr"><span class="live-dot"></span>LIVE · 27/12/2026 · 3:14 AM</span>
+
+          <div class="timer-grid">
+            <div class="timer-box"><span class="timer-val" id="l-days">00</span><span class="timer-lbl">Days</span></div>
+            <div class="timer-box"><span class="timer-val" id="l-hours">00</span><span class="timer-lbl">Hrs</span></div>
+            <div class="timer-box"><span class="timer-val" id="l-mins">00</span><span class="timer-lbl">Min</span></div>
+            <div class="timer-box"><span class="timer-val" id="l-secs">00</span><span class="timer-lbl">Sec</span></div>
+          </div>
+
+          <div class="glass-card">
+            <p class="body-text" dir="auto">كل ثانية بتعدي والرقم ده بيزيد… وإنتِ لسه أغلى حد في حياتي 🥹❤️♾️</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ch 14: Hold Heart + Virtual Hug (NEW! MERGED) -->
+      <section class="chapter" data-index="13">
+        <div class="ch-inner" style="gap:12px;">
+          <div class="eyebrow">HEART & HUG 🫀🫂</div>
+          <h2 class="ch-title" dir="auto">افضلي دايسة عليه 🥹</h2>
+
+          <div class="heart-hold-wrap" id="heart-hold" data-no-chapter-swipe aria-label="Hold to fill heart">
+            <div class="heart-ring-bg" id="heart-ring-bg" style="--fill:0%;">
+              <div class="heart-ring-inner">
+                <span class="heart-icon">❤️</span>
+                <span class="heart-pct" id="heart-pct">0%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card" style="padding:14px 16px;">
+            <p class="body-text" id="heart-msg" dir="auto" style="font-weight:700; font-size:13.5px;">خلي صباعك على القلب لحد ما يوصل 100% ✨</p>
+          </div>
+
+          <div class="hug-box" data-no-chapter-swipe>
+            <button class="btn-primary" id="btn-hug" style="min-height:42px; padding:9px 24px; font-size:14px;">بعتلك حضن 🫂❤️</button>
+            <p class="muted-text" id="hug-status" dir="auto">دوسي عليه كل ما أوحشك 😉💜</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ch 15: Teaser -->
+      <section class="chapter" data-index="14">
         <div class="ch-inner" style="gap:18px;">
           <div class="eyebrow">BEFORE THE END ⏳</div>
           <p class="body-text" dir="auto" style="font-size:clamp(21px, 5.8vw, 25px); font-weight:800; line-height:1.55;">مستوى حبي ليكي عمره ما يوصفه كلام. ♾️</p>
@@ -1342,8 +1327,8 @@
         </div>
       </section>
 
-      <!-- Ch 14: Plot Twist Countdown -->
-      <section class="chapter" data-index="13">
+      <!-- Ch 16: Plot Twist Countdown -->
+      <section class="chapter" data-index="15">
         <div class="ch-inner" style="gap:16px;">
           <div class="eyebrow">WAIT A SECOND... 👀</div>
           <button class="pulse-orb" id="twist-orb" aria-label="Replay countdown">
@@ -1357,8 +1342,8 @@
         </div>
       </section>
 
-      <!-- Ch 15: الجواب الأخير (All 8 Final Letters) -->
-      <section class="chapter" data-index="14">
+      <!-- Ch 17: الجواب الأخير (All 8 Final Letters) -->
+      <section class="chapter" data-index="16">
         <div class="ch-inner">
           <div class="eyebrow">THE FINAL LETTER 💌</div>
           <h2 class="ch-title" dir="auto">الجواب الأخير 🥹</h2>
@@ -1372,8 +1357,8 @@
         </div>
       </section>
 
-      <!-- Ch 16: Midnight Finale -->
-      <section class="chapter" data-index="15">
+      <!-- Ch 18: Midnight Finale -->
+      <section class="chapter" data-index="17">
         <div class="ch-inner">
           <div class="year-2027">2027</div>
           <h2 class="finale-title">Happy New Year, my dear 🎆🥹❤️</h2>
@@ -1394,7 +1379,7 @@
       </div>
       <div class="nav-row">
         <button class="nav-btn" id="nav-prev" disabled>‹ Previous</button>
-        <div class="nav-pill" id="nav-pill">1 / 16 · البداية</div>
+        <div class="nav-pill" id="nav-pill">1 / 18 · البداية</div>
         <button class="nav-btn" id="nav-next">Next ›</button>
       </div>
     </nav>
@@ -1423,10 +1408,12 @@
           <button class="ch-jump" data-jump="9"><span>10. فاتورة 2026 🧾</span><span>›</span></button>
           <button class="ch-jump" data-jump="10"><span>11. بتحبيني قد إيه؟ 😂</span><span>›</span></button>
           <button class="ch-jump" data-jump="11"><span>12. اخدشي للمفاجأة 🪙</span><span>›</span></button>
-          <button class="ch-jump" data-jump="12"><span>13. التشويق ⏳</span><span>›</span></button>
-          <button class="ch-jump" data-jump="13"><span>14. Plot Twist 👀</span><span>›</span></button>
-          <button class="ch-jump" data-jump="14"><span>15. الجواب الأخير 💖</span><span>›</span></button>
-          <button class="ch-jump" data-jump="15"><span>16. 2027 Finale 🎆</span><span>›</span></button>
+          <button class="ch-jump" data-jump="12"><span>13. عدّاد الوقت بينا ⏳</span><span>›</span></button>
+          <button class="ch-jump" data-jump="13"><span>14. قلبي وحضني 🫀🫂</span><span>›</span></button>
+          <button class="ch-jump" data-jump="14"><span>15. التشويق ⏳</span><span>›</span></button>
+          <button class="ch-jump" data-jump="15"><span>16. Plot Twist 👀</span><span>›</span></button>
+          <button class="ch-jump" data-jump="16"><span>17. الجواب الأخير 💖</span><span>›</span></button>
+          <button class="ch-jump" data-jump="17"><span>18. 2027 Finale 🎆</span><span>›</span></button>
         </div>
       </aside>
     </div>
@@ -1451,6 +1438,7 @@
        CONFIGURATION & REAL REPO ASSETS
        ========================================= */
     const UNLOCK_TIME = new Date('2026-12-31T23:50:00+02:00').getTime();
+    const LIVE_START_TIME = new Date('2026-12-27T03:14:00+02:00').getTime();
 
     const ASSETS = {
       snap: ['assets/images/snap-avatar.jpg', 'assets/images/snap-avatar.png', 'assets/images/snap-avatar.jpeg', 'assets/images/snap.jpg', 'assets/images/snap.png'],
@@ -1489,6 +1477,8 @@
       'فاتورة 2026',
       'بتحبيني قد إيه؟',
       'اخدشي للمفاجأة',
+      'عدّاد الوقت بينا',
+      'قلبي وحضني',
       'التشويق',
       'Plot Twist',
       'الجواب الأخير',
@@ -1522,7 +1512,11 @@
       fwRunning: false,
       fwRaf: null,
       scratchInit: false,
-      runawayCount: 0
+      runawayCount: 0,
+      hugCount: 0,
+      heartFill: 0,
+      heartDone: false,
+      heartTimer: null
     };
 
     function el(id) { return document.getElementById(id); }
@@ -1536,16 +1530,16 @@
       showToast._timer = setTimeout(() => t.classList.remove('show'), 2200);
     }
 
-    function spawnHearts(x, y, count) {
+    function spawnHearts(x, y, count, customEmojis) {
       const shell = el('app-shell');
-      const emojis = ['❤️', '💜', '🥹', '✨', '💖'];
+      const emojis = customEmojis || ['❤️', '💜', '🥹', '✨', '💖'];
       for (let i = 0; i < count; i++) {
         const span = document.createElement('span');
         span.className = 'heart-burst';
         span.textContent = emojis[i % emojis.length];
         span.style.left = `${x}px`;
         span.style.top = `${y}px`;
-        span.style.setProperty('--hx', `${(Math.random() - 0.5) * 140}px`);
+        span.style.setProperty('--hx', `${(Math.random() - 0.5) * 150}px`);
         span.style.animationDelay = `${i * 0.06}s`;
         shell.appendChild(span);
         setTimeout(() => span.remove(), 1500);
@@ -1593,7 +1587,7 @@
     }
 
     /* =========================================
-       COUNTDOWN LOCK LOGIC
+       COUNTDOWN LOCK & LIVE COUNTER
        ========================================= */
     function initLockScreen() {
       const lock = el('lock-screen');
@@ -1619,6 +1613,18 @@
 
       updateTimer();
       state.lockInterval = setInterval(updateTimer, 1000);
+    }
+
+    function initLiveCounter() {
+      function updateLive() {
+        const diff = Math.max(0, Date.now() - LIVE_START_TIME);
+        el('l-days').textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+        el('l-hours').textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+        el('l-mins').textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+        el('l-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+      }
+      updateLive();
+      setInterval(updateLive, 1000);
     }
 
     /* =========================================
@@ -1661,10 +1667,10 @@
 
       if (target === 11) initScratchCard();
 
-      if (target === 13) runTwistCountdown();
+      if (target === 15) runTwistCountdown();
       else clearTimeout(state.countdownTimer);
 
-      if (target === 15) startFireworks();
+      if (target === 17) startFireworks();
       else stopFireworks();
 
       setTimeout(() => {
@@ -1791,12 +1797,75 @@
       canvas.addEventListener('mousedown', (e) => { drawing = true; scratch(e); });
       window.addEventListener('mouseup', () => { drawing = false; });
       canvas.addEventListener('mousemove', scratch);
-
       canvas.addEventListener('touchstart', (e) => { drawing = true; scratch(e); }, { passive: false });
       canvas.addEventListener('touchend', () => { drawing = false; });
       canvas.addEventListener('touchmove', scratch, { passive: false });
 
       state.scratchInit = true;
+    }
+
+    /* =========================================
+       HOLD TO FILL HEART + VIRTUAL HUG (CH 14)
+       ========================================= */
+    function initHeartAndHug() {
+      const holdEl = el('heart-hold');
+      const ring = el('heart-ring-bg');
+      const pctEl = el('heart-pct');
+      const msgEl = el('heart-msg');
+
+      function renderHeart() {
+        ring.style.setProperty('--fill', `${state.heartFill}%`);
+        pctEl.textContent = `${state.heartFill}%`;
+      }
+
+      function startHold(e) {
+        if (e) e.preventDefault();
+        if (state.heartDone) return;
+        holdEl.classList.add('holding');
+        clearInterval(state.heartTimer);
+        state.heartTimer = setInterval(() => {
+          state.heartFill = Math.min(100, state.heartFill + 3);
+          renderHeart();
+          if (state.heartFill >= 100) {
+            clearInterval(state.heartTimer);
+            state.heartDone = true;
+            holdEl.classList.remove('holding');
+            if (navigator.vibrate) navigator.vibrate([40, 30, 80]);
+            msgEl.textContent = 'قلبي اتملى بيكي… ومحدش غيرك جواه أبدًا 🥹❤️♾️';
+            const rect = holdEl.getBoundingClientRect();
+            const shellRect = el('app-shell').getBoundingClientRect();
+            spawnHearts(rect.left - shellRect.left + rect.width / 2, rect.top - shellRect.top + rect.height / 2, 14);
+          }
+        }, 40);
+      }
+
+      function stopHold() {
+        if (state.heartDone) return;
+        holdEl.classList.remove('holding');
+        clearInterval(state.heartTimer);
+        state.heartTimer = setInterval(() => {
+          state.heartFill = Math.max(0, state.heartFill - 4);
+          renderHeart();
+          if (state.heartFill <= 0) clearInterval(state.heartTimer);
+        }, 40);
+      }
+
+      holdEl.addEventListener('mousedown', startHold);
+      window.addEventListener('mouseup', stopHold);
+      holdEl.addEventListener('mouseleave', stopHold);
+      holdEl.addEventListener('touchstart', startHold, { passive: false });
+      holdEl.addEventListener('touchend', stopHold);
+      holdEl.addEventListener('touchcancel', stopHold);
+
+      el('btn-hug').addEventListener('click', () => {
+        state.hugCount++;
+        const btn = el('btn-hug');
+        const rect = btn.getBoundingClientRect();
+        const shellRect = el('app-shell').getBoundingClientRect();
+        spawnHearts(rect.left - shellRect.left + rect.width / 2, rect.top - shellRect.top, 8, ['🫂', '❤️', '💜', '🥹']);
+        el('hug-status').textContent = `بعتي لـ إياد ${state.hugCount} ${state.hugCount === 1 ? 'حضن' : 'أحضان'} دلوقتي 🥹🫂❤️`;
+        if (navigator.vibrate) navigator.vibrate(25);
+      });
     }
 
     /* =========================================
@@ -1948,7 +2017,7 @@
     }
 
     /* =========================================
-       FIREWORKS CANVAS (CH 16)
+       FIREWORKS CANVAS (CH 18)
        ========================================= */
     let fwParticles = [];
     let fwTick = 0;
@@ -2032,6 +2101,8 @@
       refreshAllMedia();
       updateNav();
       initLockScreen();
+      initLiveCounter();
+      initHeartAndHug();
 
       el('bg-audio').src = ASSETS.audio;
 
@@ -2039,8 +2110,8 @@
       el('nav-next').addEventListener('click', () => goTo(state.ch + 1));
       el('start-btn').addEventListener('click', () => { tryStartAudio(); goTo(1); });
       el('restart-btn').addEventListener('click', () => goTo(0));
-      el('twist-next-btn').addEventListener('click', () => goTo(14));
-      el('to-finale-btn').addEventListener('click', () => goTo(15));
+      el('twist-next-btn').addEventListener('click', () => goTo(16));
+      el('to-finale-btn').addEventListener('click', () => goTo(17));
 
       // Then vs Now reveal
       el('then-now-btn').addEventListener('click', () => {
