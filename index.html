@@ -192,6 +192,7 @@
       font-size: 10.5px;
     }
     .vip-val {
+      font-family: var(--font-en);
       color: #fdf2f8;
       font-weight: 700;
       font-size: 12px;
@@ -277,7 +278,8 @@
       overflow-y: auto;
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
-      padding: 64px 20px 24px;
+      touch-action: pan-y;
+      padding: 64px 20px 32px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -422,7 +424,7 @@
       border-top: 1px solid rgba(192, 132, 252, 0.16);
     }
     .progress-track { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: rgba(192, 132, 252, 0.14); direction: ltr; }
-    .progress-fill { height: 100%; width: 5.26%; background: linear-gradient(90deg, var(--violet), var(--rose)); transition: width 0.35s var(--ease); }
+    .progress-fill { height: 100%; width: 5%; background: linear-gradient(90deg, var(--violet), var(--rose)); transition: width 0.35s var(--ease); }
     .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; direction: ltr; }
     .nav-btn {
       font-family: var(--font-en);
@@ -944,53 +946,8 @@
     @keyframes popNum { 0% { transform: scale(0.45); opacity: 0; } 35% { transform: scale(1.22); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
 
     /* =========================================
-       CH 19: INTERACTIVE FINALE + BG CREDITS
+       CH 19: INTERACTIVE FINALE (SCROLLABLE!)
        ========================================= */
-    #finale-chapter {
-      overflow: hidden;
-    }
-    .bg-credits {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      opacity: 0.24;
-      display: flex;
-      justify-content: center;
-    }
-    .bg-credits-track {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 26px;
-      padding: 40px 20px;
-      animation: bgRoll 16s linear infinite;
-    }
-    @keyframes bgRoll {
-      0% { transform: translateY(82vh); }
-      100% { transform: translateY(-100%); }
-    }
-    .credit-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      text-align: center;
-    }
-    .credit-role {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--violet);
-      letter-spacing: 1px;
-    }
-    .credit-name {
-      font-size: 24px;
-      font-weight: 800;
-      color: #ffffff;
-      text-shadow: 0 0 18px rgba(192, 132, 252, 0.5);
-    }
-
     .year-2027 {
       font-family: var(--font-en); font-size: clamp(58px, 16vw, 78px); font-weight: 800; line-height: 1; letter-spacing: 3px;
       background: linear-gradient(180deg, #ffffff 0%, #ddd6fe 55%, var(--rose) 100%);
@@ -998,7 +955,7 @@
     }
     .finale-title { font-family: var(--font-en); font-size: clamp(19px, 5.2vw, 23px); font-weight: 700; color: #fdf2f8; }
 
-    /* Larger Candle Wish */
+    /* Bigger Candle Wish */
     .candle-btn {
       position: relative;
       display: flex;
@@ -1094,6 +1051,54 @@
     .reveal-line.shown { display: block; }
 
     /* =========================================
+       CH 20: DEDICATED MOVIE CREDITS PAGE
+       ========================================= */
+    .credits-stage {
+      width: 100%;
+      height: 54vh;
+      max-height: 420px;
+      border-radius: 24px;
+      background: rgba(10, 7, 26, 0.72);
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      overflow: hidden;
+      position: relative;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.38);
+    }
+    .credits-track-big {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 24px 16px;
+      animation: creditsRoll 16s linear infinite;
+    }
+    @keyframes creditsRoll {
+      0% { transform: translateY(340px); }
+      100% { transform: translateY(-100%); }
+    }
+    .credit-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      text-align: center;
+    }
+    .credit-role {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--violet);
+      letter-spacing: 0.8px;
+    }
+    .credit-name {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 0 18px rgba(244, 114, 182, 0.45);
+    }
+
+    /* =========================================
        SLIDE-OVER HAMBURGER DRAWER
        ========================================= */
     .drawer-backdrop { position: absolute; inset: 0; z-index: 60; background: rgba(5, 5, 14, 0.76); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
@@ -1148,7 +1153,7 @@
       <div class="vip-card">
         <div class="vip-row">
           <span class="vip-key">Event</span>
-          <span class="vip-val" dir="auto">مفاجأة رأس السنة ✨</span>
+          <span class="vip-val">Your New Year Gift ✨</span>
         </div>
         <div class="vip-row">
           <span class="vip-key">Dress Code</span>
@@ -1626,20 +1631,9 @@
         </div>
       </section>
 
-      <!-- Ch 19: Interactive Midnight Finale with Background Credits -->
+      <!-- Ch 19: Interactive Midnight Finale (Scrollable on Mobile) -->
       <section class="chapter" data-index="18" id="finale-chapter">
-        <!-- Background Movie Credits Roll -->
-        <div class="bg-credits" aria-hidden="true">
-          <div class="bg-credits-track">
-            <div class="credit-item"><span class="credit-role">بطولة</span><span class="credit-name">منوشتي &amp; إياد ❤️</span></div>
-            <div class="credit-item"><span class="credit-role">أجمل صدفة</span><span class="credit-name">Guess RLS Students ✨</span></div>
-            <div class="credit-item"><span class="credit-role">الموسيقى</span><span class="credit-name">Hesseny❤️ · TUL8TE</span></div>
-            <div class="credit-item"><span class="credit-role">إخراج وحب</span><span class="credit-name">إياد — لـ منوشتي 💜</span></div>
-            <div class="credit-item"><span class="credit-role">الجزء الجاي</span><span class="credit-name">2027 سوا ♾️</span></div>
-          </div>
-        </div>
-
-        <div class="ch-inner" style="gap:14px;">
+        <div class="ch-inner" style="gap:14px; padding-bottom:18px;">
           <div class="year-2027">2027</div>
           <h2 class="finale-title">Happy New Year, my dear 🎆❤️</h2>
           <p class="muted-text" dir="auto" style="font-size:11.5px; margin-top:-6px;">المسي أي مكان في الشاشة عشان تطلّعي ألعاب نارية وقلوب ✨</p>
@@ -1664,7 +1658,28 @@
             <button class="btn-primary" id="reveal-btn" style="min-height:40px; padding:8px 20px; font-size:13.5px; margin-top:4px; align-self:center;">لسه في كلام… دوسي ✨</button>
           </div>
 
-          <button class="btn-outline" id="restart-btn">إعادة من الأول 🔁</button>
+          <button class="btn-outline" id="to-credits-btn">تتر النهاية 🎬✨</button>
+        </div>
+      </section>
+
+      <!-- Ch 20: Dedicated Movie Credits Page -->
+      <section class="chapter" data-index="19" id="credits-chapter">
+        <div class="ch-inner" style="gap:16px;">
+          <div class="eyebrow">THE END · CREDITS 🎬</div>
+          <h2 class="ch-title" dir="auto">نهاية 2026… وبداية 2027 ♾️</h2>
+
+          <div class="credits-stage" aria-label="Movie Credits">
+            <div class="credits-track-big">
+              <div class="credit-item"><span class="credit-role">بطولة</span><span class="credit-name">منوشتي &amp; إياد ❤️</span></div>
+              <div class="credit-item"><span class="credit-role">أجمل صدفة</span><span class="credit-name">Guess RLS Students ✨</span></div>
+              <div class="credit-item"><span class="credit-role">الموسيقى</span><span class="credit-name">Hesseny❤️ · TUL8TE</span></div>
+              <div class="credit-item"><span class="credit-role">فكرة وتنفيذ وإخراج</span><span class="credit-name">إياد — لـ منوشتي 💜</span></div>
+              <div class="credit-item"><span class="credit-role">تاريخ البداية</span><span class="credit-name">27 / 12 / 2026 · 3:14 AM 🥹</span></div>
+              <div class="credit-item"><span class="credit-role">الجزء الجاي</span><span class="credit-name">2027 سوا… وإلى الأبد ♾️</span></div>
+            </div>
+          </div>
+
+          <button class="btn-primary" id="restart-btn">إعادة من الأول 🔁</button>
         </div>
       </section>
 
@@ -1677,7 +1692,7 @@
       </div>
       <div class="nav-row">
         <button class="nav-btn" id="nav-prev" disabled>‹ Previous</button>
-        <div class="nav-pill" id="nav-pill">1 / 19 · البداية</div>
+        <div class="nav-pill" id="nav-pill">1 / 20 · البداية</div>
         <button class="nav-btn" id="nav-next">Next ›</button>
       </div>
     </nav>
@@ -1713,6 +1728,7 @@
           <button class="ch-jump" data-jump="16"><span>17. Plot Twist 👀</span><span>›</span></button>
           <button class="ch-jump" data-jump="17"><span>18. الجواب الأخير 💖</span><span>›</span></button>
           <button class="ch-jump" data-jump="18"><span>19. 2027 Finale 🎆</span><span>›</span></button>
+          <button class="ch-jump" data-jump="19"><span>20. التتر الأخير 🎬</span><span>›</span></button>
         </div>
       </aside>
     </div>
@@ -1782,7 +1798,8 @@
       'التشويق',
       'Plot Twist',
       'الجواب الأخير',
-      '2027'
+      '2027',
+      'التتر الأخير'
     ];
 
     const STAR_REASONS = [
@@ -2047,7 +2064,7 @@
       if (target === 16) runTwistCountdown();
       else clearTimeout(state.countdownTimer);
 
-      if (target === 18) startFireworks();
+      if (target === 18 || target === 19) startFireworks();
       else stopFireworks();
 
       setTimeout(() => {
@@ -2271,7 +2288,7 @@
     }
 
     /* =========================================
-       CH 19 FINALE INTERACTIONS
+       CH 19 & 20 FINALE + CREDITS INTERACTIONS
        ========================================= */
     function initFinale() {
       const candleBtn = el('candle-btn');
@@ -2279,6 +2296,7 @@
       const revealBtn = el('reveal-btn');
       const revealLines = document.querySelectorAll('.reveal-line');
       const finaleCh = el('finale-chapter');
+      const creditsCh = el('credits-chapter');
 
       candleBtn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -2311,10 +2329,14 @@
           } else {
             revealBtn.textContent = REVEAL_BTN_LABELS[state.revealIdx - 1] || 'دوسي تاني ✨';
           }
+          // Smooth scroll to reveal the newly added line
+          setTimeout(() => {
+            finaleCh.scrollTo({ top: finaleCh.scrollHeight, behavior: 'smooth' });
+          }, 80);
         }
       });
 
-      finaleCh.addEventListener('click', (e) => {
+      function tapBurst(e) {
         if (e.target.closest('button')) return;
         const shellRect = el('app-shell').getBoundingClientRect();
         const x = e.clientX - shellRect.left;
@@ -2322,7 +2344,10 @@
         burstFireworkAt(x, y);
         const word = FINALE_WORDS[Math.floor(Math.random() * FINALE_WORDS.length)];
         spawnHearts(x, y, 2, [word, '✨']);
-      });
+      }
+
+      finaleCh.addEventListener('click', tapBurst);
+      creditsCh.addEventListener('click', tapBurst);
     }
 
     /* =========================================
@@ -2489,7 +2514,7 @@
     }
 
     /* =========================================
-       FIREWORKS CANVAS (CH 19)
+       FIREWORKS CANVAS (CH 19 & 20)
        ========================================= */
     let fwParticles = [];
     let fwTick = 0;
@@ -2591,7 +2616,6 @@
         goTo(1);
       });
 
-      // Fallback auto-unlock audio on first real tap if browser blocked start-btn
       document.addEventListener('pointerdown', () => {
         if (!state.audioUnlocked && state.ch >= 1 && !audio.muted) {
           tryStartAudio();
@@ -2601,6 +2625,7 @@
       el('restart-btn').addEventListener('click', () => goTo(0));
       el('twist-next-btn').addEventListener('click', () => goTo(17));
       el('to-finale-btn').addEventListener('click', () => goTo(18));
+      el('to-credits-btn').addEventListener('click', () => goTo(19));
 
       // Then vs Now reveal
       el('then-now-btn').addEventListener('click', () => {
