@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>THE MANOSHTY PROJECT — The Year in My Heart (2026 → 2027)</title>
+  <title>For You, Sweetheart — 2026 → 2027</title>
+  <link rel="preload" as="audio" href="assets/audio/hasseeny.mp3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -118,13 +119,13 @@
     }
 
     /* =========================================
-       COUNTDOWN LOCK SCREEN OVERLAY
+       VIP INVITATION LOCK SCREEN OVERLAY
        ========================================= */
     .lock-screen {
       position: absolute;
       inset: 0;
       z-index: 100;
-      background: radial-gradient(circle at 50% 35%, rgba(126, 34, 206, 0.25), rgba(7, 7, 20, 0.98) 70%);
+      background: radial-gradient(circle at 50% 30%, rgba(126, 34, 206, 0.3), rgba(7, 7, 20, 0.98) 72%);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       display: flex;
@@ -133,7 +134,7 @@
       justify-content: center;
       text-align: center;
       padding: 24px 20px;
-      gap: 18px;
+      gap: 15px;
       transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
     }
     .lock-screen.unlocked {
@@ -142,15 +143,15 @@
       pointer-events: none;
     }
     .lock-orb {
-      width: 78px;
-      height: 78px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #9333ea, #1e103f);
-      border: 1.5px solid rgba(244, 114, 182, 0.55);
+      border: 1.5px solid rgba(244, 114, 182, 0.6);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 30px;
+      font-size: 26px;
       position: relative;
       box-shadow: 0 0 32px rgba(192, 132, 252, 0.35);
     }
@@ -161,6 +162,39 @@
       border-radius: 50%;
       border: 1.5px solid rgba(244, 114, 182, 0.45);
       animation: ringPulse 2s ease-out infinite;
+    }
+    .vip-card {
+      width: 100%;
+      max-width: 340px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      background: rgba(20, 15, 45, 0.72);
+      border: 1px dashed rgba(244, 114, 182, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: center;
+    }
+    .vip-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      padding: 2px 4px;
+      gap: 8px;
+    }
+    .vip-key {
+      font-family: var(--font-en);
+      font-weight: 700;
+      color: var(--violet);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      font-size: 10.5px;
+    }
+    .vip-val {
+      color: #fdf2f8;
+      font-weight: 700;
+      font-size: 12px;
     }
     .timer-grid {
       display: grid;
@@ -261,6 +295,8 @@
     .chapter.enter-left  { opacity: 0; transform: translateX(-100%); }
 
     .ch-inner {
+      position: relative;
+      z-index: 2;
       width: 100%;
       max-width: 400px;
       margin: auto 0;
@@ -908,64 +944,109 @@
     @keyframes popNum { 0% { transform: scale(0.45); opacity: 0; } 35% { transform: scale(1.22); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
 
     /* =========================================
-       CH 19: INTERACTIVE MIDNIGHT FINALE
+       CH 19: INTERACTIVE FINALE + BG CREDITS
        ========================================= */
+    #finale-chapter {
+      overflow: hidden;
+    }
+    .bg-credits {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0.24;
+      display: flex;
+      justify-content: center;
+    }
+    .bg-credits-track {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+      padding: 40px 20px;
+      animation: bgRoll 16s linear infinite;
+    }
+    @keyframes bgRoll {
+      0% { transform: translateY(82vh); }
+      100% { transform: translateY(-100%); }
+    }
+    .credit-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      text-align: center;
+    }
+    .credit-role {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--violet);
+      letter-spacing: 1px;
+    }
+    .credit-name {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 0 18px rgba(192, 132, 252, 0.5);
+    }
+
     .year-2027 {
-      font-family: var(--font-en); font-size: clamp(56px, 16vw, 76px); font-weight: 800; line-height: 1; letter-spacing: 3px;
+      font-family: var(--font-en); font-size: clamp(58px, 16vw, 78px); font-weight: 800; line-height: 1; letter-spacing: 3px;
       background: linear-gradient(180deg, #ffffff 0%, #ddd6fe 55%, var(--rose) 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
     .finale-title { font-family: var(--font-en); font-size: clamp(19px, 5.2vw, 23px); font-weight: 700; color: #fdf2f8; }
 
-    /* Candle Wish */
+    /* Larger Candle Wish */
     .candle-btn {
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      background: rgba(20, 15, 45, 0.68);
-      border: 1px solid rgba(244, 114, 182, 0.35);
-      border-radius: 20px;
-      padding: 14px 24px 12px;
+      background: rgba(20, 15, 45, 0.72);
+      border: 1px solid rgba(244, 114, 182, 0.4);
+      border-radius: 24px;
+      padding: 18px 28px 14px;
       cursor: pointer;
       color: var(--text-main);
-      gap: 6px;
+      gap: 8px;
       transition: transform 0.16s var(--ease), border-color 0.25s ease, box-shadow 0.25s ease;
-      box-shadow: 0 0 28px rgba(251, 191, 36, 0.22);
+      box-shadow: 0 0 34px rgba(251, 191, 36, 0.26);
     }
     .candle-btn:active { transform: scale(0.96); }
     .candle-btn.blown {
-      box-shadow: 0 0 24px rgba(192, 132, 252, 0.25);
-      border-color: rgba(192, 132, 252, 0.4);
+      box-shadow: 0 0 26px rgba(192, 132, 252, 0.28);
+      border-color: rgba(192, 132, 252, 0.45);
     }
     .candle-art {
       position: relative;
-      width: 34px;
-      height: 56px;
+      width: 48px;
+      height: 82px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
     }
     .candle-flame {
-      width: 14px;
-      height: 22px;
+      width: 20px;
+      height: 32px;
       border-radius: 50% 50% 45% 45% / 70% 70% 30% 30%;
       background: radial-gradient(circle at 50% 70%, #ffffff 0%, #fde047 38%, #f97316 80%, transparent 100%);
-      box-shadow: 0 0 18px #fbbf24, 0 0 32px rgba(249, 115, 22, 0.65);
+      box-shadow: 0 0 24px #fbbf24, 0 0 42px rgba(249, 115, 22, 0.72);
       animation: flicker 0.9s ease-in-out infinite alternate;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
     .candle-btn.blown .candle-flame {
       opacity: 0;
-      transform: scale(0.2) translateY(-8px);
+      transform: scale(0.2) translateY(-10px);
       animation: none;
     }
     .candle-smoke {
       position: absolute;
       top: 0;
-      font-size: 16px;
+      font-size: 20px;
       opacity: 0;
       pointer-events: none;
     }
@@ -974,66 +1055,24 @@
     }
     @keyframes flicker {
       0% { transform: scale(1) rotate(-2deg); }
-      100% { transform: scale(1.1) rotate(2deg); }
+      100% { transform: scale(1.12) rotate(2deg); }
     }
     @keyframes smokeRise {
-      0% { opacity: 0.9; transform: translateY(8px) scale(0.8); }
-      100% { opacity: 0; transform: translateY(-28px) scale(1.4); }
+      0% { opacity: 0.9; transform: translateY(10px) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-32px) scale(1.5); }
     }
     .candle-wick {
-      width: 3px;
-      height: 6px;
+      width: 4px;
+      height: 9px;
       background: #4b5563;
       border-radius: 2px;
     }
     .candle-body {
-      width: 24px;
-      height: 28px;
-      border-radius: 5px 5px 3px 3px;
+      width: 34px;
+      height: 40px;
+      border-radius: 6px 6px 4px 4px;
       background: linear-gradient(180deg, #fdf2f8 0%, #f472b6 45%, #a855f7 100%);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-    }
-
-    /* Movie Credits Roll */
-    .credits-window {
-      width: 100%;
-      height: 112px;
-      border-radius: 18px;
-      background: rgba(10, 8, 24, 0.72);
-      border: 1px solid rgba(192, 132, 252, 0.24);
-      overflow: hidden;
-      position: relative;
-      mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%);
-    }
-    .credits-track {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      padding: 16px 12px;
-      animation: rollUp 14s linear infinite;
-    }
-    @keyframes rollUp {
-      0% { transform: translateY(72px); }
-      100% { transform: translateY(-100%); }
-    }
-    .credit-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1px;
-    }
-    .credit-role {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--violet);
-      letter-spacing: 0.6px;
-    }
-    .credit-name {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.4);
     }
 
     /* Tap-to-Reveal Final Lines */
@@ -1041,11 +1080,11 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      padding: 14px 16px;
+      gap: 8px;
+      padding: 16px 18px;
     }
     .reveal-line {
-      font-size: 13.5px;
+      font-size: 14px;
       line-height: 1.65;
       color: #fff;
       font-weight: 600;
@@ -1098,15 +1137,29 @@
     <div class="starfield" id="starfield" aria-hidden="true"></div>
     <canvas id="fw-canvas" aria-hidden="true"></canvas>
 
-    <audio id="bg-audio" loop preload="metadata"></audio>
+    <audio id="bg-audio" loop preload="auto" playsinline></audio>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <!-- LOCK SCREEN (Unlocks Dec 31, 2026 11:50 PM Cairo) -->
+    <!-- VIP INVITATION LOCK SCREEN (Unlocks Dec 31, 2026 11:50 PM Cairo) -->
     <div class="lock-screen" id="lock-screen">
-      <div class="lock-orb">🔒</div>
-      <div class="eyebrow">31 DEC 2026 · 11:50 PM CAIRO</div>
-      <h1 class="hero-title" style="font-size:clamp(24px, 6.8vw, 30px);">THE MANOSHTY PROJECT</h1>
-      <p class="muted-text" dir="auto" style="max-width:290px;">لسه بدري شوية… الهدية دي هتفتح لوحدها قبل السنة الجديدة بـ 10 دقايق بالظبط. 🥹💜✨</p>
+      <div class="lock-orb">💌</div>
+      <div class="eyebrow">VIP INVITATION · 31 DEC 2026</div>
+      <h1 class="hero-title" style="font-size:clamp(26px, 7.2vw, 33px);">For You, Sweetheart</h1>
+      <div class="vip-card">
+        <div class="vip-row">
+          <span class="vip-key">Event</span>
+          <span class="vip-val" dir="auto">مفاجأة رأس السنة ✨</span>
+        </div>
+        <div class="vip-row">
+          <span class="vip-key">Dress Code</span>
+          <span class="vip-val">Your heart &amp; stay alone 💜</span>
+        </div>
+        <div class="vip-row">
+          <span class="vip-key">Opens At</span>
+          <span class="vip-val">11:50 PM · Cairo</span>
+        </div>
+      </div>
+      <p class="muted-text" id="lock-status-msg" dir="auto" style="max-width:300px; font-weight:700; color:#fdf2f8;">لسه بدري شوية… خليكي جاهزة بالليل 🥹💜✨</p>
       <div class="timer-grid">
         <div class="timer-box"><span class="timer-val" id="t-days">00</span><span class="timer-lbl">Days</span></div>
         <div class="timer-box"><span class="timer-val" id="t-hours">00</span><span class="timer-lbl">Hrs</span></div>
@@ -1573,14 +1626,25 @@
         </div>
       </section>
 
-      <!-- Ch 19: Interactive Midnight Finale -->
+      <!-- Ch 19: Interactive Midnight Finale with Background Credits -->
       <section class="chapter" data-index="18" id="finale-chapter">
-        <div class="ch-inner" style="gap:11px;">
+        <!-- Background Movie Credits Roll -->
+        <div class="bg-credits" aria-hidden="true">
+          <div class="bg-credits-track">
+            <div class="credit-item"><span class="credit-role">بطولة</span><span class="credit-name">منوشتي &amp; إياد ❤️</span></div>
+            <div class="credit-item"><span class="credit-role">أجمل صدفة</span><span class="credit-name">Guess RLS Students ✨</span></div>
+            <div class="credit-item"><span class="credit-role">الموسيقى</span><span class="credit-name">Hesseny❤️ · TUL8TE</span></div>
+            <div class="credit-item"><span class="credit-role">إخراج وحب</span><span class="credit-name">إياد — لـ منوشتي 💜</span></div>
+            <div class="credit-item"><span class="credit-role">الجزء الجاي</span><span class="credit-name">2027 سوا ♾️</span></div>
+          </div>
+        </div>
+
+        <div class="ch-inner" style="gap:14px;">
           <div class="year-2027">2027</div>
           <h2 class="finale-title">Happy New Year, my dear 🎆❤️</h2>
-          <p class="muted-text" dir="auto" style="font-size:11.5px; margin-top:-4px;">المسي أي مكان في الشاشة عشان تطلّعي ألعاب نارية وقلوب ✨</p>
+          <p class="muted-text" dir="auto" style="font-size:11.5px; margin-top:-6px;">المسي أي مكان في الشاشة عشان تطلّعي ألعاب نارية وقلوب ✨</p>
 
-          <!-- 1. Candle Wish -->
+          <!-- Bigger Candle Wish -->
           <button class="candle-btn" id="candle-btn" aria-label="Blow out candle and make a wish">
             <div class="candle-art">
               <span class="candle-smoke">💨</span>
@@ -1588,27 +1652,16 @@
               <div class="candle-wick"></div>
               <div class="candle-body"></div>
             </div>
-            <span id="candle-label" dir="auto" style="font-size:12.5px; font-weight:700;">اطفي الشمعة وتمنّي أمنية 🕯️</span>
+            <span id="candle-label" dir="auto" style="font-size:13px; font-weight:700;">اطفي الشمعة وتمنّي أمنية 🕯️</span>
           </button>
 
-          <!-- 2. Tap-to-Reveal Final Lines -->
+          <!-- Tap-to-Reveal Final Lines -->
           <div class="glass-card reveal-box">
             <p class="reveal-line shown" dir="auto">يا منوشتي… يمكن حكايتنا بدأت بالصدفة، لكن مكانتك عندي مش صدفة أبدًا. 🥹</p>
             <p class="reveal-line" dir="auto">إنتِ بقيتي جزء من حكاية أنا عايز أفتكرها وأحتفظ بكل تفاصيلها. 💜</p>
             <p class="reveal-line" dir="auto">كل اللي نفسي فيه إنك تحسي قد إيه إنتِ غالية عندي. ❤️✨</p>
             <p class="reveal-line" dir="auto" style="color:var(--rose); font-weight:800;">كل سنة وإنتِ معايا يا منوشتي… — إياد ♾️</p>
-            <button class="btn-primary" id="reveal-btn" style="min-height:38px; padding:7px 18px; font-size:13px; margin-top:4px; align-self:center;">لسه في كلام… دوسي ✨</button>
-          </div>
-
-          <!-- 3. Movie Credits Roll -->
-          <div class="credits-window" aria-label="Credits">
-            <div class="credits-track">
-              <div class="credit-item"><span class="credit-role">بطولة</span><span class="credit-name">منوشتي &amp; إياد ❤️</span></div>
-              <div class="credit-item"><span class="credit-role">أجمل صدفة</span><span class="credit-name">Guess RLS Students ✨</span></div>
-              <div class="credit-item"><span class="credit-role">الموسيقى</span><span class="credit-name">Hesseny❤️ · TUL8TE</span></div>
-              <div class="credit-item"><span class="credit-role">إخراج وحب</span><span class="credit-name">إياد — لـ منوشتي 💜</span></div>
-              <div class="credit-item"><span class="credit-role">الجزء الجاي</span><span class="credit-name">2027 سوا ♾️</span></div>
-            </div>
+            <button class="btn-primary" id="reveal-btn" style="min-height:40px; padding:8px 20px; font-size:13.5px; margin-top:4px; align-self:center;">لسه في كلام… دوسي ✨</button>
           </div>
 
           <button class="btn-outline" id="restart-btn">إعادة من الأول 🔁</button>
@@ -1634,7 +1687,7 @@
       <aside class="drawer-panel" role="dialog" aria-label="Menu">
         <div style="display:flex; align-items:center; justify-content:space-between;">
           <div>
-            <div style="font-family:var(--font-en); font-size:14px; font-weight:800;">THE MANOSHTY PROJECT</div>
+            <div style="font-family:var(--font-en); font-size:14px; font-weight:800;">For You, Sweetheart</div>
             <div style="font-family:var(--font-en); font-size:11px; color:var(--violet);">2026 → 2027 ✨</div>
           </div>
           <button class="icon-close" id="menu-close" aria-label="Close menu">×</button>
@@ -1762,6 +1815,7 @@
     };
 
     const FINALE_WORDS = ['بحبك ❤️', 'منوشتي 💜', 'روحي 🥹', '2027 ✨', 'قلبي ♾️', '💖'];
+    const REVEAL_BTN_LABELS = ['لسه في كلام… دوسي ✨', 'دوسي تاني لسه ✨', 'آخر مرة خلاص دوسي بجد 😂❤️'];
 
     const state = {
       ch: 0,
@@ -1775,6 +1829,7 @@
       filterNode: null,
       wetGain: null,
       audioGraphReady: false,
+      audioUnlocked: false,
       countdownTimer: null,
       lockInterval: null,
       fwRunning: false,
@@ -1788,6 +1843,8 @@
       candleBlown: false,
       revealIdx: 1
     };
+
+    const imgCache = new Map();
 
     function el(id) { return document.getElementById(id); }
 
@@ -1816,13 +1873,49 @@
       }
     }
 
+    function preloadUrl(url) {
+      if (!url || imgCache.has(url)) return;
+      const im = new Image();
+      im.decoding = 'async';
+      im.src = url;
+      imgCache.set(url, im);
+    }
+
+    function preloadAllMedia() {
+      const primaryUrls = [
+        ASSETS.snap[0],
+        ASSETS.foxBoy[0],
+        ASSETS.foxGirl[0],
+        ASSETS.foxMerged[0],
+        ...ASSETS.lettersPart1,
+        ...ASSETS.lettersPart2
+      ];
+      primaryUrls.forEach((url, idx) => {
+        setTimeout(() => preloadUrl(url), idx * 90);
+      });
+    }
+
     function mountImg(container, candidates, icon, label) {
       if (!container) return;
       const list = Array.isArray(candidates) ? candidates : [candidates];
       let idx = 0;
       container.innerHTML = '';
+
+      const src = list[0];
+      const cached = imgCache.get(src);
+      if (cached && cached.complete && cached.naturalWidth > 0) {
+        const clone = cached.cloneNode();
+        clone.alt = label || '';
+        container.appendChild(clone);
+        return;
+      }
+
       const img = document.createElement('img');
       img.alt = label || '';
+      img.decoding = 'async';
+      img.onload = function () {
+        imgCache.set(img.src, img);
+      };
       img.onerror = function () {
         idx++;
         if (idx < list.length) {
@@ -1831,7 +1924,7 @@
           container.innerHTML = `<div class="svg-fallback"><span>${icon}</span><span>${label}</span></div>`;
         }
       };
-      img.src = list[0];
+      img.src = src;
       container.appendChild(img);
     }
 
@@ -1857,10 +1950,11 @@
     }
 
     /* =========================================
-       COUNTDOWN LOCK & LIVE COUNTER
+       VIP LOCK SCREEN & DYNAMIC MESSAGES
        ========================================= */
     function initLockScreen() {
       const lock = el('lock-screen');
+      const statusMsg = el('lock-status-msg');
       const params = new URLSearchParams(window.location.search);
       if (params.get('preview') === '1' || Date.now() >= UNLOCK_TIME) {
         lock.classList.add('unlocked');
@@ -1879,6 +1973,19 @@
         el('t-hours').textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
         el('t-mins').textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
         el('t-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+
+        const minsLeft = diff / (1000 * 60);
+        if (minsLeft > 360) {
+          statusMsg.textContent = 'لسه بدري شوية… خليكي جاهزة بالليل 🥹💜✨';
+        } else if (minsLeft > 60) {
+          statusMsg.textContent = 'فاضل ساعات قليلة… المفاجأة قربت أوي ✨';
+        } else if (minsLeft > 15) {
+          statusMsg.textContent = 'خلاص قربنا أوي… ابدأي جهّزي نفسك 😍🔥';
+        } else if (minsLeft > 5) {
+          statusMsg.textContent = 'دقايق بس وتفتح… خليكي لوحدك واقعدي في مكان هادي 🤫❤️';
+        } else {
+          statusMsg.textContent = 'ثواني وتبدأ… مستعدة يا روحي؟ 🥹🎆';
+        }
       }
 
       updateTimer();
@@ -2173,7 +2280,6 @@
       const revealLines = document.querySelectorAll('.reveal-line');
       const finaleCh = el('finale-chapter');
 
-      // Candle Wish
       candleBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         if (state.candleBlown) return;
@@ -2191,7 +2297,6 @@
         if (navigator.vibrate) navigator.vibrate([30, 20, 60]);
       });
 
-      // Tap-to-Reveal Final Lines
       revealBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         if (state.revealIdx < revealLines.length) {
@@ -2199,14 +2304,16 @@
           state.revealIdx++;
           const rect = revealBtn.getBoundingClientRect();
           const shellRect = el('app-shell').getBoundingClientRect();
-          spawnHearts(rect.left - shellRect.left + rect.width / 2, rect.top - shellRect.top, 4, ['❤️', '💜', '✨']);
+          spawnHearts(rect.left - shellRect.left + rect.width / 2, rect.top - shellRect.top, 5, ['❤️', '💜', '✨']);
+
           if (state.revealIdx >= revealLines.length) {
             revealBtn.style.display = 'none';
+          } else {
+            revealBtn.textContent = REVEAL_BTN_LABELS[state.revealIdx - 1] || 'دوسي تاني ✨';
           }
         }
       });
 
-      // Tap anywhere on finale background to launch fireworks + love words
       finaleCh.addEventListener('click', (e) => {
         if (e.target.closest('button')) return;
         const shellRect = el('app-shell').getBoundingClientRect();
@@ -2297,7 +2404,7 @@
     }
 
     /* =========================================
-       AUDIO PLAYER + TOP-RIGHT MUTE FAB SYNC
+       AUDIO PLAYER + RELIABLE START + MUTE FAB
        ========================================= */
     function syncAudioButtons() {
       const audio = el('bg-audio');
@@ -2315,13 +2422,28 @@
 
     function tryStartAudio() {
       const audio = el('bg-audio');
-      if (!audio.src) audio.src = ASSETS.audio;
+      if (!audio.src) {
+        audio.src = ASSETS.audio;
+        audio.load();
+      }
+      audio.muted = false;
       audio.volume = 1.0;
       if (state.audioCtx && state.audioCtx.state === 'suspended') {
         state.audioCtx.resume().catch(() => {});
       }
       if (audio.paused) {
-        audio.play().then(syncAudioButtons).catch(() => {});
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.then(() => {
+            state.audioUnlocked = true;
+            syncAudioButtons();
+          }).catch(() => {
+            syncAudioButtons();
+          });
+        }
+      } else {
+        state.audioUnlocked = true;
+        syncAudioButtons();
       }
     }
 
@@ -2449,6 +2571,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       buildStars();
       refreshAllMedia();
+      preloadAllMedia();
       updateNav();
       initLockScreen();
       initLiveCounter();
@@ -2456,11 +2579,25 @@
       initMoodPicker();
       initFinale();
 
-      el('bg-audio').src = ASSETS.audio;
+      const audio = el('bg-audio');
+      audio.src = ASSETS.audio;
+      audio.load();
 
       el('nav-prev').addEventListener('click', () => goTo(state.ch - 1));
       el('nav-next').addEventListener('click', () => goTo(state.ch + 1));
-      el('start-btn').addEventListener('click', () => { tryStartAudio(); goTo(1); });
+
+      el('start-btn').addEventListener('click', () => {
+        tryStartAudio();
+        goTo(1);
+      });
+
+      // Fallback auto-unlock audio on first real tap if browser blocked start-btn
+      document.addEventListener('pointerdown', () => {
+        if (!state.audioUnlocked && state.ch >= 1 && !audio.muted) {
+          tryStartAudio();
+        }
+      }, { passive: true });
+
       el('restart-btn').addEventListener('click', () => goTo(0));
       el('twist-next-btn').addEventListener('click', () => goTo(17));
       el('to-finale-btn').addEventListener('click', () => goTo(18));
@@ -2613,7 +2750,6 @@
 
       // Audio controls & top-right Mute FAB
       el('btn-play').addEventListener('click', () => {
-        const audio = el('bg-audio');
         if (!audio.paused) { audio.pause(); syncAudioButtons(); return; }
         tryStartAudio();
       });
