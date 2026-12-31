@@ -4,7 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>For You, Sweetheart — 2026 → 2027</title>
-  <link rel="preload" as="audio" href="assets/audio/hasseeny.mp3" />
+  <link rel="preload" as="audio" href="assets/audio/hasseeny.mp3" crossorigin="anonymous" />
+  <link rel="preload" as="image" href="assets/images/snap-avatar.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/images/fox-left.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/images/fox-right.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/images/fox-merged.jpg" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1178,7 +1182,7 @@
     <div class="starfield" id="starfield" aria-hidden="true"></div>
     <canvas id="fw-canvas" aria-hidden="true"></canvas>
 
-    <audio id="bg-audio" loop preload="auto" playsinline></audio>
+    <audio id="bg-audio" src="assets/audio/hasseeny.mp3" loop preload="auto" playsinline></audio>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <!-- VIP INVITATION LOCK SCREEN (Unlocks Dec 31, 2026 11:50 PM Cairo) -->
@@ -1935,16 +1939,8 @@
       }
     }
 
-    function preloadUrl(url) {
-      if (!url || imgCache.has(url)) return;
-      const im = new Image();
-      im.decoding = 'async';
-      im.src = url;
-      imgCache.set(url, im);
-    }
-
     function preloadAllMedia() {
-      const primaryUrls = [
+      const priorityUrls = [
         ASSETS.snap[0],
         ASSETS.foxBoy[0],
         ASSETS.foxGirl[0],
@@ -1952,8 +1948,14 @@
         ...ASSETS.lettersPart1,
         ...ASSETS.lettersPart2
       ];
-      primaryUrls.forEach((url, idx) => {
-        setTimeout(() => preloadUrl(url), idx * 90);
+      priorityUrls.forEach((url) => {
+        if (!url || imgCache.has(url)) return;
+        const im = new Image();
+        im.decoding = 'async';
+        im.loading = 'eager';
+        im.fetchPriority = 'high';
+        im.src = url;
+        imgCache.set(url, im);
       });
     }
 
@@ -2649,8 +2651,6 @@
       initFinale();
 
       const audio = el('bg-audio');
-      audio.src = ASSETS.audio;
-      audio.load();
 
       el('nav-prev').addEventListener('click', () => goTo(state.ch - 1));
       el('nav-next').addEventListener('click', () => goTo(state.ch + 1));
