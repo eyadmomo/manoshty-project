@@ -369,7 +369,7 @@
       border-top: 1px solid rgba(192, 132, 252, 0.16);
     }
     .progress-track { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: rgba(192, 132, 252, 0.14); direction: ltr; }
-    .progress-fill { height: 100%; width: 8.333%; background: linear-gradient(90deg, var(--violet), var(--rose)); transition: width 0.35s var(--ease); }
+    .progress-fill { height: 100%; width: 7.692%; background: linear-gradient(90deg, var(--violet), var(--rose)); transition: width 0.35s var(--ease); }
     .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; direction: ltr; }
     .nav-btn {
       font-family: var(--font-en);
@@ -546,7 +546,7 @@
     }
 
     /* =========================================
-       CH 05 & 11: WAX ENVELOPES & 3D BOOK
+       CH 05 & 12: WAX ENVELOPES & 3D BOOK
        ========================================= */
     .envelope-btn {
       position: relative; width: 100%; max-width: 320px; height: 192px;
@@ -667,7 +667,89 @@
     .p-sec.active { border-color: var(--rose); background: rgba(244, 114, 182, 0.2); color: #fdf2f8; }
 
     /* =========================================
-       CH 10: PLOT TWIST COUNTDOWN
+       CH 09: THEN VS NOW (زمان vs دلوقتي)
+       ========================================= */
+    .chat-bubbles {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      direction: rtl;
+    }
+    .chat-row {
+      display: flex;
+      width: 100%;
+    }
+    .chat-row.me { justify-content: flex-start; }
+    .chat-row.her { justify-content: flex-end; }
+    .bubble {
+      max-width: 82%;
+      padding: 9px 14px;
+      border-radius: 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      text-align: right;
+    }
+    .bubble-me {
+      background: linear-gradient(135deg, rgba(126, 34, 206, 0.72), rgba(192, 132, 252, 0.45));
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      color: #fff;
+      border-bottom-right-radius: 6px;
+    }
+    .bubble-her {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(244, 114, 182, 0.38);
+      color: #fdf2f8;
+      border-bottom-left-radius: 6px;
+    }
+    .bubble-name {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      opacity: 0.75;
+      margin-bottom: 2px;
+    }
+    .now-wrap {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      animation: fadeUp 0.4s var(--ease) forwards;
+    }
+    .now-wrap.show { display: flex; }
+    .love-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      direction: rtl;
+    }
+    .love-tag {
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(244, 114, 182, 0.14);
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      color: #fdf2f8;
+      font-size: 13.5px;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(8px) scale(0.92);
+      transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), box-shadow 0.35s ease;
+    }
+    .love-tag.lit {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      box-shadow: 0 0 16px rgba(244, 114, 182, 0.35);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================
+       CH 11: PLOT TWIST COUNTDOWN
        ========================================= */
     .pulse-orb {
       width: 92px; height: 92px; border-radius: 50%;
@@ -689,7 +771,7 @@
     @keyframes popNum { 0% { transform: scale(0.45); opacity: 0; } 35% { transform: scale(1.22); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
 
     /* =========================================
-       CH 12: MIDNIGHT FINALE
+       CH 13: MIDNIGHT FINALE
        ========================================= */
     .year-2027 {
       font-family: var(--font-en); font-size: clamp(64px, 18vw, 88px); font-weight: 800; line-height: 1; letter-spacing: 3px;
@@ -895,7 +977,7 @@
         </div>
       </section>
 
-      <!-- Ch 05: الرسائل (Letters Part 1) -->
+      <!-- Ch 05: الرسائل (Letters Part 1: page-1..4.jpg) -->
       <section class="chapter" data-index="4">
         <div class="ch-inner">
           <div class="eyebrow">LETTERS · PART 1 💌</div>
@@ -980,8 +1062,57 @@
         </div>
       </section>
 
-      <!-- Ch 09: Teaser -->
+      <!-- Ch 09: زمان vs دلوقتي (NEW!) -->
       <section class="chapter" data-index="8">
+        <div class="ch-inner">
+          <div class="eyebrow">THEN vs NOW 🙈❤️</div>
+          <h2 class="ch-title" dir="auto">زمان vs دلوقتي</h2>
+
+          <div class="glass-card" style="display:flex; flex-direction:column; gap:10px; padding:16px;">
+            <div class="chat-bubbles">
+              <div class="chat-row me">
+                <div class="bubble bubble-me">
+                  <span class="bubble-name">إياد</span>
+                  يا منون… 🫣
+                </div>
+              </div>
+              <div class="chat-row her">
+                <div class="bubble bubble-her">
+                  <span class="bubble-name">منوشتي</span>
+                  إيه؟ 😳
+                </div>
+              </div>
+              <div class="chat-row me">
+                <div class="bubble bubble-me">
+                  <span class="bubble-name">إياد</span>
+                  لا خلاص بتكسف… 🙈
+                </div>
+              </div>
+            </div>
+            <p class="muted-text" dir="auto" style="font-size:12px;">وبعد شوية ضحك حلوين… قولتهالك أخيرًا 🥹💜</p>
+          </div>
+
+          <button class="btn-primary" id="then-now-btn">شوفتي وصلنا لفين؟ ✨</button>
+
+          <div class="now-wrap" id="now-wrap">
+            <div class="love-tags" id="love-tags">
+              <span class="love-tag">بحبك ❤️</span>
+              <span class="love-tag">وحشتيني 🥺</span>
+              <span class="love-tag">روحي 🫀</span>
+              <span class="love-tag">قلبي 💜</span>
+              <span class="love-tag">مزتي 😉🔥</span>
+              <span class="love-tag">منوشتي 🥹</span>
+              <span class="love-tag">وكل حاجة ♾️</span>
+            </div>
+            <p class="muted-text" dir="auto" style="color:var(--text-main); font-size:13.5px; font-weight:600;">
+              من إني كنت بتكسف أقول «منون»… لإني مش بعرف أبطل أقولك كلام حلو دلوقتي. 😉💜✨
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ch 10: Teaser -->
+      <section class="chapter" data-index="9">
         <div class="ch-inner" style="gap:18px;">
           <div class="eyebrow">BEFORE THE END ⏳</div>
           <p class="body-text" dir="auto" style="font-size:clamp(21px, 5.8vw, 25px); font-weight:800; line-height:1.55;">مستوى حبي ليكي عمره ما يوصفه كلام. ♾️</p>
@@ -989,8 +1120,8 @@
         </div>
       </section>
 
-      <!-- Ch 10: Plot Twist Countdown -->
-      <section class="chapter" data-index="9">
+      <!-- Ch 11: Plot Twist Countdown -->
+      <section class="chapter" data-index="10">
         <div class="ch-inner" style="gap:16px;">
           <div class="eyebrow">WAIT A SECOND... 👀</div>
           <button class="pulse-orb" id="twist-orb" aria-label="Replay countdown">
@@ -1004,8 +1135,8 @@
         </div>
       </section>
 
-      <!-- Ch 11: الجواب الأخير (All 8 Final Letters) -->
-      <section class="chapter" data-index="10">
+      <!-- Ch 12: الجواب الأخير (All 8 Final Letters) -->
+      <section class="chapter" data-index="11">
         <div class="ch-inner">
           <div class="eyebrow">THE FINAL LETTER 💌</div>
           <h2 class="ch-title" dir="auto">الجواب الأخير 🥹</h2>
@@ -1019,8 +1150,8 @@
         </div>
       </section>
 
-      <!-- Ch 12: Midnight Finale -->
-      <section class="chapter" data-index="11">
+      <!-- Ch 13: Midnight Finale -->
+      <section class="chapter" data-index="12">
         <div class="ch-inner">
           <div class="year-2027">2027</div>
           <h2 class="finale-title">Happy New Year, my dear 🎆🥹❤️</h2>
@@ -1041,7 +1172,7 @@
       </div>
       <div class="nav-row">
         <button class="nav-btn" id="nav-prev" disabled>‹ Previous</button>
-        <div class="nav-pill" id="nav-pill">1 / 12 · البداية</div>
+        <div class="nav-pill" id="nav-pill">1 / 13 · البداية</div>
         <button class="nav-btn" id="nav-next">Next ›</button>
       </div>
     </nav>
@@ -1066,10 +1197,11 @@
           <button class="ch-jump" data-jump="5"><span>6. الحاجات الصغيرة 🌟</span><span>›</span></button>
           <button class="ch-jump" data-jump="6"><span>7. Our Soundtrack 🎧</span><span>›</span></button>
           <button class="ch-jump" data-jump="7"><span>8. كلمات مستخبية 🫀</span><span>›</span></button>
-          <button class="ch-jump" data-jump="8"><span>9. التشويق ⏳</span><span>›</span></button>
-          <button class="ch-jump" data-jump="9"><span>10. Plot Twist 👀</span><span>›</span></button>
-          <button class="ch-jump" data-jump="10"><span>11. الجواب الأخير 💖</span><span>›</span></button>
-          <button class="ch-jump" data-jump="11"><span>12. 2027 Finale 🎆</span><span>›</span></button>
+          <button class="ch-jump" data-jump="8"><span>9. زمان vs دلوقتي 🙈</span><span>›</span></button>
+          <button class="ch-jump" data-jump="9"><span>10. التشويق ⏳</span><span>›</span></button>
+          <button class="ch-jump" data-jump="10"><span>11. Plot Twist 👀</span><span>›</span></button>
+          <button class="ch-jump" data-jump="11"><span>12. الجواب الأخير 💖</span><span>›</span></button>
+          <button class="ch-jump" data-jump="12"><span>13. 2027 Finale 🎆</span><span>›</span></button>
         </div>
       </aside>
     </div>
@@ -1096,7 +1228,6 @@
     // Countdown target: Dec 31, 2026 at 11:50 PM Cairo/Fayoum time (UTC+2)
     const UNLOCK_TIME = new Date('2026-12-31T23:50:00+02:00').getTime();
 
-    // Primary paths + automatic fallback candidates if extension/name differs
     const ASSETS = {
       snap: ['assets/images/snap-avatar.jpg', 'assets/images/snap-avatar.png', 'assets/images/snap-avatar.jpeg', 'assets/images/snap.jpg', 'assets/images/snap.png'],
       foxBoy: ['assets/images/fox-left.jpg', 'assets/images/fox-boy.jpg', 'assets/images/fox-left.png'],
@@ -1109,14 +1240,14 @@
         'assets/letters/page-4.jpg'
       ],
       lettersPart2: [
-        ['assets/letters/final-1.jpg', 'assets/letters/final-1.jpeg', 'assets/letters/final-1.png', 'assets/letters/letter-5.jpg'],
-        ['assets/letters/final-2.jpg', 'assets/letters/final-2.jpeg', 'assets/letters/final-2.png', 'assets/letters/letter-6.jpg'],
-        ['assets/letters/final-3.jpg', 'assets/letters/final-3.jpeg', 'assets/letters/final-3.png', 'assets/letters/letter-7.jpg'],
-        ['assets/letters/final-4.jpg', 'assets/letters/final-4.jpeg', 'assets/letters/final-4.png'],
-        ['assets/letters/final-5.jpg', 'assets/letters/final-5.jpeg', 'assets/letters/final-5.png'],
-        ['assets/letters/final-6.jpg', 'assets/letters/final-6.jpeg', 'assets/letters/final-6.png'],
-        ['assets/letters/final-7.jpg', 'assets/letters/final-7.jpeg', 'assets/letters/final-7.png'],
-        ['assets/letters/final-8.jpg', 'assets/letters/final-8.jpeg', 'assets/letters/final-8.png']
+        'assets/letters/final-1.jpg',
+        'assets/letters/final-2.jpg',
+        'assets/letters/final-3.jpg',
+        'assets/letters/final-4.jpg',
+        'assets/letters/final-5.jpg',
+        'assets/letters/final-6.jpg',
+        'assets/letters/final-7.jpg',
+        'assets/letters/final-8.jpg'
       ],
       audio: 'assets/audio/hasseeny.mp3'
     };
@@ -1130,6 +1261,7 @@
       'الحاجات الصغيرة',
       'Our Soundtrack',
       'كلمات مستخبية',
+      'زمان vs دلوقتي',
       'التشويق',
       'Plot Twist',
       'الجواب الأخير',
@@ -1282,10 +1414,10 @@
       state.ch = target;
       updateNav();
 
-      if (target === 9) runTwistCountdown();
+      if (target === 10) runTwistCountdown();
       else clearTimeout(state.countdownTimer);
 
-      if (target === 11) startFireworks();
+      if (target === 12) startFireworks();
       else stopFireworks();
 
       setTimeout(() => {
@@ -1487,7 +1619,7 @@
     }
 
     /* =========================================
-       FIREWORKS CANVAS (CH 12)
+       FIREWORKS CANVAS (CH 13)
        ========================================= */
     let fwParticles = [];
     let fwTick = 0;
@@ -1578,8 +1710,19 @@
       el('nav-next').addEventListener('click', () => goTo(state.ch + 1));
       el('start-btn').addEventListener('click', () => { tryStartAudio(); goTo(1); });
       el('restart-btn').addEventListener('click', () => goTo(0));
-      el('twist-next-btn').addEventListener('click', () => goTo(10));
-      el('to-finale-btn').addEventListener('click', () => goTo(11));
+      el('twist-next-btn').addEventListener('click', () => goTo(11));
+      el('to-finale-btn').addEventListener('click', () => goTo(12));
+
+      // Then vs Now reveal
+      el('then-now-btn').addEventListener('click', () => {
+        const wrap = el('now-wrap');
+        wrap.classList.add('show');
+        el('then-now-btn').style.display = 'none';
+        const tags = document.querySelectorAll('#love-tags .love-tag');
+        tags.forEach((tag, i) => {
+          setTimeout(() => tag.classList.add('lit'), i * 160);
+        });
+      });
 
       document.addEventListener('keydown', (e) => {
         if (el('book-overlay').classList.contains('open')) {
