@@ -100,17 +100,21 @@
     }
     #fw-canvas.active { opacity: 1; }
 
-    /* Floating Hearts Burst */
+    /* Floating Hearts / Words Burst */
     .heart-burst {
       position: absolute;
       pointer-events: none;
       z-index: 90;
-      font-size: 22px;
-      animation: floatHeart 1.3s var(--ease) forwards;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fdf2f8;
+      text-shadow: 0 2px 12px rgba(244, 114, 182, 0.75);
+      white-space: nowrap;
+      animation: floatHeart 1.35s var(--ease) forwards;
     }
     @keyframes floatHeart {
       0% { opacity: 1; transform: translate(-50%, 0) scale(0.7); }
-      100% { opacity: 0; transform: translate(calc(-50% + var(--hx, 0px)), -140px) scale(1.35); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--hx, 0px)), -135px) scale(1.25); }
     }
 
     /* =========================================
@@ -839,7 +843,7 @@
     }
 
     /* =========================================
-       CH 15: MOOD PICKER (NEW!)
+       CH 15: MOOD PICKER
        ========================================= */
     .mood-grid {
       display: grid;
@@ -904,14 +908,151 @@
     @keyframes popNum { 0% { transform: scale(0.45); opacity: 0; } 35% { transform: scale(1.22); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
 
     /* =========================================
-       CH 19: MIDNIGHT FINALE
+       CH 19: INTERACTIVE MIDNIGHT FINALE
        ========================================= */
     .year-2027 {
-      font-family: var(--font-en); font-size: clamp(64px, 18vw, 88px); font-weight: 800; line-height: 1; letter-spacing: 3px;
+      font-family: var(--font-en); font-size: clamp(56px, 16vw, 76px); font-weight: 800; line-height: 1; letter-spacing: 3px;
       background: linear-gradient(180deg, #ffffff 0%, #ddd6fe 55%, var(--rose) 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
-    .finale-title { font-family: var(--font-en); font-size: clamp(21px, 5.8vw, 26px); font-weight: 700; color: #fdf2f8; }
+    .finale-title { font-family: var(--font-en); font-size: clamp(19px, 5.2vw, 23px); font-weight: 700; color: #fdf2f8; }
+
+    /* Candle Wish */
+    .candle-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(20, 15, 45, 0.68);
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      border-radius: 20px;
+      padding: 14px 24px 12px;
+      cursor: pointer;
+      color: var(--text-main);
+      gap: 6px;
+      transition: transform 0.16s var(--ease), border-color 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 0 28px rgba(251, 191, 36, 0.22);
+    }
+    .candle-btn:active { transform: scale(0.96); }
+    .candle-btn.blown {
+      box-shadow: 0 0 24px rgba(192, 132, 252, 0.25);
+      border-color: rgba(192, 132, 252, 0.4);
+    }
+    .candle-art {
+      position: relative;
+      width: 34px;
+      height: 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .candle-flame {
+      width: 14px;
+      height: 22px;
+      border-radius: 50% 50% 45% 45% / 70% 70% 30% 30%;
+      background: radial-gradient(circle at 50% 70%, #ffffff 0%, #fde047 38%, #f97316 80%, transparent 100%);
+      box-shadow: 0 0 18px #fbbf24, 0 0 32px rgba(249, 115, 22, 0.65);
+      animation: flicker 0.9s ease-in-out infinite alternate;
+      margin-bottom: 2px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .candle-btn.blown .candle-flame {
+      opacity: 0;
+      transform: scale(0.2) translateY(-8px);
+      animation: none;
+    }
+    .candle-smoke {
+      position: absolute;
+      top: 0;
+      font-size: 16px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .candle-btn.blown .candle-smoke {
+      animation: smokeRise 1.6s ease-out forwards;
+    }
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); }
+      100% { transform: scale(1.1) rotate(2deg); }
+    }
+    @keyframes smokeRise {
+      0% { opacity: 0.9; transform: translateY(8px) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-28px) scale(1.4); }
+    }
+    .candle-wick {
+      width: 3px;
+      height: 6px;
+      background: #4b5563;
+      border-radius: 2px;
+    }
+    .candle-body {
+      width: 24px;
+      height: 28px;
+      border-radius: 5px 5px 3px 3px;
+      background: linear-gradient(180deg, #fdf2f8 0%, #f472b6 45%, #a855f7 100%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    /* Movie Credits Roll */
+    .credits-window {
+      width: 100%;
+      height: 112px;
+      border-radius: 18px;
+      background: rgba(10, 8, 24, 0.72);
+      border: 1px solid rgba(192, 132, 252, 0.24);
+      overflow: hidden;
+      position: relative;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%);
+    }
+    .credits-track {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 12px;
+      animation: rollUp 14s linear infinite;
+    }
+    @keyframes rollUp {
+      0% { transform: translateY(72px); }
+      100% { transform: translateY(-100%); }
+    }
+    .credit-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+    }
+    .credit-role {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--violet);
+      letter-spacing: 0.6px;
+    }
+    .credit-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    /* Tap-to-Reveal Final Lines */
+    .reveal-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 14px 16px;
+    }
+    .reveal-line {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #fff;
+      font-weight: 600;
+      display: none;
+      animation: fadeUp 0.4s var(--ease) forwards;
+    }
+    .reveal-line.shown { display: block; }
 
     /* =========================================
        SLIDE-OVER HAMBURGER DRAWER
@@ -1362,7 +1503,7 @@
         </div>
       </section>
 
-      <!-- Ch 15: Mood Picker (NEW!) -->
+      <!-- Ch 15: Mood Picker -->
       <section class="chapter" data-index="14">
         <div class="ch-inner" style="gap:14px;">
           <div class="eyebrow">MOOD PICKER 🎭</div>
@@ -1388,7 +1529,7 @@
           </div>
 
           <div class="glass-card mood-reply" id="mood-reply-box">
-            <p class="body-text" id="mood-reply-text" dir="auto" style="font-weight:700;">دوسي على أي إحساس فيهم عشان تشوفي كلامي ليكي 🥹✨</p>
+            <p class="body-text" id="mood-reply-text" dir="auto" style="font-weight:700;">جربي تدوسي عليهم كلهم عشان تشوفي كل الرسايل 😉💜</p>
           </div>
         </div>
       </section>
@@ -1432,15 +1573,44 @@
         </div>
       </section>
 
-      <!-- Ch 19: Midnight Finale -->
-      <section class="chapter" data-index="18">
-        <div class="ch-inner">
+      <!-- Ch 19: Interactive Midnight Finale -->
+      <section class="chapter" data-index="18" id="finale-chapter">
+        <div class="ch-inner" style="gap:11px;">
           <div class="year-2027">2027</div>
-          <h2 class="finale-title">Happy New Year, my dear 🎆🥹❤️</h2>
-          <div class="glass-card">
-            <p class="body-text" dir="auto">يا منوشتي، يمكن حكايتنا بدأت بالصدفة، لكن مكانتك عندي مش صدفة. إنتِ بقيتي جزء من حكاية أنا عايز أفتكرها وأحتفظ بكل تفاصيلها، وكل اللي نفسي فيه إنك لما تشوفي الحاجة دي، تحسي قد إيه إنتِ غالية عندي. ❤️✨🥂</p>
+          <h2 class="finale-title">Happy New Year, my dear 🎆❤️</h2>
+          <p class="muted-text" dir="auto" style="font-size:11.5px; margin-top:-4px;">المسي أي مكان في الشاشة عشان تطلّعي ألعاب نارية وقلوب ✨</p>
+
+          <!-- 1. Candle Wish -->
+          <button class="candle-btn" id="candle-btn" aria-label="Blow out candle and make a wish">
+            <div class="candle-art">
+              <span class="candle-smoke">💨</span>
+              <div class="candle-flame"></div>
+              <div class="candle-wick"></div>
+              <div class="candle-body"></div>
+            </div>
+            <span id="candle-label" dir="auto" style="font-size:12.5px; font-weight:700;">اطفي الشمعة وتمنّي أمنية 🕯️</span>
+          </button>
+
+          <!-- 2. Tap-to-Reveal Final Lines -->
+          <div class="glass-card reveal-box">
+            <p class="reveal-line shown" dir="auto">يا منوشتي… يمكن حكايتنا بدأت بالصدفة، لكن مكانتك عندي مش صدفة أبدًا. 🥹</p>
+            <p class="reveal-line" dir="auto">إنتِ بقيتي جزء من حكاية أنا عايز أفتكرها وأحتفظ بكل تفاصيلها. 💜</p>
+            <p class="reveal-line" dir="auto">كل اللي نفسي فيه إنك تحسي قد إيه إنتِ غالية عندي. ❤️✨</p>
+            <p class="reveal-line" dir="auto" style="color:var(--rose); font-weight:800;">كل سنة وإنتِ معايا يا منوشتي… — إياد ♾️</p>
+            <button class="btn-primary" id="reveal-btn" style="min-height:38px; padding:7px 18px; font-size:13px; margin-top:4px; align-self:center;">لسه في كلام… دوسي ✨</button>
           </div>
-          <p class="muted-text" dir="ltr" style="font-family:var(--font-en); font-style:italic; font-size:13.5px;">— Eyad, for Manoshty. 💜</p>
+
+          <!-- 3. Movie Credits Roll -->
+          <div class="credits-window" aria-label="Credits">
+            <div class="credits-track">
+              <div class="credit-item"><span class="credit-role">بطولة</span><span class="credit-name">منوشتي &amp; إياد ❤️</span></div>
+              <div class="credit-item"><span class="credit-role">أجمل صدفة</span><span class="credit-name">Guess RLS Students ✨</span></div>
+              <div class="credit-item"><span class="credit-role">الموسيقى</span><span class="credit-name">Hesseny❤️ · TUL8TE</span></div>
+              <div class="credit-item"><span class="credit-role">إخراج وحب</span><span class="credit-name">إياد — لـ منوشتي 💜</span></div>
+              <div class="credit-item"><span class="credit-role">الجزء الجاي</span><span class="credit-name">2027 سوا ♾️</span></div>
+            </div>
+          </div>
+
           <button class="btn-outline" id="restart-btn">إعادة من الأول 🔁</button>
         </div>
       </section>
@@ -1591,6 +1761,8 @@
       }
     };
 
+    const FINALE_WORDS = ['بحبك ❤️', 'منوشتي 💜', 'روحي 🥹', '2027 ✨', 'قلبي ♾️', '💖'];
+
     const state = {
       ch: 0,
       wIdx: 0,
@@ -1612,7 +1784,9 @@
       hugCount: 0,
       heartFill: 0,
       heartDone: false,
-      heartTimer: null
+      heartTimer: null,
+      candleBlown: false,
+      revealIdx: 1
     };
 
     function el(id) { return document.getElementById(id); }
@@ -1635,8 +1809,8 @@
         span.textContent = emojis[i % emojis.length];
         span.style.left = `${x}px`;
         span.style.top = `${y}px`;
-        span.style.setProperty('--hx', `${(Math.random() - 0.5) * 150}px`);
-        span.style.animationDelay = `${i * 0.06}s`;
+        span.style.setProperty('--hx', `${(Math.random() - 0.5) * 140}px`);
+        span.style.animationDelay = `${i * 0.05}s`;
         shell.appendChild(span);
         setTimeout(() => span.remove(), 1500);
       }
@@ -1990,6 +2164,61 @@
     }
 
     /* =========================================
+       CH 19 FINALE INTERACTIONS
+       ========================================= */
+    function initFinale() {
+      const candleBtn = el('candle-btn');
+      const candleLabel = el('candle-label');
+      const revealBtn = el('reveal-btn');
+      const revealLines = document.querySelectorAll('.reveal-line');
+      const finaleCh = el('finale-chapter');
+
+      // Candle Wish
+      candleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (state.candleBlown) return;
+        state.candleBlown = true;
+        candleBtn.classList.add('blown');
+        candleLabel.textContent = 'أمنيتي في 2027 كانت إنتِ… وحققتها من بدري 🥹❤️';
+        const rect = candleBtn.getBoundingClientRect();
+        const shellRect = el('app-shell').getBoundingClientRect();
+        const cx = rect.left - shellRect.left + rect.width / 2;
+        const cy = rect.top - shellRect.top + 10;
+        spawnHearts(cx, cy, 12, FINALE_WORDS);
+        burstFireworkAt(cx, cy);
+        burstFireworkAt(shellRect.width * 0.25, shellRect.height * 0.22);
+        burstFireworkAt(shellRect.width * 0.75, shellRect.height * 0.22);
+        if (navigator.vibrate) navigator.vibrate([30, 20, 60]);
+      });
+
+      // Tap-to-Reveal Final Lines
+      revealBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (state.revealIdx < revealLines.length) {
+          revealLines[state.revealIdx].classList.add('shown');
+          state.revealIdx++;
+          const rect = revealBtn.getBoundingClientRect();
+          const shellRect = el('app-shell').getBoundingClientRect();
+          spawnHearts(rect.left - shellRect.left + rect.width / 2, rect.top - shellRect.top, 4, ['❤️', '💜', '✨']);
+          if (state.revealIdx >= revealLines.length) {
+            revealBtn.style.display = 'none';
+          }
+        }
+      });
+
+      // Tap anywhere on finale background to launch fireworks + love words
+      finaleCh.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        const shellRect = el('app-shell').getBoundingClientRect();
+        const x = e.clientX - shellRect.left;
+        const y = e.clientY - shellRect.top;
+        burstFireworkAt(x, y);
+        const word = FINALE_WORDS[Math.floor(Math.random() * FINALE_WORDS.length)];
+        spawnHearts(x, y, 2, [word, '✨']);
+      });
+    }
+
+    /* =========================================
        3D BOOK OVERLAY
        ========================================= */
     function getBookList() {
@@ -2143,6 +2372,23 @@
     let fwParticles = [];
     let fwTick = 0;
 
+    function burstFireworkAt(x, y) {
+      const colors = ['#c084fc', '#f472b6', '#ffffff', '#e9d5ff', '#fde047'];
+      for (let i = 0; i < 24; i++) {
+        const ang = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.2;
+        const spd = Math.random() * 2.7 + 1.0;
+        fwParticles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          life: 1,
+          decay: Math.random() * 0.015 + 0.012,
+          color: colors[i % colors.length],
+          r: Math.random() * 2.2 + 1
+        });
+      }
+    }
+
     function startFireworks() {
       const canvas = el('fw-canvas');
       if (!canvas) return;
@@ -2155,25 +2401,8 @@
       if (state.fwRunning) return;
       state.fwRunning = true;
 
-      function burst(x, y) {
-        const colors = ['#c084fc', '#f472b6', '#ffffff', '#e9d5ff'];
-        for (let i = 0; i < 24; i++) {
-          const ang = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.2;
-          const spd = Math.random() * 2.5 + 1.0;
-          fwParticles.push({
-            x, y,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd,
-            life: 1,
-            decay: Math.random() * 0.014 + 0.012,
-            color: colors[i % colors.length],
-            r: Math.random() * 2 + 1
-          });
-        }
-      }
-
-      burst(canvas.width * 0.3, canvas.height * 0.24);
-      burst(canvas.width * 0.72, canvas.height * 0.2);
+      burstFireworkAt(canvas.width * 0.3, canvas.height * 0.24);
+      burstFireworkAt(canvas.width * 0.72, canvas.height * 0.2);
 
       function loop() {
         if (!state.fwRunning) return;
@@ -2181,7 +2410,7 @@
         fwTick++;
         if (fwTick > 44) {
           fwTick = 0;
-          burst(canvas.width * (0.2 + Math.random() * 0.6), canvas.height * (0.14 + Math.random() * 0.32));
+          burstFireworkAt(canvas.width * (0.2 + Math.random() * 0.6), canvas.height * (0.14 + Math.random() * 0.32));
         }
         for (let i = fwParticles.length - 1; i >= 0; i--) {
           const p = fwParticles[i];
@@ -2225,6 +2454,7 @@
       initLiveCounter();
       initHeartAndHug();
       initMoodPicker();
+      initFinale();
 
       el('bg-audio').src = ASSETS.audio;
 
